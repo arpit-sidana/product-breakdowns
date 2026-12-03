@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Purchase Preview · Product Breakdowns</title>
+  <style>
+    :root { color-scheme: light; --paper:#f5f3ed; --surface:#fffefa; --ink:#202925; --muted:#505d55; --rule:#d8ded5; --green:#185346; --light:#e6f0eb; --rust:#8b3e23; --warn:#f8ebe4; font:16px/1.52 system-ui,sans-serif }
+    *,*::before,*::after { box-sizing:border-box }
+    body { margin:0; background:var(--paper); color:var(--ink) }
+    main { max-width:75rem; margin:auto; padding:1.2rem clamp(1rem,4vw,3rem) 3rem }
+    header { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; border-bottom:1px solid var(--rule); padding-bottom:.75rem }
+    header span,.small { font-size:.88rem; color:var(--muted) }
+    h1,h2 { font-family:Charter,Georgia,serif; font-weight:600; letter-spacing:-.035em; line-height:1.08; margin:.2em 0 .45em }
+    h1 { font-size:clamp(2.5rem,6vw,4.8rem) }
+    h2 { font-size:clamp(1.55rem,3vw,2.2rem) }
+    p { margin:.4rem 0 .8rem }
+    .intro { margin:2rem 0 1.4rem; max-width:53rem }
+    .intro p { max-width:40rem }
+    .grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:1rem; align-items:start }
+    .panel { border:1px solid var(--rule); border-radius:.85rem; padding:clamp(1rem,3vw,1.35rem); background:var(--surface) }
+    .scenario { display:flex; align-items:end; gap:.6rem; flex-wrap:wrap; margin-bottom:1rem }
+    .scenario label { display:grid; gap:.3rem; flex:1; min-width:13rem; font-weight:700 }
+    button,select { font:inherit; min-height:44px; border-radius:.5rem; color:var(--ink); border:1px solid #a2afa4; background:var(--surface); padding:.45rem .8rem }
+    select { width:100% }
+    button { cursor:pointer }
+    button.primary { background:var(--green); border-color:var(--green); color:#fff; font-weight:700 }
+    button:disabled { cursor:default; opacity:.6 }
+    :focus-visible { outline:3px solid var(--rust); outline-offset:3px }
+    .status { padding:.68rem .75rem; background:var(--light); border-radius:.5rem; margin:.8rem 0 }
+    .status.problem { background:var(--warn); color:#672710 }
+    .status:empty { display:none }
+    dl { display:grid; grid-template-columns:minmax(6rem,.42fr) minmax(0,1fr); gap:.4rem .7rem; border-block:1px solid var(--rule); padding:.8rem 0; margin:.85rem 0 }
+    dt { color:var(--muted) }
+    dd { margin:0; overflow-wrap:anywhere; font-weight:600 }
+    .total { color:var(--green); font-size:1.2rem; font-variant-numeric:tabular-nums }
+    .actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.9rem }
+    .actions:empty { display:none }
+    .changes { padding:.7rem .85rem; margin:.75rem 0; border:1px solid #d9a58d; border-radius:.5rem; background:#fffaf7 }
+    .changes h3 { margin:0 0 .3rem; font-size:1rem }
+    .changes ul { margin:0; padding-left:1.2rem }
+    .changes li + li { margin-top:.3rem }
+    .changes del { color:var(--muted) }
+    .changes ins { color:var(--rust); text-decoration:none; font-weight:700 }
+    .audit { border-top:.24rem solid var(--green) }
+    .audit h2 { font-size:1.5rem }
+    .audit ol { padding-left:1.2rem; margin:.55rem 0 0; font-size:.89rem }
+    .audit li { margin-bottom:.45rem }
+    .counts { display:flex; gap:1rem; flex-wrap:wrap; margin-top:.65rem; font-size:.88rem; color:var(--muted) }
+    .counts strong { display:block; font-size:1.02rem; color:var(--ink); font-variant-numeric:tabular-nums }
+    @media(max-width:740px) { .grid { grid-template-columns:1fr } }
+    @media(max-width:390px) { .scenario label { min-width:0; width:100% } }
+  </style>
+</head>
+<body>
+<main>
+  <header><strong>Product Breakdowns</strong><span>Checkout simulator</span></header>
+  <section class="intro">
+    <h1>The Purchase Preview</h1>
+    <p>Find a black pair of wireless noise-canceling headphones under $200, delivered by Saturday, with free returns. Try a checkout and see what happens when the offer or payment status changes.</p>
+  </section>
+  <div class="scenario">
+    <label for="scenario">Checkout scenario
+      <select id="scenario">
+        <option value="unchanged">Terms stay the same</option>
+        <option value="price">Price changes after approval</option>
+        <option value="seller">Seller changes at the same price</option>
+        <option value="claim">Required product claim is unverified</option>
+        <option value="expired">Quote expires after approval</option>
+        <option value="challenge">Issuer requests verification</option>
+        <option value="timeout">Merchant response is lost</option>
+        <option value="revoke">Shopper revokes permission</option>
+      </select>
+    </label>
+    <button type="button" id="reset">Restart scenario</button>
+  </div>
+  <div class="grid">
+    <section class="panel" aria-labelledby="screen-title">
+      <h2 id="screen-title">Review the merchant quote</h2>
+      <p class="small" id="approval"></p>
+      <dl id="quote"></dl>
+      <section class="changes" id="changes" aria-labelledby="changes-title" hidden>
+        <h3 id="changes-title">What changed after approval</h3>
+        <ul id="change-list"></ul>
+      </section>
+      <div class="status" id="status" role="status"></div>
+      <div class="actions" id="actions"></div>
+    </section>
+    <aside class="panel audit" aria-label="Purchase and payment events">
+      <h2>Transaction receipt</h2>
+      <div class="counts">
+        <div><strong id="payments">0</strong> captured payments</div>
+        <div><strong id="orders">0</strong> orders</div>
+        <div><strong id="refunds">0</strong> refunds</div>
+      </div>
+      <ol id="events"></ol>
+    </aside>
+  </div>
+  <p class="small">All sellers, products, payment decisions and order events are fictional. The demo uses local state and asks for no payment details.</p>
+</main>
+<script>
+  const baseQuote = {
+    version: 1, seller: "North Market", sku: "WAVE-ANC-BLK", name: "Wave over-ear headphones · black · new",
+    item: 16900, shipping: 0, tax: 1400, delivery: "By Saturday", returns: "Free returns within 30 days",
+    claim: "Active noise cancellation confirmed for this SKU", eligible: true
+  };
+  const failures = {
+    price: { updates: { item: 18100, tax: 1500 }, message: "Total changed from $183 to $196. Review the new quote before the order can proceed." },
+    seller: { updates: { seller: "Bay Audio Outlet", returns: "$15 return shipping", eligible: false }, message: "Total is still $183, but the seller and return policy changed. This offer violates your free-return requirement." },
+    expired: { updates: {}, message: "The merchant replaced the expired quote. The price is unchanged. Review the new version before continuing." }
+  };
+  const messages = {
+    unchanged: "You can approve this exact quote.",
+    price: "The merchant will recheck the price at commitment.",
+    seller: "Seller, condition and return terms are part of what you approve.",
+    claim: "The discovery result claims active noise cancellation. The authoritative product record has no confirmation. Purchase is paused.",
+    expired: "Approval is scoped to the quote version and its validity window.",
+    challenge: "The simulated issuer can require an extra verification step.",
+    timeout: "This scenario separates what the merchant did from what the shopping app heard.",
+    revoke: "Purchase permission must still be valid at commitment."
+  };
+  const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const total = quote => quote.item + quote.shipping + quote.tax;
+  const amount = cents => currency.format(cents / 100);
+  const $ = id => document.getElementById(id);
+  let state;
+
+  function reset() {
+    const scenario = $("scenario").value;
+    state = {
+      scenario, quote: { ...baseQuote }, approval: null, stage: "review",
+      faultReached: false, revoked: false, previousQuote: null, note: messages[scenario],
+      ledger: new Map(), events: ["Merchant issued quote Q1 with a fixed SKU, seller, total and return policy."]
+    };
+    if (scenario === "claim") {
+      state.quote.claim = "Unverified for this SKU";
+      state.quote.eligible = false;
+      state.events.push("Claim verification failed. Checkout is blocked by a hard constraint.");
+    }
+    render();
+  }
+
+  function addEvent(text) {
+    state.events.push(text);
+  }
+
+  function approve() {
+    const { quote, revoked, stage } = state;
+    if (stage !== "review" || !quote.eligible || revoked) return;
+    state.approval = { version: quote.version, total: total(quote), operation: `commit-Q${quote.version}` };
+    state.stage = "approved";
+    state.note = `You approved Q${quote.version} for ${amount(total(quote))}. Payment has not been attempted.`;
+    addEvent(`Buyer approved exact quote Q${quote.version}.`);
+    render();
+  }
+
+  function canCommit() {
+    const { approval, quote, revoked } = state;
+    return approval && approval.version === quote.version && approval.total === total(quote) && !revoked && quote.eligible;
+  }
+
+  function submit() {
+    if (state.stage !== "approved" || !canCommit()) return;
+    const { scenario } = state;
+    if (!state.faultReached && failures[scenario]) {
+      const failure = failures[scenario];
+      const oldVersion = state.quote.version;
+      state.previousQuote = state.quote;
+      state.quote = { ...state.quote, ...failure.updates, version: oldVersion + 1 };
+      state.faultReached = true;
+      state.approval = null;
+      state.stage = "review";
+      state.note = failure.message;
+      addEvent(`Merchant replaced Q${oldVersion}. The old approval was invalidated before payment.`);
+    } else if (scenario === "challenge") {
+      state.stage = "challenge";
+      state.note = "Issuer requests simulated account-holder verification. No payment has been captured.";
+      addEvent("Payment provider returned action required.");
+    } else {
+      commit(scenario === "timeout");
+      return;
+    }
+    render();
+  }
+
+  function commit(responseLost) {
+    if (!["approved", "challenge"].includes(state.stage) || !canCommit()) return;
+    const { operation } = state.approval;
+    if (!state.ledger.has(operation)) {
+      state.ledger.set(operation, { orderId: "PB-1001", refunded: false });
+      addEvent("Mock issuer approved. Merchant recorded one order and one captured payment.");
+    }
+    state.stage = responseLost ? "unknown" : "complete";
+    state.note = responseLost
+      ? "The checkout response was lost. The result is unknown to the assistant. Check the existing operation before trying a new purchase."
+      : "Order PB-1001 confirmed. The seller and the approved terms remain on this receipt.";
+    if (responseLost) addEvent("Client timed out. The receipt panel shows the simulated server-side record.");
+    render();
+  }
+
+  function reconcile() {
+    if (state.stage !== "unknown") return;
+    const existing = state.ledger.get(state.approval.operation);
+    if (!existing) return;
+    state.stage = "complete";
+    state.note = `Found order ${existing.orderId} using the original operation. No second payment was made.`;
+    addEvent("Status lookup returned the existing merchant record.");
+    render();
+  }
+
+  function replay() {
+    if (!state.approval) return;
+    const existing = state.ledger.get(state.approval.operation);
+    if (!existing) return;
+    state.stage = "complete";
+    state.note = `The same operation returned ${existing.orderId}. No second order or payment was created.`;
+    addEvent("Repeated operation mapped to the original merchant record.");
+    render();
+  }
+
+  function revoke() {
+    state.revoked = true;
+    state.approval = null;
+    state.stage = "blocked";
+    state.note = "Permission revoked before commitment. The demo cannot purchase this quote.";
+    addEvent("Buyer revoked permission. The approval was invalidated before payment.");
+    render();
+  }
+
+  function refund() {
+    if (state.stage !== "complete" || !state.approval) return;
+    const existing = state.ledger.get(state.approval.operation);
+    if (!existing || existing.refunded) return;
+    existing.refunded = true;
+    state.stage = "refunded";
+    state.note = `The seller recorded a simulated refund for ${existing.orderId}. The original receipt remains available.`;
+    addEvent("Seller confirmed the mock return. The payment ledger recorded one refund.");
+    render();
+  }
+
+  const screens = {
+    review: "Review the merchant quote", approved: "Approval recorded", challenge: "Verify with the issuer",
+    unknown: "Purchase status unknown", complete: "Order confirmed", blocked: "Checkout blocked", refunded: "Refund recorded"
+  };
+
+  function button(label, action, primary = false) {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.textContent = label;
+    if (primary) item.className = "primary";
+    item.addEventListener("click", () => {
+      action();
+      $("screen-title").focus();
+    });
+    $("actions").append(item);
+  }
+
+  function renderChanges() {
+    const { previousQuote, quote } = state;
+    $("changes").hidden = !previousQuote;
+    $("change-list").replaceChildren();
+    if (!previousQuote) return;
+    const fields = [
+      ["Quote version", `Q${previousQuote.version}`, `Q${quote.version}`],
+      ["Total", amount(total(previousQuote)), amount(total(quote))],
+      ["Seller", previousQuote.seller, quote.seller],
+      ["Returns", previousQuote.returns, quote.returns]
+    ];
+    for (const [label, before, after] of fields) {
+      if (before === after) continue;
+      const row = document.createElement("li");
+      const oldValue = document.createElement("del");
+      const newValue = document.createElement("ins");
+      oldValue.textContent = before;
+      newValue.textContent = after;
+      row.append(`${label} changed from `, oldValue, " to ", newValue);
+      $("change-list").append(row);
+    }
+  }
+
+  function render() {
+    const { stage, quote, approval, scenario } = state;
+    $("screen-title").textContent = screens[stage];
+    $("screen-title").tabIndex = -1;
+    $("approval").textContent = approval ? `Approved quote Q${approval.version} for ${amount(approval.total)}` : "Awaiting valid approval";
+    $("status").textContent = state.note;
+    $("status").classList.toggle("problem", !quote.eligible || ["unknown", "blocked", "challenge"].includes(stage));
+    $("quote").replaceChildren();
+    const rows = [
+      ["Quote", `Q${quote.version}`], ["Product", quote.name], ["SKU", quote.sku], ["Seller", quote.seller],
+      ["Evidence", quote.claim], ["Delivery", quote.delivery], ["Terms", quote.returns],
+      ["Price", amount(quote.item)], ["Shipping", amount(quote.shipping)], ["Tax", amount(quote.tax)], ["Total", amount(total(quote))]
+    ];
+    rows.forEach(([label, value]) => {
+      const term = document.createElement("dt");
+      const detail = document.createElement("dd");
+      term.textContent = label;
+      detail.textContent = value;
+      if (label === "Total") detail.className = "total";
+      $("quote").append(term, detail);
+    });
+    renderChanges();
+    $("payments").textContent = state.ledger.size;
+    $("orders").textContent = state.ledger.size;
+    $("refunds").textContent = [...state.ledger.values()].filter(entry => entry.refunded).length;
+    $("events").replaceChildren(...state.events.map(text => {
+      const line = document.createElement("li");
+      line.textContent = text;
+      return line;
+    }));
+    $("actions").replaceChildren();
+    if (stage === "review" && quote.eligible) button(`Approve ${amount(total(quote))}`, approve, true);
+    if (stage === "approved") {
+      button("Validate and place mock order", submit, true);
+      if (scenario === "revoke") button("Revoke permission", revoke);
+    }
+    if (stage === "challenge") {
+      button("Simulate verification", () => {
+        addEvent("The buyer completed simulated verification.");
+        commit(false);
+      }, true);
+      button("Cancel and revoke", revoke);
+    }
+    if (stage === "unknown") {
+      button("Check purchase status", reconcile, true);
+      button("Replay same operation", replay);
+    }
+    if (stage === "complete") {
+      button("Replay same operation", replay);
+      button("Simulate seller refund", refund);
+    }
+  }
+
+  const linkedCase = new URL(location.href).searchParams.get("case");
+  if (Object.hasOwn(messages, linkedCase)) $("scenario").value = linkedCase;
+  $("scenario").addEventListener("change", () => {
+    const url = new URL(location.href);
+    url.searchParams.set("case", $("scenario").value);
+    history.replaceState(null, "", url);
+    reset();
+  });
+  $("reset").addEventListener("click", reset);
+  reset();
+</script>
+</body>
+</html>
