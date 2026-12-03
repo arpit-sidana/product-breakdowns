@@ -1,0 +1,14 @@
+# When AI Clicks Buy
+
+This Product Breakdowns issue follows an agentic purchase from recommendation through merchant quote, buyer approval, payment, and recovery. The research covers the 2026 Black Friday and Cyber Monday shopping period.
+
+- [Substack-ready Word article](when-ai-clicks-buy.docx) contains the full narrative, two inline technical figures, and What I’d Build Next.
+- [Run The Purchase Preview](https://arpit-sidana.github.io/product-breakdowns/issues/when-ai-clicks-buy/prototype.html?case=seller) or [read the simulator source](prototype.html). The HTML file also runs directly in a browser.
+- [Editable architecture and authorization figures](commerce-architecture.drawio) open in diagrams.net.
+
+## Try the prototype
+
+1. Start with Seller changes at the same price. Approve the initial $183 quote and choose Validate and place mock order. Look for the changed seller and return policy, and check that the order and payment counters stay at zero.
+2. Try [Merchant response is lost](https://arpit-sidana.github.io/product-breakdowns/issues/when-ai-clicks-buy/prototype.html?case=timeout). Check purchase status and replay the same operation. The receipt should show one order and one captured payment.
+
+The current simulator uses fixed scenarios and fictional orders. It takes no credentials or payment details and makes no payment or network requests. Change history for the article and simulator is tracked in this folder’s Git commits.
