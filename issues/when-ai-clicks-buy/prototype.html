@@ -9,20 +9,27 @@
     *,*::before,*::after { box-sizing:border-box }
     body { margin:0; background:var(--paper); color:var(--ink) }
     main { max-width:75rem; margin:auto; padding:1.2rem clamp(1rem,4vw,3rem) 3rem }
-    header { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; border-bottom:1px solid var(--rule); padding-bottom:.75rem }
-    header span,.small { font-size:.88rem; color:var(--muted) }
-    h1,h2 { font-family:Charter,Georgia,serif; font-weight:600; letter-spacing:-.035em; line-height:1.08; margin:.2em 0 .45em }
-    h1 { font-size:clamp(2.5rem,6vw,4.8rem) }
-    h2 { font-size:clamp(1.55rem,3vw,2.2rem) }
+    header { display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; border-bottom:1px solid var(--rule); padding-bottom:.85rem }
+    .wordmark { font-size:clamp(1.1rem,2.1vw,1.4rem); font-weight:720; letter-spacing:-.035em }
+    header span,.small { font-size:.875rem; color:var(--muted) }
+    header span { text-align:right }
+    h1,h2 { font-weight:650; letter-spacing:-.035em; line-height:1.2; margin:0 0 .45em }
+    h1 { font-size:clamp(1.65rem,3vw,2.25rem) }
+    h2 { font-size:clamp(1.18rem,2vw,1.38rem) }
     p { margin:.4rem 0 .8rem }
-    .intro { margin:2rem 0 1.4rem; max-width:53rem }
-    .intro p { max-width:40rem }
+    .intro { margin:1.65rem 0 1.35rem; max-width:53rem }
+    .intro p { max-width:45rem; color:var(--muted) }
     .grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:1rem; align-items:start }
     .panel { border:1px solid var(--rule); border-radius:.85rem; padding:clamp(1rem,3vw,1.35rem); background:var(--surface) }
-    .scenario { display:flex; align-items:end; gap:.6rem; flex-wrap:wrap; margin-bottom:1rem }
-    .scenario label { display:grid; gap:.3rem; flex:1; min-width:13rem; font-weight:700 }
+    .scenario { display:grid; grid-template-columns:minmax(0,1fr) max-content; column-gap:.6rem; row-gap:.35rem; margin-bottom:1rem }
+    .scenario label { grid-column:1 / -1; font-size:.875rem; font-weight:650 }
+    .scenario select,.scenario button { block-size:44px }
     button,select { font:inherit; min-height:44px; border-radius:.5rem; color:var(--ink); border:1px solid #a2afa4; background:var(--surface); padding:.45rem .8rem }
-    select { width:100% }
+    .scenario select {
+      width:100%; min-width:0; -webkit-appearance:none; appearance:none; padding-inline-end:2.3rem;
+      background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+      background-position:right 17px center,right 12px center; background-size:5px 5px; background-repeat:no-repeat;
+    }
     button { cursor:pointer }
     button.primary { background:var(--green); border-color:var(--green); color:#fff; font-weight:700 }
     button:disabled { cursor:default; opacity:.6 }
@@ -30,10 +37,19 @@
     .status { padding:.68rem .75rem; background:var(--light); border-radius:.5rem; margin:.8rem 0 }
     .status.problem { background:var(--warn); color:#672710 }
     .status:empty { display:none }
-    dl { display:grid; grid-template-columns:minmax(6rem,.42fr) minmax(0,1fr); gap:.4rem .7rem; border-block:1px solid var(--rule); padding:.8rem 0; margin:.85rem 0 }
+    dl { margin:.8rem 0 }
     dt { color:var(--muted) }
-    dd { margin:0; overflow-wrap:anywhere; font-weight:600 }
-    .total { color:var(--green); font-size:1.2rem; font-variant-numeric:tabular-nums }
+    dd { margin:0; overflow-wrap:anywhere }
+    .quote-details > div { display:grid; grid-template-columns:minmax(5rem,.36fr) minmax(0,1fr); gap:.7rem; padding:.4rem 0; border-bottom:1px solid var(--rule) }
+    .quote-details > div:first-child { border-top:1px solid var(--rule) }
+    .quote-details { font-size:.925rem }
+    .costs { width:100%; border-collapse:collapse; font-size:.925rem; margin:.95rem 0 }
+    .costs caption { text-align:left; font-weight:650; margin-bottom:.4rem }
+    .costs th,.costs td { padding:.4rem .65rem; border-bottom:1px solid var(--rule); text-align:left }
+    .costs th { font-weight:400 }
+    .costs thead th { color:var(--muted); font-size:.82rem; background:#f4f6f3; font-weight:600 }
+    .costs th:last-child,.costs td:last-child { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+    .costs tfoot th,.costs tfoot td { color:var(--green); background:var(--light); font-weight:650 }
     .actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.9rem }
     .actions:empty { display:none }
     .changes { padding:.7rem .85rem; margin:.75rem 0; border:1px solid #d9a58d; border-radius:.5rem; background:#fffaf7 }
@@ -42,43 +58,56 @@
     .changes li + li { margin-top:.3rem }
     .changes del { color:var(--muted) }
     .changes ins { color:var(--rust); text-decoration:none; font-weight:700 }
-    .audit { border-top:.24rem solid var(--green) }
-    .audit h2 { font-size:1.5rem }
-    .audit ol { padding-left:1.2rem; margin:.55rem 0 0; font-size:.89rem }
-    .audit li { margin-bottom:.45rem }
-    .counts { display:flex; gap:1rem; flex-wrap:wrap; margin-top:.65rem; font-size:.88rem; color:var(--muted) }
-    .counts strong { display:block; font-size:1.02rem; color:var(--ink); font-variant-numeric:tabular-nums }
+    .counts { border:1px solid var(--rule); border-radius:.5rem; background:#f4f6f3; margin:.8rem 0 0 }
+    .counts > div { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:1rem; padding:.45rem .75rem }
+    .counts > div + div { border-top:1px solid var(--rule) }
+    .counts dt { font-size:.9rem }
+    .counts dd { color:var(--ink); font-size:1rem; font-weight:650; font-variant-numeric:tabular-nums }
+    .receipt-note { margin:.8rem 0 0 }
+    .activity { margin-top:.85rem }
+    .activity h3 { font-size:.875rem; font-weight:650; margin:0 0 .35rem }
+    .activity ol { padding-left:1.15rem; margin:0; font-size:.875rem; color:var(--muted) }
+    .activity li + li { margin-top:.35rem }
     @media(max-width:740px) { .grid { grid-template-columns:1fr } }
-    @media(max-width:390px) { .scenario label { min-width:0; width:100% } }
+    @media(max-width:540px) { .scenario { grid-template-columns:minmax(0,1fr) } .scenario button { justify-self:start } }
   </style>
 </head>
 <body>
 <main>
-  <header><strong>Product Breakdowns</strong><span>Checkout simulator</span></header>
+  <header><strong class="wordmark">Product Breakdowns</strong><span>Checkout simulator</span></header>
   <section class="intro">
     <h1>The Purchase Preview</h1>
     <p>Find a black pair of wireless noise-canceling headphones under $200, delivered by Saturday, with free returns. Try a checkout and see what happens when the offer or payment status changes.</p>
   </section>
   <div class="scenario">
-    <label for="scenario">Checkout scenario
-      <select id="scenario">
-        <option value="unchanged">Terms stay the same</option>
-        <option value="price">Price changes after approval</option>
-        <option value="seller">Seller changes at the same price</option>
-        <option value="claim">Required product claim is unverified</option>
-        <option value="expired">Quote expires after approval</option>
-        <option value="challenge">Issuer requests verification</option>
-        <option value="timeout">Merchant response is lost</option>
-        <option value="revoke">Shopper revokes permission</option>
-      </select>
-    </label>
+    <label for="scenario">Checkout scenario</label>
+    <select id="scenario">
+      <option value="unchanged">Terms stay the same</option>
+      <option value="price">Price changes after approval</option>
+      <option value="seller">Seller changes at the same price</option>
+      <option value="claim">Required product claim is unverified</option>
+      <option value="expired">Quote expires after approval</option>
+      <option value="challenge">Issuer requests verification</option>
+      <option value="timeout">Merchant response is lost</option>
+      <option value="revoke">Shopper revokes permission</option>
+    </select>
     <button type="button" id="reset">Restart scenario</button>
   </div>
   <div class="grid">
     <section class="panel" aria-labelledby="screen-title">
       <h2 id="screen-title">Review the merchant quote</h2>
       <p class="small" id="approval"></p>
-      <dl id="quote"></dl>
+      <dl class="quote-details" id="quote"></dl>
+      <table class="costs">
+        <caption>Cost breakdown</caption>
+        <thead><tr><th scope="col">Charge</th><th scope="col">Amount</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Item price</th><td id="item-price"></td></tr>
+          <tr><th scope="row">Shipping</th><td id="shipping-cost"></td></tr>
+          <tr><th scope="row">Tax</th><td id="tax-cost"></td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td id="total-cost"></td></tr></tfoot>
+      </table>
       <section class="changes" id="changes" aria-labelledby="changes-title" hidden>
         <h3 id="changes-title">What changed after approval</h3>
         <ul id="change-list"></ul>
@@ -86,14 +115,18 @@
       <div class="status" id="status" role="status"></div>
       <div class="actions" id="actions"></div>
     </section>
-    <aside class="panel audit" aria-label="Purchase and payment events">
-      <h2>Transaction receipt</h2>
-      <div class="counts">
-        <div><strong id="payments">0</strong> captured payments</div>
-        <div><strong id="orders">0</strong> orders</div>
-        <div><strong id="refunds">0</strong> refunds</div>
-      </div>
-      <ol id="events"></ol>
+    <aside class="panel" aria-labelledby="receipt-title">
+      <h2 id="receipt-title">Transaction receipt</h2>
+      <dl class="counts">
+        <div><dt>Captured payments</dt><dd id="payments">0</dd></div>
+        <div><dt>Orders</dt><dd id="orders">0</dd></div>
+        <div><dt>Refunds</dt><dd id="refunds">0</dd></div>
+      </dl>
+      <p class="small receipt-note" id="receipt-note"></p>
+      <section class="activity" id="activity" aria-labelledby="activity-title" hidden>
+        <h3 id="activity-title">Activity</h3>
+        <ol id="events"></ol>
+      </section>
     </aside>
   </div>
   <p class="small">All sellers, products, payment decisions and order events are fictional. The demo uses local state and asks for no payment details.</p>
@@ -130,7 +163,7 @@
     state = {
       scenario, quote: { ...baseQuote }, approval: null, stage: "review",
       faultReached: false, revoked: false, previousQuote: null, note: messages[scenario],
-      ledger: new Map(), events: ["Merchant issued quote Q1 with a fixed SKU, seller, total and return policy."]
+      ledger: new Map(), events: []
     };
     if (scenario === "claim") {
       state.quote.claim = "Unverified for this SKU";
@@ -282,28 +315,37 @@
     const { stage, quote, approval, scenario } = state;
     $("screen-title").textContent = screens[stage];
     $("screen-title").tabIndex = -1;
-    $("approval").textContent = approval ? `Approved quote Q${approval.version} for ${amount(approval.total)}` : "Awaiting valid approval";
+    const approvalStatus = quote.eligible ? "Awaiting valid approval" : "This quote cannot be approved";
+    $("approval").textContent = approval ? `Approved quote Q${approval.version} for ${amount(approval.total)}` : approvalStatus;
     $("status").textContent = state.note;
     $("status").classList.toggle("problem", !quote.eligible || ["unknown", "blocked", "challenge"].includes(stage));
     $("quote").replaceChildren();
     const rows = [
       ["Quote", `Q${quote.version}`], ["Product", quote.name], ["SKU", quote.sku], ["Seller", quote.seller],
-      ["Evidence", quote.claim], ["Delivery", quote.delivery], ["Terms", quote.returns],
-      ["Price", amount(quote.item)], ["Shipping", amount(quote.shipping)], ["Tax", amount(quote.tax)], ["Total", amount(total(quote))]
+      ["Evidence", quote.claim], ["Delivery", quote.delivery], ["Returns", quote.returns]
     ];
     rows.forEach(([label, value]) => {
+      const row = document.createElement("div");
       const term = document.createElement("dt");
       const detail = document.createElement("dd");
       term.textContent = label;
       detail.textContent = value;
-      if (label === "Total") detail.className = "total";
-      $("quote").append(term, detail);
+      row.append(term, detail);
+      $("quote").append(row);
     });
+    $("item-price").textContent = amount(quote.item);
+    $("shipping-cost").textContent = amount(quote.shipping);
+    $("tax-cost").textContent = amount(quote.tax);
+    $("total-cost").textContent = amount(total(quote));
     renderChanges();
     $("payments").textContent = state.ledger.size;
     $("orders").textContent = state.ledger.size;
     $("refunds").textContent = [...state.ledger.values()].filter(entry => entry.refunded).length;
-    $("events").replaceChildren(...state.events.map(text => {
+    const showActivity = state.events.length > 1;
+    $("activity").hidden = !showActivity;
+    $("receipt-note").hidden = showActivity;
+    $("receipt-note").textContent = showActivity ? "" : (state.events[0] ?? "Merchant issued quote Q1 for review.");
+    $("events").replaceChildren(...(showActivity ? state.events : []).map(text => {
       const line = document.createElement("li");
       line.textContent = text;
       return line;

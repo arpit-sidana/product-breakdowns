@@ -2,9 +2,9 @@
 
 This Product Breakdowns issue follows an agentic purchase from recommendation through merchant quote, buyer approval, payment, and recovery. The research covers the 2026 Black Friday and Cyber Monday shopping period.
 
-- [Substack-ready Word article](when-ai-clicks-buy.docx) contains the full narrative, two inline technical figures, and What I’d Build Next.
+- [Substack-ready Word article](when-ai-clicks-buy.docx) contains the full narrative and three inline figures. Figure 3 shows where the Purchase Preview adds changed-terms review and order recovery.
 - [Run The Purchase Preview](https://arpit-sidana.github.io/product-breakdowns/issues/when-ai-clicks-buy/prototype.html?case=seller) or [read the simulator source](prototype.html). The HTML file also runs directly in a browser.
-- [Editable architecture and authorization figures](commerce-architecture.drawio) open in diagrams.net.
+- [Editable architecture, authorization, and Purchase Preview figures](commerce-architecture.drawio) open in diagrams.net.
 
 ## Try the prototype
 
