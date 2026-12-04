@@ -5,21 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>The Purchase Preview · Product Breakdowns</title>
   <style>
-    :root { color-scheme: light; --paper:#f5f3ed; --surface:#fffefa; --ink:#202925; --muted:#505d55; --rule:#d8ded5; --green:#185346; --light:#e6f0eb; --rust:#8b3e23; --warn:#f8ebe4; font:16px/1.52 system-ui,sans-serif }
+    :root { color-scheme: light; --paper:#f3f5f2; --surface:#fff; --ink:#18201d; --muted:#475650; --rule:#d7dfd9; --green:#185346; --light:#e6f1ec; --rust:#7a471b; --warn:#fbf0db; --indigo:#4b536c; --indigo-light:#edf0f7; font:16px/1.48 Arial,system-ui,sans-serif }
     *,*::before,*::after { box-sizing:border-box }
+    [hidden] { display:none !important }
     body { margin:0; background:var(--paper); color:var(--ink) }
     main { max-width:75rem; margin:auto; padding:1.2rem clamp(1rem,4vw,3rem) 3rem }
-    header { display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; border-bottom:1px solid var(--rule); padding-bottom:.85rem }
-    .wordmark { font-size:clamp(1.1rem,2.1vw,1.4rem); font-weight:720; letter-spacing:-.035em }
+    header { display:flex; justify-content:space-between; align-items:center; gap:.75rem; border-bottom:1px solid var(--rule); padding-bottom:.85rem }
+    .wordmark { display:inline-flex; gap:.55rem; align-items:center; font-size:clamp(1.08rem,2.1vw,1.23rem); font-weight:700; letter-spacing:-.025em }
+    .wordmark::before { content:""; height:1.7rem; width:1.7rem; border-radius:.45rem; background:linear-gradient(to right,transparent 24%,var(--surface) 24% 34%,transparent 34% 46%,var(--surface) 46% 56%,transparent 56% 68%,var(--surface) 68% 78%,transparent 78%) center / 100% 48% no-repeat,var(--green) }
     header span,.small { font-size:.875rem; color:var(--muted) }
     header span { text-align:right }
     h1,h2 { font-weight:650; letter-spacing:-.035em; line-height:1.2; margin:0 0 .45em }
     h1 { font-size:clamp(1.65rem,3vw,2.25rem) }
     h2 { font-size:clamp(1.18rem,2vw,1.38rem) }
     p { margin:.4rem 0 .8rem }
-    .intro { margin:1.65rem 0 1.35rem; max-width:53rem }
-    .intro p { max-width:45rem; color:var(--muted) }
-    .grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:1rem; align-items:start }
+    .intro { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin:1.35rem 0 1rem }
+    .intro p { max-width:36rem; color:var(--muted); margin-bottom:0 }
+    .grid { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); gap:1rem; align-items:start }
     .panel { border:1px solid var(--rule); border-radius:.85rem; padding:clamp(1rem,3vw,1.35rem); background:var(--surface) }
     .scenario { display:grid; grid-template-columns:minmax(0,1fr) max-content; column-gap:.6rem; row-gap:.35rem; margin-bottom:1rem }
     .scenario label { grid-column:1 / -1; font-size:.875rem; font-weight:650 }
@@ -35,7 +37,7 @@
     button:disabled { cursor:default; opacity:.6 }
     :focus-visible { outline:3px solid var(--rust); outline-offset:3px }
     .status { padding:.68rem .75rem; background:var(--light); border-radius:.5rem; margin:.8rem 0 }
-    .status.problem { background:var(--warn); color:#672710 }
+    .status.problem { background:var(--warn); color:var(--rust) }
     .status:empty { display:none }
     dl { margin:.8rem 0 }
     dt { color:var(--muted) }
@@ -47,18 +49,18 @@
     .costs caption { text-align:left; font-weight:650; margin-bottom:.4rem }
     .costs th,.costs td { padding:.4rem .65rem; border-bottom:1px solid var(--rule); text-align:left }
     .costs th { font-weight:400 }
-    .costs thead th { color:var(--muted); font-size:.82rem; background:#f4f6f3; font-weight:600 }
+    .costs thead th { color:var(--muted); font-size:.82rem; background:var(--paper); font-weight:600 }
     .costs th:last-child,.costs td:last-child { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
     .costs tfoot th,.costs tfoot td { color:var(--green); background:var(--light); font-weight:650 }
     .actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.9rem }
     .actions:empty { display:none }
-    .changes { padding:.7rem .85rem; margin:.75rem 0; border:1px solid #d9a58d; border-radius:.5rem; background:#fffaf7 }
+    .changes { padding:.7rem .85rem; margin:.75rem 0; border:1px solid var(--rule); border-radius:.5rem; background:var(--warn) }
     .changes h3 { margin:0 0 .3rem; font-size:1rem }
     .changes ul { margin:0; padding-left:1.2rem }
     .changes li + li { margin-top:.3rem }
     .changes del { color:var(--muted) }
     .changes ins { color:var(--rust); text-decoration:none; font-weight:700 }
-    .counts { border:1px solid var(--rule); border-radius:.5rem; background:#f4f6f3; margin:.8rem 0 0 }
+    .counts { border:1px solid var(--rule); border-radius:.5rem; background:var(--paper); margin:.8rem 0 0 }
     .counts > div { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:1rem; padding:.45rem .75rem }
     .counts > div + div { border-top:1px solid var(--rule) }
     .counts dt { font-size:.9rem }
@@ -68,9 +70,9 @@
     .activity h3 { font-size:.875rem; font-weight:650; margin:0 0 .35rem }
     .activity ol { padding-left:1.15rem; margin:0; font-size:.875rem; color:var(--muted) }
     .activity li + li { margin-top:.35rem }
-    .mode-links { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0 0 }
-    .mode-links a { border:1px solid #a2afa4; color:var(--green); background:var(--surface); border-radius:.5rem; padding:.46rem .7rem; text-decoration:none; font-weight:650 }
-    .mode-links a[aria-current="true"] { color:#fff; border-color:var(--green); background:var(--green) }
+    .mode-links { display:flex; flex-wrap:wrap; gap:.22rem; padding:.22rem; border:1px solid var(--rule); border-radius:.7rem; background:var(--surface) }
+    .mode-links a { display:grid; min-height:44px; align-items:center; color:var(--muted); border-radius:.5rem; padding:.42rem .75rem; text-decoration:none; font-weight:650 }
+    .mode-links a[aria-current="true"] { color:var(--green); background:var(--light) }
     .rule-controls { display:flex; flex-wrap:wrap; gap:.65rem; align-items:end; margin:.8rem 0 }
     .rule-controls label { display:grid; gap:.3rem; font-size:.875rem; font-weight:650 }
     .rule-controls select { max-width:100% }
@@ -78,28 +80,59 @@
     .rule-controls .rule-actions { display:flex; flex-wrap:wrap; gap:.5rem; width:100% }
     .rule-controls .rule-check { display:flex; flex-direction:row; align-items:center; min-height:44px; gap:.4rem }
     .rule-controls .rule-check input { width:1rem; min-height:0; margin:0; accent-color:var(--green) }
-    .rule-terms { margin:.75rem 0; background:#f4f6f3; border:1px solid var(--rule); border-radius:.5rem; padding:.75rem 1rem }
-    .rule-terms p { margin:0 }
-    .rule-terms p + p { margin-top:.35rem }
-    .rule-result { margin-top:1rem }
-    .saved-rules { margin:.75rem 0; padding:0; list-style:none; font-size:.875rem }
-    .saved-rules li { border-bottom:1px solid var(--rule); padding:.45rem 0 }
+    .saved-rules { margin:.65rem 0; padding:0; list-style:none; font-size:.875rem }
+    .saved-rules:empty { display:none }
+    .saved-rules li { border-top:1px solid var(--rule); padding:.6rem 0 }
+    .task-card { display:flex; gap:1rem; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:1rem 1.15rem; margin-bottom:1rem; border:1px solid var(--rule); border-radius:.8rem; background:var(--light) }
+    .task-card h2 { margin-bottom:.2rem }
+    .task-card p { margin:0; color:var(--muted) }
+    .task-card dl { display:flex; flex-wrap:wrap; gap:1.2rem; margin:0 }
+    .task-card dt { font-size:.82rem }
+    .task-card dd { font-size:1.2rem; font-weight:700; font-variant-numeric:tabular-nums }
+    .offer-list { display:grid; gap:.65rem; margin:1rem 0 0; padding:0; list-style:none }
+    .offer { border:1px solid var(--rule); padding:.75rem .85rem; border-radius:.65rem }
+    .offer h3 { margin:0; font-size:1rem }
+    .offer-head,.offer-end { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.45rem }
+    .offer-price { font-size:1.17rem; font-weight:700; font-variant-numeric:tabular-nums }
+    .offer .small { margin:.22rem 0 .42rem }
+    .offer button { padding:.4rem .65rem; color:var(--green) }
+    .pill { display:inline-block; padding:.23rem .55rem; border-radius:.55rem; color:var(--indigo); background:var(--indigo-light); font-size:.8rem }
+    .pill[data-kind="success"] { color:var(--green); background:var(--light) }
+    .pill[data-kind="warning"] { color:var(--rust); background:var(--warn) }
+    .rule-toolbar,.dialog-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem }
+    .rule-toolbar h2,.dialog-head p { margin:0 }
+    .rule-toolbar button,.dialog-head button { color:var(--green); font-size:.86rem; padding-inline:.6rem }
+    .rail { display:grid; gap:1rem }
+    .edge-cases { border-top:1px solid var(--rule); margin-top:1.1rem; padding-top:.85rem }
+    .edge-cases summary { cursor:pointer; font-weight:650; color:var(--green) }
+    dialog { width:min(35rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); padding:1.3rem; border:1px solid var(--rule); border-radius:.9rem; color:var(--ink); background:var(--surface); box-shadow:0 1rem 3rem #18201d33 }
+    dialog::backdrop { background:#18201d80 }
+    .dialog-head { align-items:start }
     @media(max-width:740px) { .grid { grid-template-columns:1fr } }
     @media(max-width:540px) { .scenario { grid-template-columns:minmax(0,1fr) } .scenario button { justify-self:start } }
   </style>
 </head>
 <body>
 <main>
-  <header><strong class="wordmark">Product Breakdowns</strong><span>Checkout simulator</span></header>
+  <header><strong class="wordmark">Product Breakdowns</strong><span class="pill">Simulation</span></header>
   <section class="intro">
-    <h1>The Purchase Preview</h1>
-    <p>Find a $250 pair of headphones for under $200, in time for a birthday. Review a quote or set the terms an agent must meet before buying the gift.</p>
-    <nav class="mode-links" aria-label="Demo modes">
-      <a id="preview-link" href="?case=seller">Review a purchase</a>
-      <a id="rule-link" href="?case=rule">Set a buying rule</a>
+    <div>
+      <h1>The Purchase Preview</h1>
+      <p>Compare headphone deals and see what an agent can buy on your behalf.</p>
+    </div>
+    <nav class="mode-links" aria-label="Shopping workspace">
+      <a id="rule-link" href="?case=rule">Offers &amp; rules</a>
+      <a id="preview-link" href="?case=seller">Checkout review</a>
     </nav>
   </section>
-  <div class="scenario">
+  <section class="task-card" aria-labelledby="task-title">
+    <div>
+      <h2 id="task-title">Headphones for Saturday</h2>
+      <p>Wave over-ear · Black · Noise canceling</p>
+    </div>
+    <dl><div><dt>List price</dt><dd>$250</dd></div><div><dt>Gift budget</dt><dd>$200</dd></div></dl>
+  </section>
+  <div class="scenario" id="checkout-scenario">
     <label for="scenario">Checkout scenario</label>
     <select id="scenario">
       <option value="unchanged">Terms stay the same</option>
@@ -137,15 +170,65 @@
       <div class="actions" id="actions"></div>
     </section>
     <section class="panel" id="rule" aria-labelledby="rule-title" hidden>
-      <h2 id="rule-title">Permission to buy once</h2>
-      <p class="small">Set limits for each seller. The agent can buy one pair in total.</p>
-      <div class="rule-terms">
-        <p><strong>Gift</strong> Black Wave headphones, new, with verified noise cancellation</p>
-        <p><strong>Permission expires</strong> Friday at 6 p.m. in this simulation</p>
+      <div class="rule-toolbar">
+        <h2 id="rule-title">Compare offers</h2>
+        <button type="button" id="edit-rules">Edit rules</button>
       </div>
+      <p class="small">Prices include tax and shipping. The agent can use a saved rule to buy one gift.</p>
+      <div class="status" id="rule-result" role="status"></div>
+      <ul class="offer-list" id="offer-list"></ul>
+      <details class="edge-cases" id="edge-cases">
+        <summary>Test an edge case</summary>
+      <div class="rule-controls">
+        <label for="rule-offer">Merchant update
+          <select id="rule-offer">
+            <option value="seller">Bay Audio · $183, $15 return shipping</option>
+            <option value="match">North Market · $182, terms met</option>
+            <option value="alternate">Bay Audio · $189, free returns</option>
+            <option value="cost">North Market · total rises to $196</option>
+            <option value="delivery">North Market · delivery slips to Sunday</option>
+            <option value="gift">North Market · gift receipt unavailable</option>
+            <option value="variant">North Market · wrong headphone variant</option>
+            <option value="expiry">North Market · offer arrives after cutoff</option>
+          </select>
+        </label>
+        <button class="primary" type="button" id="run-rule" disabled>Simulate merchant update</button>
+      </div>
+      </details>
+    </section>
+    <div class="rail">
+      <section class="panel" id="rule-summary" aria-labelledby="rule-summary-title" hidden>
+        <h2 id="rule-summary-title">Seller permissions</h2>
+        <p class="small" id="rule-summary-note">Add the limits you want the agent to follow.</p>
+        <ul class="saved-rules" id="saved-rules" aria-label="Saved seller rules"></ul>
+        <button type="button" id="reset-rules">Start over</button>
+      </section>
+    <aside class="panel" aria-labelledby="receipt-title">
+      <h2 id="receipt-title">Transaction receipt</h2>
+      <dl class="counts">
+        <div><dt>Captured payments</dt><dd id="payments">0</dd></div>
+        <div><dt>Orders</dt><dd id="orders">0</dd></div>
+        <div><dt>Refunds</dt><dd id="refunds">0</dd></div>
+      </dl>
+      <p class="small receipt-note" id="receipt-note"></p>
+      <section class="activity" id="activity" aria-labelledby="activity-title" hidden>
+        <h3 id="activity-title">Activity</h3>
+        <ol id="events"></ol>
+      </section>
+    </aside>
+    </div>
+  </div>
+  <dialog id="rule-editor" aria-labelledby="editor-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="editor-title">Set a seller rule</h2>
+        <p class="small">Permission expires Friday at 6 p.m. in this simulation.</p>
+      </div>
+      <button type="button" id="close-editor">Done</button>
+    </div>
       <form class="rule-controls" id="rule-form">
         <label for="rule-merchant">Seller
-          <select id="rule-merchant">
+          <select id="rule-merchant" autofocus>
             <option>North Market</option>
             <option>Bay Audio Outlet</option>
           </select>
@@ -168,38 +251,8 @@
           <button type="button" id="revoke-rule" disabled>Revoke permission</button>
         </div>
       </form>
-      <ul class="saved-rules" id="saved-rules" aria-label="Saved seller rules"></ul>
-      <div class="rule-controls">
-        <label for="rule-offer">Merchant update
-          <select id="rule-offer">
-            <option value="seller">Bay Audio · $183, $15 return shipping</option>
-            <option value="match">North Market · $182, terms met</option>
-            <option value="alternate">Bay Audio · $189, free returns</option>
-            <option value="cost">North Market · total rises to $196</option>
-            <option value="delivery">North Market · delivery slips to Sunday</option>
-            <option value="gift">North Market · gift receipt unavailable</option>
-            <option value="variant">North Market · wrong headphone variant</option>
-            <option value="expiry">North Market · offer arrives after cutoff</option>
-          </select>
-        </label>
-        <button class="primary" type="button" id="run-rule" disabled>Simulate merchant update</button>
-      </div>
-      <div class="status rule-result" id="rule-result" role="status"></div>
-    </section>
-    <aside class="panel" aria-labelledby="receipt-title">
-      <h2 id="receipt-title">Transaction receipt</h2>
-      <dl class="counts">
-        <div><dt>Captured payments</dt><dd id="payments">0</dd></div>
-        <div><dt>Orders</dt><dd id="orders">0</dd></div>
-        <div><dt>Refunds</dt><dd id="refunds">0</dd></div>
-      </dl>
-      <p class="small receipt-note" id="receipt-note"></p>
-      <section class="activity" id="activity" aria-labelledby="activity-title" hidden>
-        <h3 id="activity-title">Activity</h3>
-        <ol id="events"></ol>
-      </section>
-    </aside>
-  </div>
+    <p class="status" id="editor-message" role="status"></p>
+  </dialog>
   <p class="small">The offers and payments are simulated. Everything runs in your browser without payment details.</p>
 </main>
 <script>
@@ -222,7 +275,7 @@
     challenge: "The simulated issuer can require an extra verification step.",
     timeout: "This scenario separates what the merchant did from what the shopping app heard.",
     revoke: "Purchase permission must still be valid at commitment.",
-    rule: "Save a rule for one seller, then simulate an offer."
+    rule: ""
   };
   const ruleOffers = {
     seller: { ...baseQuote, seller: "Bay Audio Outlet", returns: "$15 return shipping", returnFee: 1500 },
@@ -240,6 +293,7 @@
   const $ = id => document.getElementById(id);
   const ruleOperation = "one-gift";
   const defaultRule = { cap: 18500, deadline: "Saturday", maxReturnFee: 0, payment: "Rewards card", giftReceipt: true };
+  const displayedOffers = ["match", "seller", "alternate"];
   let state;
 
   function reset() {
@@ -254,6 +308,7 @@
       state.windowExpired = false;
       $("rule-merchant").value = baseQuote.seller;
       $("rule-offer").value = "seller";
+      $("edge-cases").open = false;
       loadRule();
     }
     if (scenario === "claim") {
@@ -284,7 +339,7 @@
     state.note = `${seller} may charge up to ${amount(rule.cap)} on the mock ${rule.payment.toLowerCase()} for an eligible offer.`;
     addEvent(`Saved ${seller} · ${amount(rule.cap)} cap · ${rule.payment}.`);
     render();
-    $("rule-offer").focus();
+    $("editor-message").textContent = `Saved permission for ${seller}.`;
   }
 
   function revokeRule() {
@@ -295,7 +350,8 @@
     state.note = `Revoked permission for ${seller}. An offer from this seller needs a new approval.`;
     addEvent(state.note);
     render();
-    $("run-rule").focus();
+    $("editor-message").textContent = state.note;
+    $("rule-merchant").focus();
   }
 
   function loadRule() {
@@ -319,11 +375,10 @@
     return null;
   }
 
-  function evaluateOffer() {
+  function evaluateOffer(offerKey) {
     const { rules, ledger } = state;
-    if (!rules.size) return;
     const existing = ledger.get(ruleOperation);
-    const offer = ruleOffers[$("rule-offer").value];
+    const offer = ruleOffers[offerKey];
     if (existing) {
       state.note = `Order ${existing.orderId} already used this gift’s permission. The new offer leaves the receipt at one order.`;
     } else {
@@ -334,13 +389,66 @@
         state.note = `Purchase paused at ${amount(total(offer))} because ${reason}.`;
       } else {
         ledger.set(ruleOperation, {
-          orderId: "PB-2001", seller: offer.seller, payment: rule.payment, giftReceipt: offer.giftReceipt, refunded: false
+          orderId: "PB-2001", offerKey, seller: offer.seller, payment: rule.payment, giftReceipt: offer.giftReceipt, refunded: false
         });
         state.note = `Order PB-2001 · ${offer.seller} · ${amount(total(offer))} on the mock ${rule.payment.toLowerCase()}. ${offer.giftReceipt ? "Gift receipt included." : "No gift receipt."}`;
       }
     }
     addEvent(state.note);
     render();
+  }
+
+  function createOfferCards() {
+    for (const key of displayedOffers) {
+      const offer = ruleOffers[key];
+      const card = document.createElement("li");
+      card.className = "offer";
+      const head = document.createElement("div");
+      head.className = "offer-head";
+      const name = document.createElement("h3");
+      name.textContent = offer.seller;
+      const price = document.createElement("span");
+      price.className = "offer-price";
+      price.textContent = amount(total(offer));
+      head.append(name, price);
+      const terms = document.createElement("p");
+      terms.className = "small";
+      terms.textContent = `${offer.delivery} · ${offer.returnFee ? offer.returns : "Free returns"} · Gift receipt`;
+      const foot = document.createElement("div");
+      foot.className = "offer-end";
+      const status = document.createElement("span");
+      status.className = "pill";
+      status.id = `offer-status-${key}`;
+      const check = document.createElement("button");
+      check.type = "button";
+      check.id = `offer-action-${key}`;
+      check.addEventListener("click", () => evaluateOffer(key));
+      foot.append(status, check);
+      card.append(head, terms, foot);
+      $("offer-list").append(card);
+    }
+  }
+
+  function renderOfferStatus() {
+    const order = state.ledger.get(ruleOperation);
+    for (const key of displayedOffers) {
+      const offer = ruleOffers[key];
+      const status = $(`offer-status-${key}`);
+      const action = $(`offer-action-${key}`);
+      if (order) {
+        const selected = order.offerKey === key;
+        status.dataset.kind = selected ? "success" : "neutral";
+        status.textContent = selected ? "Purchased in this demo" : "Gift already purchased";
+        action.textContent = "Check status";
+      } else {
+        const rule = state.rules.get(offer.seller);
+        const reason = ruleRejection(offer, rule);
+        status.dataset.kind = reason ? (rule ? "warning" : "neutral") : "success";
+        status.textContent = state.windowExpired ? "Permission expired" : !rule ? "Needs a seller rule" : reason ? "Outside your rule" : "Meets your rule";
+        action.textContent = reason ? "Check offer" : "Buy with rule";
+      }
+      action.setAttribute("aria-label", `${action.textContent} from ${offer.seller} at ${amount(total(offer))}`);
+    }
   }
 
   function approve() {
@@ -484,7 +592,7 @@
     const showActivity = state.events.length > 1;
     $("activity").hidden = !showActivity;
     $("receipt-note").hidden = showActivity;
-    const initialNote = state.rules ? "Save a buying rule to begin." : "Merchant issued quote Q1 for review.";
+    const initialNote = state.rules ? "Your orders and payments will appear here." : "Merchant issued quote Q1 for review.";
     $("receipt-note").textContent = showActivity ? "" : (state.events[0] ?? initialNote);
     $("events").replaceChildren(...(showActivity ? state.events : []).map(text => {
       const line = document.createElement("li");
@@ -497,11 +605,14 @@
     const { stage, quote, approval, scenario, rules } = state;
     $("preview").hidden = Boolean(rules);
     $("rule").hidden = !rules;
+    $("rule-summary").hidden = !rules;
+    $("checkout-scenario").hidden = Boolean(rules);
     $("preview-link").setAttribute("aria-current", String(!rules));
     $("rule-link").setAttribute("aria-current", String(Boolean(rules)));
     renderReceipt();
     if (rules) {
       const closed = state.windowExpired || state.ledger.has(ruleOperation);
+      $("edit-rules").disabled = closed;
       $("enable-rule").disabled = closed;
       $("revoke-rule").disabled = closed || !rules.get($("rule-merchant").value)?.active;
       $("run-rule").disabled = !rules.size;
@@ -518,6 +629,8 @@
       }));
       $("rule-result").textContent = state.note;
       $("rule-result").classList.toggle("problem", state.note.startsWith("Purchase paused"));
+      $("rule-summary-note").textContent = rules.size ? "One purchase across all sellers." : "Choose the limits and mock card for each seller.";
+      renderOfferStatus();
       return;
     }
     $("screen-title").textContent = screens[stage];
@@ -570,7 +683,7 @@
   }
 
   const linkedCase = new URL(location.href).searchParams.get("case");
-  if (Object.hasOwn(messages, linkedCase)) $("scenario").value = linkedCase;
+  $("scenario").value = Object.hasOwn(messages, linkedCase) ? linkedCase : "rule";
   $("scenario").addEventListener("change", () => {
     const url = new URL(location.href);
     url.searchParams.set("case", $("scenario").value);
@@ -578,10 +691,22 @@
     reset();
   });
   $("reset").addEventListener("click", reset);
-  $("rule-merchant").addEventListener("change", () => { loadRule(); render(); });
+  $("reset-rules").addEventListener("click", reset);
+  $("edit-rules").addEventListener("click", () => {
+    loadRule();
+    $("editor-message").textContent = "";
+    $("rule-editor").showModal();
+  });
+  $("close-editor").addEventListener("click", () => $("rule-editor").close());
+  $("rule-merchant").addEventListener("change", () => {
+    loadRule();
+    $("editor-message").textContent = "";
+    render();
+  });
   $("rule-form").addEventListener("submit", saveRule);
   $("revoke-rule").addEventListener("click", revokeRule);
-  $("run-rule").addEventListener("click", evaluateOffer);
+  $("run-rule").addEventListener("click", () => evaluateOffer($("rule-offer").value));
+  createOfferCards();
   reset();
 </script>
 </body>
