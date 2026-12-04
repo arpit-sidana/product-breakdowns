@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>The Purchase Preview · Product Breakdowns</title>
   <style>
-    :root { color-scheme: light; --paper:#f3f5f2; --surface:#fff; --ink:#18201d; --muted:#475650; --rule:#d7dfd9; --green:#185346; --light:#e6f1ec; --rust:#7a471b; --warn:#fbf0db; --indigo:#4b536c; --indigo-light:#edf0f7; font:16px/1.48 Arial,system-ui,sans-serif }
+    :root { color-scheme: light; --paper:#f3f5f2; --surface:#fff; --ink:#18201d; --muted:#475650; --rule:#d7dfd9; --control-border:#a2afa4; --control-height:44px; --green:#185346; --light:#e6f1ec; --rust:#7a471b; --warn:#fbf0db; --indigo:#4b536c; --indigo-light:#edf0f7; font:16px/1.48 Arial,system-ui,sans-serif }
     *,*::before,*::after { box-sizing:border-box }
     [hidden] { display:none !important }
     body { margin:0; background:var(--paper); color:var(--ink) }
     main { max-width:75rem; margin:auto; padding:1.2rem clamp(1rem,4vw,3rem) 3rem }
     header { display:flex; justify-content:space-between; align-items:center; gap:.75rem; border-bottom:1px solid var(--rule); padding-bottom:.85rem }
     .wordmark { display:inline-flex; gap:.55rem; align-items:center; font-size:clamp(1.08rem,2.1vw,1.23rem); font-weight:700; letter-spacing:-.025em }
-    .wordmark::before { content:""; height:1.7rem; width:1.7rem; border-radius:.45rem; background:linear-gradient(to right,transparent 24%,var(--surface) 24% 34%,transparent 34% 46%,var(--surface) 46% 56%,transparent 56% 68%,var(--surface) 68% 78%,transparent 78%) center / 100% 48% no-repeat,var(--green) }
+    .wordmark img { width:2rem; height:2rem; display:block; border-radius:.4rem; flex:none }
     header span,.small { font-size:.875rem; color:var(--muted) }
     header span { text-align:right }
     h1,h2 { font-weight:650; letter-spacing:-.035em; line-height:1.2; margin:0 0 .45em }
@@ -25,10 +25,10 @@
     .panel { border:1px solid var(--rule); border-radius:.85rem; padding:clamp(1rem,3vw,1.35rem); background:var(--surface) }
     .scenario { display:grid; grid-template-columns:minmax(0,1fr) max-content; column-gap:.6rem; row-gap:.35rem; margin-bottom:1rem }
     .scenario label { grid-column:1 / -1; font-size:.875rem; font-weight:650 }
-    .scenario select,.scenario button { block-size:44px }
-    button,select { font:inherit; min-height:44px; border-radius:.5rem; color:var(--ink); border:1px solid #a2afa4; background:var(--surface); padding:.45rem .8rem }
-    .scenario select {
-      width:100%; min-width:0; -webkit-appearance:none; appearance:none; padding-inline-end:2.3rem;
+    button,select,input[type="number"] { min-block-size:var(--control-height); border-radius:.5rem; border:1px solid var(--control-border); padding:.45rem .8rem; color:var(--ink); background:var(--surface); font:inherit }
+    select,input[type="number"] { display:block; width:100%; min-width:0; block-size:var(--control-height) }
+    select {
+      -webkit-appearance:none; appearance:none; padding-inline-end:2.3rem; text-overflow:ellipsis;
       background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
       background-position:right 17px center,right 12px center; background-size:5px 5px; background-repeat:no-repeat;
     }
@@ -73,17 +73,22 @@
     .mode-links { display:flex; flex-wrap:wrap; gap:.22rem; padding:.22rem; border:1px solid var(--rule); border-radius:.7rem; background:var(--surface) }
     .mode-links a { display:grid; min-height:44px; align-items:center; color:var(--muted); border-radius:.5rem; padding:.42rem .75rem; text-decoration:none; font-weight:650 }
     .mode-links a[aria-current="true"] { color:var(--green); background:var(--light) }
-    .rule-controls { display:flex; flex-wrap:wrap; gap:.65rem; align-items:end; margin:.8rem 0 }
-    .rule-controls label { display:grid; gap:.3rem; font-size:.875rem; font-weight:650 }
-    .rule-controls select { max-width:100% }
-    .rule-controls input { width:8rem; min-height:44px; border:1px solid #a2afa4; border-radius:.5rem; padding:.45rem .65rem; font:inherit }
-    .rule-controls .rule-actions { display:flex; flex-wrap:wrap; gap:.5rem; width:100% }
-    .rule-controls .rule-check { display:flex; flex-direction:row; align-items:center; min-height:44px; gap:.4rem }
-    .rule-controls .rule-check input { width:1rem; min-height:0; margin:0; accent-color:var(--green) }
+    .rule-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; align-items:end; margin:1rem 0 0 }
+    .control-label,.rule-controls > label { display:grid; min-width:0; gap:.35rem; font-size:.875rem; font-weight:650 }
+    .rule-actions { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:.5rem }
+    .rule-controls .rule-check { grid-column:1/-1; display:flex; align-items:center; min-block-size:var(--control-height); gap:.45rem }
+    .rule-check input,.payment-option input { width:1rem; height:1rem; margin:0; accent-color:var(--green) }
+    .wallet-choices { grid-column:1/-1; min-width:0; padding:0; margin:0; border:0 }
+    .wallet-choices legend { padding:0 0 .35rem; font-size:.875rem; font-weight:650 }
+    .wallet-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem }
+    .payment-option { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.55rem; align-items:center; min-height:3.8rem; padding:.55rem .7rem; border:1px solid var(--control-border); border-radius:.55rem; cursor:pointer }
+    .payment-option:has(:checked) { background:var(--light); border-color:var(--green) }
+    .payment-option strong,.payment-option small { display:block }
     .saved-rules { margin:.65rem 0; padding:0; list-style:none; font-size:.875rem }
     .saved-rules:empty { display:none }
     .saved-rules li { border-top:1px solid var(--rule); padding:.6rem 0 }
-    .task-card { display:flex; gap:1rem; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:1rem 1.15rem; margin-bottom:1rem; border:1px solid var(--rule); border-radius:.8rem; background:var(--light) }
+    .task-card { display:grid; grid-template-columns:clamp(5rem,11vw,8.4rem) minmax(0,1fr) auto; gap:1.1rem; align-items:center; padding:1rem; margin-bottom:1rem; border:1px solid var(--rule); border-radius:.8rem; background:var(--surface) }
+    .product-photo { display:block; width:100%; height:auto; border-radius:.5rem; aspect-ratio:1; object-fit:cover; background:var(--paper) }
     .task-card h2 { margin-bottom:.2rem }
     .task-card p { margin:0; color:var(--muted) }
     .task-card dl { display:flex; flex-wrap:wrap; gap:1.2rem; margin:0 }
@@ -95,7 +100,7 @@
     .offer-head,.offer-end { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.45rem }
     .offer-price { font-size:1.17rem; font-weight:700; font-variant-numeric:tabular-nums }
     .offer .small { margin:.22rem 0 .42rem }
-    .offer button { padding:.4rem .65rem; color:var(--green) }
+    .offer button { padding:.4rem .65rem; inline-size:8.4rem; max-inline-size:100%; margin-inline-start:auto; color:var(--green) }
     .pill { display:inline-block; padding:.23rem .55rem; border-radius:.55rem; color:var(--indigo); background:var(--indigo-light); font-size:.8rem }
     .pill[data-kind="success"] { color:var(--green); background:var(--light) }
     .pill[data-kind="warning"] { color:var(--rust); background:var(--warn) }
@@ -103,18 +108,36 @@
     .rule-toolbar h2,.dialog-head p { margin:0 }
     .rule-toolbar button,.dialog-head button { color:var(--green); font-size:.86rem; padding-inline:.6rem }
     .rail { display:grid; gap:1rem }
-    .edge-cases { border-top:1px solid var(--rule); margin-top:1.1rem; padding-top:.85rem }
+    .edge-cases { border-top:1px solid var(--rule); margin-top:1.1rem; padding-top:.85rem; container-type:inline-size }
     .edge-cases summary { cursor:pointer; font-weight:650; color:var(--green) }
+    .edge-controls { display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:end; gap:.65rem; margin:.8rem 0 .15rem }
+    .edge-controls button,.scenario button { block-size:var(--control-height) }
+    @container (max-width:28rem) {
+      .edge-controls { grid-template-columns:minmax(0,1fr) }
+    }
+    .receipt-heading { display:flex; gap:.55rem; align-items:center }
+    .receipt-icon { display:inline-block; flex:none; width:1.05rem; height:1.22rem; border:1.5px solid var(--green); border-radius:.19rem; background:linear-gradient(var(--green),var(--green)) 45% 37%/52% 1px no-repeat,linear-gradient(var(--green),var(--green)) 45% 66%/52% 1px no-repeat }
+    .order-record { margin:.7rem 0; padding:.66rem .75rem; background:var(--light); border-radius:.5rem }
+    .order-record div { display:grid; grid-template-columns:5rem minmax(0,1fr); gap:.35rem; align-items:baseline; font-size:.875rem; margin:.17rem 0 }
+    .order-record dd { font-weight:650; font-variant-numeric:tabular-nums }
     dialog { width:min(35rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); padding:1.3rem; border:1px solid var(--rule); border-radius:.9rem; color:var(--ink); background:var(--surface); box-shadow:0 1rem 3rem #18201d33 }
     dialog::backdrop { background:#18201d80 }
-    .dialog-head { align-items:start }
+    .dialog-head { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start }
     @media(max-width:740px) { .grid { grid-template-columns:1fr } }
-    @media(max-width:540px) { .scenario { grid-template-columns:minmax(0,1fr) } .scenario button { justify-self:start } }
+    @media(max-width:540px) {
+      .scenario { grid-template-columns:minmax(0,1fr) }
+      .task-card { grid-template-columns:4.5rem minmax(0,1fr); gap:.75rem }
+      .task-card dl { grid-column:1/-1; padding-top:.6rem; border-top:1px solid var(--rule) }
+    }
+    @media(max-width:410px) {
+      .rule-controls,.wallet-grid { grid-template-columns:minmax(0,1fr) }
+      .rule-actions { display:grid; grid-template-columns:minmax(0,1fr) }
+    }
   </style>
 </head>
 <body>
 <main>
-  <header><strong class="wordmark">Product Breakdowns</strong><span class="pill">Simulation</span></header>
+  <header><strong class="wordmark"><img src="assets/pb-logo.png" width="32" height="32" alt="">Product Breakdowns</strong><span class="pill">Simulation</span></header>
   <section class="intro">
     <div>
       <h1>The Purchase Preview</h1>
@@ -126,9 +149,11 @@
     </nav>
   </section>
   <section class="task-card" aria-labelledby="task-title">
+    <img class="product-photo" src="assets/wave-headphones.jpg" width="480" height="480" alt="Black Wave over-ear headphones">
     <div>
-      <h2 id="task-title">Headphones for Saturday</h2>
-      <p>Wave over-ear · Black · Noise canceling</p>
+      <h2 id="task-title">Wave ANC Headphones</h2>
+      <p>Wireless over-ear · Matte black · WAVE-ANC-BLK</p>
+      <p class="small">Gift needed by Saturday</p>
     </div>
     <dl><div><dt>List price</dt><dd>$250</dd></div><div><dt>Gift budget</dt><dd>$200</dd></div></dl>
   </section>
@@ -179,8 +204,8 @@
       <ul class="offer-list" id="offer-list"></ul>
       <details class="edge-cases" id="edge-cases">
         <summary>Test an edge case</summary>
-      <div class="rule-controls">
-        <label for="rule-offer">Merchant update
+      <div class="edge-controls">
+        <label class="control-label" for="rule-offer">Merchant update
           <select id="rule-offer">
             <option value="seller">Bay Audio · $183, $15 return shipping</option>
             <option value="match">North Market · $182, terms met</option>
@@ -204,7 +229,14 @@
         <button type="button" id="reset-rules">Start over</button>
       </section>
     <aside class="panel" aria-labelledby="receipt-title">
-      <h2 id="receipt-title">Transaction receipt</h2>
+      <h2 class="receipt-heading" id="receipt-title"><span class="receipt-icon" aria-hidden="true"></span>Transaction receipt</h2>
+      <dl class="order-record" id="order-record" aria-label="Order details" hidden>
+        <div><dt>Order</dt><dd id="receipt-order-id"></dd></div>
+        <div><dt>Seller</dt><dd id="receipt-seller"></dd></div>
+        <div><dt>Paid</dt><dd id="receipt-total"></dd></div>
+        <div><dt>Mock card</dt><dd id="receipt-payment"></dd></div>
+        <div><dt>Gift receipt</dt><dd id="receipt-gift"></dd></div>
+      </dl>
       <dl class="counts">
         <div><dt>Captured payments</dt><dd id="payments">0</dd></div>
         <div><dt>Orders</dt><dd id="orders">0</dd></div>
@@ -242,9 +274,13 @@
         <label for="rule-returns">Return shipping
           <select id="rule-returns"><option value="0">Free</option><option value="1500">Up to $15</option></select>
         </label>
-        <label for="rule-payment">Mock payment method
-          <select id="rule-payment"><option>Rewards card</option><option>Household card</option></select>
-        </label>
+        <fieldset class="wallet-choices">
+          <legend>Mock payment method</legend>
+          <div class="wallet-grid">
+            <label class="payment-option"><input type="radio" id="card-rewards" name="mock-card" value="Rewards card" checked><span><strong>Rewards card</strong><small>•••• 3842</small></span></label>
+            <label class="payment-option"><input type="radio" id="card-household" name="mock-card" value="Household card"><span><strong>Household card</strong><small>•••• 7129</small></span></label>
+          </div>
+        </fieldset>
         <label class="rule-check"><input id="rule-gift" type="checkbox" checked> Require a gift receipt</label>
         <div class="rule-actions">
           <button class="primary" id="enable-rule">Save permission</button>
@@ -293,6 +329,7 @@
   const $ = id => document.getElementById(id);
   const ruleOperation = "one-gift";
   const defaultRule = { cap: 18500, deadline: "Saturday", maxReturnFee: 0, payment: "Rewards card", giftReceipt: true };
+  const mockCards = { "Rewards card": "3842", "Household card": "7129" };
   const displayedOffers = ["match", "seller", "alternate"];
   let state;
 
@@ -331,7 +368,7 @@
       cap: Math.round($("rule-cap").valueAsNumber * 100),
       deadline: $("rule-delivery").value,
       maxReturnFee: Number($("rule-returns").value),
-      payment: $("rule-payment").value,
+      payment: document.querySelector('input[name="mock-card"]:checked').value,
       giftReceipt: $("rule-gift").checked,
       active: true
     };
@@ -359,7 +396,9 @@
     $("rule-cap").value = (rule.cap / 100).toFixed(2);
     $("rule-delivery").value = rule.deadline;
     $("rule-returns").value = String(rule.maxReturnFee);
-    $("rule-payment").value = rule.payment;
+    for (const card of document.querySelectorAll('input[name="mock-card"]')) {
+      card.checked = card.value === rule.payment;
+    }
     $("rule-gift").checked = rule.giftReceipt;
   }
 
@@ -389,7 +428,8 @@
         state.note = `Purchase paused at ${amount(total(offer))} because ${reason}.`;
       } else {
         ledger.set(ruleOperation, {
-          orderId: "PB-2001", offerKey, seller: offer.seller, payment: rule.payment, giftReceipt: offer.giftReceipt, refunded: false
+          orderId: "PB-2001", offerKey, seller: offer.seller, payment: rule.payment, amount: total(offer),
+          giftReceipt: offer.giftReceipt, refunded: false
         });
         state.note = `Order PB-2001 · ${offer.seller} · ${amount(total(offer))} on the mock ${rule.payment.toLowerCase()}. ${offer.giftReceipt ? "Gift receipt included." : "No gift receipt."}`;
       }
@@ -494,7 +534,10 @@
     if (!["approved", "challenge"].includes(state.stage) || !canCommit()) return;
     const { operation } = state.approval;
     if (!state.ledger.has(operation)) {
-      state.ledger.set(operation, { orderId: "PB-1001", refunded: false });
+      state.ledger.set(operation, {
+        orderId: "PB-1001", seller: state.quote.seller, payment: defaultRule.payment,
+        amount: state.approval.total, giftReceipt: state.quote.giftReceipt, refunded: false
+      });
       addEvent("Mock issuer approved. Merchant recorded one order and one captured payment.");
     }
     state.stage = responseLost ? "unknown" : "complete";
@@ -589,6 +632,15 @@
     $("payments").textContent = state.ledger.size;
     $("orders").textContent = state.ledger.size;
     $("refunds").textContent = [...state.ledger.values()].filter(entry => entry.refunded).length;
+    const order = state.ledger.values().next().value;
+    $("order-record").hidden = !order;
+    if (order) {
+      $("receipt-order-id").textContent = order.orderId;
+      $("receipt-seller").textContent = order.seller;
+      $("receipt-total").textContent = `${amount(order.amount)}${order.refunded ? " · Refunded" : ""}`;
+      $("receipt-payment").textContent = `${order.payment} •••• ${mockCards[order.payment]}`;
+      $("receipt-gift").textContent = order.giftReceipt ? "Included" : "Unavailable";
+    }
     const showActivity = state.events.length > 1;
     $("activity").hidden = !showActivity;
     $("receipt-note").hidden = showActivity;
