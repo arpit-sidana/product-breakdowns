@@ -25,6 +25,10 @@
     .intro { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.65rem 1.2rem; margin:0 0 1.2rem }
     .intro h1,.intro p { margin:0 }
     .intro p { max-width:34rem; color:var(--muted); font-size:.9rem; margin-top:.3rem }
+    .intro-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem .9rem }
+    button.demo-cta { display:inline-flex; align-items:center; gap:.45rem; background:#ffcf62; border-color:#c89629; color:#272015; font-weight:700 }
+    button.demo-cta:hover { background:#ffda85 }
+    .play-icon { inline-size:.62rem; block-size:.76rem; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%) }
     .grid { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(15rem,1fr); gap:clamp(.75rem,2vw,1.25rem); align-items:start }
     .panel { min-width:0; border:1px solid var(--rule); border-radius:.8rem; padding:clamp(.95rem,2.15vw,1.45rem); background:var(--surface); box-shadow:0 2px 3px #18201d05 }
     .scenario { display:grid; grid-template-columns:minmax(0,1fr) max-content; column-gap:.6rem; row-gap:.35rem; margin-bottom:1rem }
@@ -170,6 +174,23 @@
     .dialog-head { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; border-bottom:1px solid var(--rule); padding-bottom:.85rem }
     .rule-controls .rule-actions { justify-content:space-between; border-top:1px solid var(--rule); padding-top:.75rem }
     .page-note { margin:1.05rem 0 0; padding-top:.85rem; border-top:1px solid var(--rule) }
+    body[data-demo] { padding-bottom:var(--demo-player-height,8rem) }
+    .demo-player { position:fixed; inset:auto max(.7rem,env(safe-area-inset-right)) max(.7rem,env(safe-area-inset-bottom)) max(.7rem,env(safe-area-inset-left)); z-index:32; max-width:57rem; margin-inline:auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.65rem 1.05rem; padding:.75rem .9rem; border:1px solid #587569; border-radius:.8rem; background:#132e27; color:#fff; box-shadow:0 .45rem 1.6rem #102a2755 }
+    .demo-player p { margin:0 }
+    .demo-caption { flex:1 1 17rem; min-width:0 }
+    .demo-progress { color:#ffdb88; font-size:.77rem; font-weight:700 }
+    .demo-title { display:block; font-size:1.05rem; letter-spacing:-.016em; line-height:1.23 }
+    .demo-description { margin-top:.25rem !important; color:#e3efe7; font-size:.85rem; line-height:1.3 }
+    .demo-controls { display:flex; flex-wrap:wrap; gap:.4rem }
+    .demo-controls button { border-color:#78988a; background:#1e4438; color:#fff; font-size:.85rem; font-weight:650 }
+    .demo-controls button:hover { background:#306050 }
+    .demo-controls button:focus-visible { outline-color:#ffcf62 }
+    .demo-controls .demo-done { background:#ffcf62; color:#272015; border-color:#ffcf62 }
+    .demo-controls .demo-done:hover { background:#ffda85 }
+    .demo-scrim { display:none; position:fixed; inset:0; z-index:30; background:#0f211c98; backdrop-filter:blur(3px); pointer-events:none }
+    body[data-demo]:has(#rule-editor[open]) .demo-scrim { display:block }
+    body[data-demo] #rule-editor[open] { position:fixed; z-index:31; inset:max(.7rem,calc((100dvh - var(--demo-player-height,8rem) - 35rem) / 2)) 0 auto; margin:0 auto; max-height:calc(100dvh - var(--demo-player-height,8rem) - 2rem) }
+    .demo-highlight { outline:3px solid #c47b1b; outline-offset:2px }
     @media(max-width:720px) { .grid { grid-template-columns:1fr } }
     @media(max-width:540px) {
       .scenario { grid-template-columns:minmax(0,1fr) }
@@ -195,10 +216,13 @@
       <h1>The Purchase Preview</h1>
       <p>Shop across sellers and decide what your agent can buy.</p>
     </div>
-    <nav class="mode-links" aria-label="Shopping workspace">
-      <a id="rule-link" href="?case=rule">Offers &amp; rules</a>
-      <a id="preview-link" href="?case=seller">Checkout review</a>
-    </nav>
+    <div class="intro-actions">
+      <button type="button" class="demo-cta" id="play-demo"><span class="play-icon" aria-hidden="true"></span>Play demo</button>
+      <nav class="mode-links" aria-label="Shopping workspace">
+        <a id="rule-link" href="?case=rule">Offers &amp; rules</a>
+        <a id="preview-link" href="?case=seller">Checkout review</a>
+      </nav>
+    </div>
   </section>
   <section class="task-card" aria-labelledby="task-title">
     <img id="task-photo" class="product-photo" src="assets/sony-ult-wear.jpg" width="504" height="600" alt="Sony ULT WEAR headphones in black">
@@ -355,6 +379,18 @@
   </dialog>
   <p class="small page-note">Independent demo. Products and retailers are real. Offers, return terms, payments, and orders are simulated.</p>
 </main>
+<div class="demo-scrim" aria-hidden="true"></div>
+<aside class="demo-player" id="demo-player" aria-label="Guided demo" hidden>
+  <div class="demo-caption" role="status" aria-atomic="true">
+    <p class="demo-progress" id="demo-progress"></p>
+    <strong class="demo-title" id="demo-title"></strong>
+    <p class="demo-description" id="demo-description"></p>
+  </div>
+  <div class="demo-controls">
+    <button id="demo-toggle" type="button">Pause</button>
+    <button id="demo-exit" type="button">Stop demo</button>
+  </div>
+</aside>
 <script>
   const baseQuote = {
     version: 1, seller: "Amazon", sku: "WHULT900N/B", name: "Sony ULT WEAR · Black · New",
@@ -841,6 +877,155 @@
     }
   }
 
+  let guide;
+  const player = $("demo-player");
+  const editor = $("rule-editor");
+  const workspace = document.querySelector("main");
+
+  function selectDemoSeller(seller) {
+    $("rule-merchant").value = seller;
+    $("rule-merchant").dispatchEvent(new Event("change"));
+  }
+
+  // Use the same controls and checkout rules as the interactive workspace.
+  const demoSteps = [
+    { chapter: 1, title: "A $200 gift budget", detail: "Compare three sample offers for the same Sony headphones.", target: "#task-title", ms: 2600 },
+    { chapter: 2, title: "Give the agent a rule for each seller", detail: "Open the same editor you can use when you try the prototype.", target: "#edit-rules", ms: 1500 },
+    { chapter: 2, title: "Set the Target rule", detail: "$185 max on the mock Rewards card, with free returns and a gift receipt.", target: "#rule-returns", ms: 3000, act() {
+      $("edit-rules").click();
+      selectDemoSeller("Target");
+    } },
+    { chapter: 2, title: "Save the Target rule", detail: "This permission applies to the Target offer.", target: "#editor-message", ms: 1900, act: () => $("enable-rule").click() },
+    { chapter: 2, title: "Set a separate Best Buy rule", detail: "Raise the cap to $195 and switch to the mock Household card.", target: "label:has(#card-household)", ms: 3100, act() {
+      selectDemoSeller("Best Buy");
+      $("rule-cap").value = "195";
+      $("card-household").checked = true;
+    } },
+    { chapter: 2, title: "Save the Best Buy rule", detail: "The shopper still requires free returns and a gift receipt.", target: "#editor-message", ms: 1800, act: () => $("enable-rule").click() },
+    { chapter: 3, title: "Check the $183 Target offer", detail: "The sample price fits the budget. Look at the return terms.", target: "#offer-action-seller", ms: 2100, act: () => $("close-editor").click() },
+    { chapter: 3, title: "The agent pauses the purchase", detail: "The sample has $15 return shipping. No order or payment is created.", target: "#rule-result", ms: 3500, act: () => $("offer-action-seller").click() },
+    { chapter: 4, title: "Try the $189 Best Buy offer", detail: "The sample includes free returns and a gift receipt.", target: "#offer-action-alternate", ms: 2200 },
+    { chapter: 4, title: "One order, on the right card", detail: "The receipt shows $189.00 on the mock Household card ending in 7129.", target: "#order-record", ms: 3700, act: () => $("offer-action-alternate").click() },
+    { chapter: 5, title: "Check another offer", detail: "The Amazon quote is still there. The gift permission has already been used.", target: "#offer-action-match", ms: 2200 },
+    { chapter: 5, title: "The receipt stays at one order", detail: "Checking Amazon adds no payment or order.", target: "#orders", ms: 3100, act: () => $("offer-action-match").click() },
+  ];
+
+  function frameDemoTarget(target) {
+    guide.highlight?.classList.remove("demo-highlight");
+    guide.highlight = document.querySelector(target);
+    const highlight = guide.highlight;
+    highlight.classList.add("demo-highlight");
+    const box = highlight.getBoundingClientRect();
+    if (editor.open) {
+      const boundary = editor.getBoundingClientRect();
+      if (box.top < boundary.top + 8 || box.bottom > boundary.bottom - 8) {
+        editor.scrollTop += box.top - boundary.top - 18;
+      }
+      return;
+    }
+    const limit = player.getBoundingClientRect().top - 14;
+    if (box.top < 16 || box.bottom > limit) {
+      const top = Math.max(16, (limit - box.height) / 2);
+      const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+      window.scrollTo({ top: scrollY + box.top - top, behavior });
+    }
+  }
+
+  function queueDemoStep() {
+    guide.deadline = performance.now() + guide.remaining;
+    guide.timer = setTimeout(advanceDemo, guide.remaining);
+  }
+
+  function advanceDemo() {
+    const step = demoSteps[guide.next++];
+    if (!step) {
+      guide.finished = true;
+      $("demo-progress").textContent = "Demo complete";
+      $("demo-title").textContent = "One gift, one mock payment";
+      $("demo-description").textContent = "Replay the walkthrough or take over and try your own rules.";
+      $("demo-toggle").textContent = "Replay demo";
+      $("demo-exit").textContent = "Try it yourself";
+      $("demo-exit").classList.add("demo-done");
+      return;
+    }
+    step.act?.();
+    $("demo-progress").textContent = `Step ${step.chapter} of 5`;
+    $("demo-title").textContent = step.title;
+    $("demo-description").textContent = step.detail;
+    frameDemoTarget(step.target);
+    guide.remaining = step.ms;
+    queueDemoStep();
+  }
+
+  function startDemo() {
+    const before = guide?.before ?? {
+      state, scroll: scrollY, merchant: $("rule-merchant").value,
+      offer: $("rule-offer").value, edge: $("edge-cases").open, activity: $("activity").open
+    };
+    guide?.highlight?.classList.remove("demo-highlight");
+    guide = { before, next: 0, paused: false, finished: false };
+    player.hidden = false;
+    document.body.dataset.demo = "";
+    $("demo-toggle").textContent = "Pause";
+    $("demo-exit").textContent = "Stop demo";
+    $("demo-exit").classList.remove("demo-done");
+    $("demo-toggle").focus({ preventScroll: true });
+    workspace.inert = true;
+    $("scenario").value = "rule";
+    reset();
+    $("activity").open = false;
+    advanceDemo();
+  }
+
+  function toggleDemo() {
+    if (guide.finished) {
+      startDemo();
+      return;
+    }
+    guide.paused = !guide.paused;
+    $("demo-toggle").textContent = guide.paused ? "Resume" : "Pause";
+    if (guide.paused) {
+      clearTimeout(guide.timer);
+      guide.remaining = Math.max(0, guide.deadline - performance.now());
+    } else {
+      queueDemoStep();
+    }
+  }
+
+  function stopDemo() {
+    const { before, highlight, timer } = guide;
+    clearTimeout(timer);
+    highlight?.classList.remove("demo-highlight");
+    editor.close();
+    player.hidden = true;
+    workspace.inert = false;
+    delete document.body.dataset.demo;
+    guide = undefined;
+    state = before.state;
+    $("scenario").value = state.scenario;
+    $("rule-merchant").value = before.merchant;
+    $("rule-offer").value = before.offer;
+    $("edge-cases").open = before.edge;
+    $("activity").open = before.activity;
+    if (state.rules) loadRule();
+    render();
+    window.scrollTo({ top: before.scroll, behavior: "instant" });
+    $("play-demo").focus({ preventScroll: true });
+  }
+
+  new ResizeObserver(() => {
+    document.body.style.setProperty("--demo-player-height", `${player.offsetHeight + 18}px`);
+  }).observe(player);
+  $("play-demo").addEventListener("click", startDemo);
+  $("demo-toggle").addEventListener("click", toggleDemo);
+  $("demo-exit").addEventListener("click", stopDemo);
+  document.addEventListener("keydown", event => {
+    if (guide && event.key === "Escape") {
+      event.preventDefault();
+      stopDemo();
+    }
+  });
+
   const linkedCase = new URL(location.href).searchParams.get("case");
   $("scenario").value = Object.hasOwn(messages, linkedCase) ? linkedCase : "rule";
   $("scenario").addEventListener("change", () => {
@@ -854,7 +1039,8 @@
   $("edit-rules").addEventListener("click", () => {
     loadRule();
     $("editor-message").textContent = "";
-    $("rule-editor").showModal();
+    if (guide) editor.show();
+    else editor.showModal();
   });
   $("close-editor").addEventListener("click", () => $("rule-editor").close());
   $("rule-merchant").addEventListener("change", () => {
