@@ -68,6 +68,17 @@
     .activity h3 { font-size:.875rem; font-weight:650; margin:0 0 .35rem }
     .activity ol { padding-left:1.15rem; margin:0; font-size:.875rem; color:var(--muted) }
     .activity li + li { margin-top:.35rem }
+    .mode-links { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0 0 }
+    .mode-links a { border:1px solid #a2afa4; color:var(--green); background:var(--surface); border-radius:.5rem; padding:.46rem .7rem; text-decoration:none; font-weight:650 }
+    .mode-links a[aria-current="true"] { color:#fff; border-color:var(--green); background:var(--green) }
+    .rule-controls { display:flex; flex-wrap:wrap; gap:.65rem; align-items:end; margin:.8rem 0 }
+    .rule-controls label { display:grid; gap:.3rem; font-size:.875rem; font-weight:650 }
+    .rule-controls select { max-width:100% }
+    .rule-controls input { width:8rem; min-height:44px; border:1px solid #a2afa4; border-radius:.5rem; padding:.45rem .65rem; font:inherit }
+    .rule-terms { margin:.75rem 0; background:#f4f6f3; border:1px solid var(--rule); border-radius:.5rem; padding:.75rem 1rem }
+    .rule-terms p { margin:0 }
+    .rule-terms p + p { margin-top:.35rem }
+    .rule-result { margin-top:1rem }
     @media(max-width:740px) { .grid { grid-template-columns:1fr } }
     @media(max-width:540px) { .scenario { grid-template-columns:minmax(0,1fr) } .scenario button { justify-self:start } }
   </style>
@@ -77,7 +88,11 @@
   <header><strong class="wordmark">Product Breakdowns</strong><span>Checkout simulator</span></header>
   <section class="intro">
     <h1>The Purchase Preview</h1>
-    <p>Find a black pair of wireless noise-canceling headphones under $200, delivered by Saturday, with free returns. Try a checkout and see what happens when the offer or payment status changes.</p>
+    <p>Shop for black noise-canceling headphones that arrive by Saturday. Review one purchase or try giving an agent permission to buy on your behalf.</p>
+    <nav class="mode-links" aria-label="Demo modes">
+      <a id="preview-link" href="?case=seller">Review a purchase</a>
+      <a id="rule-link" href="?case=rule">Set a buying rule</a>
+    </nav>
   </section>
   <div class="scenario">
     <label for="scenario">Checkout scenario</label>
@@ -90,11 +105,12 @@
       <option value="challenge">Issuer requests verification</option>
       <option value="timeout">Merchant response is lost</option>
       <option value="revoke">Shopper revokes permission</option>
+      <option value="rule">Buy within a standing rule</option>
     </select>
     <button type="button" id="reset">Restart scenario</button>
   </div>
   <div class="grid">
-    <section class="panel" aria-labelledby="screen-title">
+    <section class="panel" id="preview" aria-labelledby="screen-title">
       <h2 id="screen-title">Review the merchant quote</h2>
       <p class="small" id="approval"></p>
       <dl class="quote-details" id="quote"></dl>
@@ -114,6 +130,36 @@
       </section>
       <div class="status" id="status" role="status"></div>
       <div class="actions" id="actions"></div>
+    </section>
+    <section class="panel" id="rule" aria-labelledby="rule-title" hidden>
+      <h2 id="rule-title">Permission to buy once</h2>
+      <p class="small">The agent can watch for an offer and buy once within the terms you approve.</p>
+      <div class="rule-terms">
+        <p><strong>Item</strong> Wave headphones, black, new, verified noise cancellation</p>
+        <p><strong>Terms</strong> North Market, delivery by Saturday, free returns</p>
+        <p><strong>Expires</strong> Friday at 6 p.m. in this simulation</p>
+      </div>
+      <form class="rule-controls" id="rule-form">
+        <label for="rule-cap">Maximum total in USD
+          <input id="rule-cap" type="number" inputmode="decimal" min="1" max="999" step=".01" value="185.00" required>
+        </label>
+        <button class="primary" id="enable-rule">Save permission</button>
+        <button type="button" id="revoke-rule" disabled>Revoke permission</button>
+      </form>
+      <div class="rule-controls">
+        <label for="rule-offer">Merchant update
+          <select id="rule-offer">
+            <option value="seller">Seller changes · $183.00</option>
+            <option value="match">Qualifying offer · $182.00</option>
+            <option value="cost">Total goes up · $196.00</option>
+            <option value="delivery">Delivery slips · $182.00</option>
+            <option value="variant">Different headphone variant · $182.00</option>
+            <option value="expiry">Offer arrives after Friday cutoff</option>
+          </select>
+        </label>
+        <button class="primary" type="button" id="run-rule" disabled>Simulate merchant update</button>
+      </div>
+      <div class="status rule-result" id="rule-result" role="status"></div>
     </section>
     <aside class="panel" aria-labelledby="receipt-title">
       <h2 id="receipt-title">Transaction receipt</h2>
@@ -150,7 +196,16 @@
     expired: "Approval is scoped to the quote version and its validity window.",
     challenge: "The simulated issuer can require an extra verification step.",
     timeout: "This scenario separates what the merchant did from what the shopping app heard.",
-    revoke: "Purchase permission must still be valid at commitment."
+    revoke: "Purchase permission must still be valid at commitment.",
+    rule: "Set the total you would approve. The other terms are held fixed in this simulation."
+  };
+  const ruleOffers = {
+    seller: { ...baseQuote, seller: "Bay Audio Outlet", returns: "$15 return shipping" },
+    match: { ...baseQuote, item: 16800 },
+    cost: { ...baseQuote, item: 18100, tax: 1500 },
+    delivery: { ...baseQuote, item: 16800, delivery: "Sunday" },
+    variant: { ...baseQuote, item: 16800, sku: "WAVE-STD-BLK", eligible: false },
+    expiry: { ...baseQuote, item: 16800, expired: true }
   };
   const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
   const total = quote => quote.item + quote.shipping + quote.tax;
@@ -165,6 +220,11 @@
       faultReached: false, revoked: false, previousQuote: null, note: messages[scenario],
       ledger: new Map(), events: []
     };
+    if (scenario === "rule") {
+      state.rule = { status: "draft", cap: null };
+      $("rule-cap").value = "185.00";
+      $("rule-offer").value = "seller";
+    }
     if (scenario === "claim") {
       state.quote.claim = "Unverified for this SKU";
       state.quote.eligible = false;
@@ -175,6 +235,57 @@
 
   function addEvent(text) {
     state.events.push(text);
+  }
+
+  function saveRule(event) {
+    event.preventDefault();
+    const { rule } = state;
+    if (rule?.status !== "draft") return;
+    rule.cap = Math.round($("rule-cap").valueAsNumber * 100);
+    rule.status = "active";
+    state.note = `Permission active for one purchase up to ${amount(rule.cap)}. Waiting for a qualifying offer.`;
+    addEvent(`Shopper saved a one-time rule at ${amount(rule.cap)}, including tax and shipping.`);
+    render();
+    $("rule-offer").focus();
+  }
+
+  function revokeRule() {
+    if (state.rule?.status !== "active") return;
+    state.rule.status = "revoked";
+    state.note = "Permission revoked. Future offers require new approval.";
+    addEvent("Shopper revoked the standing rule.");
+    render();
+    $("run-rule").focus();
+  }
+
+  function evaluateOffer() {
+    const { rule, ledger } = state;
+    if (!rule || rule.status === "draft") return;
+    const operation = "buying-rule-1";
+    const existing = ledger.get(operation);
+    const offer = ruleOffers[$("rule-offer").value];
+    if (existing) {
+      state.note = `Permission used for order ${existing.orderId}. The new update creates no second order or payment.`;
+    } else {
+      if (rule.status === "active" && offer.expired) rule.status = "expired";
+      const changedTerms = [
+        [offer.sku !== baseQuote.sku || !offer.eligible, "the offer does not match the approved headphones"],
+        [offer.seller !== baseQuote.seller || offer.returns !== baseQuote.returns, "seller or return terms changed"],
+        [offer.delivery !== baseQuote.delivery, "delivery moved past Saturday"],
+        [total(offer) > rule.cap, `total is above your ${amount(rule.cap)} cap`]
+      ].filter(([changed]) => changed).map(([, reason]) => reason);
+      if (rule.status !== "active") {
+        state.note = `Purchase paused. Permission is ${rule.status}. No order or payment was created.`;
+      } else if (changedTerms.length) {
+        state.note = `Purchase paused at ${amount(total(offer))} because ${changedTerms.join(" and ")}. No order or payment was created.`;
+      } else {
+        rule.status = "used";
+        ledger.set(operation, { orderId: "PB-2001", refunded: false });
+        state.note = `Order PB-2001 confirmed at ${amount(total(offer))}. The offer met your buying rule, and your one-time permission is now used.`;
+      }
+    }
+    addEvent(state.note);
+    render();
   }
 
   function approve() {
@@ -311,8 +422,38 @@
     }
   }
 
+  function renderReceipt() {
+    $("payments").textContent = state.ledger.size;
+    $("orders").textContent = state.ledger.size;
+    $("refunds").textContent = [...state.ledger.values()].filter(entry => entry.refunded).length;
+    const showActivity = state.events.length > 1;
+    $("activity").hidden = !showActivity;
+    $("receipt-note").hidden = showActivity;
+    const initialNote = state.rule ? "Save a buying rule to begin." : "Merchant issued quote Q1 for review.";
+    $("receipt-note").textContent = showActivity ? "" : (state.events[0] ?? initialNote);
+    $("events").replaceChildren(...(showActivity ? state.events : []).map(text => {
+      const line = document.createElement("li");
+      line.textContent = text;
+      return line;
+    }));
+  }
+
   function render() {
-    const { stage, quote, approval, scenario } = state;
+    const { stage, quote, approval, scenario, rule } = state;
+    $("preview").hidden = Boolean(rule);
+    $("rule").hidden = !rule;
+    $("preview-link").setAttribute("aria-current", String(!rule));
+    $("rule-link").setAttribute("aria-current", String(Boolean(rule)));
+    renderReceipt();
+    if (rule) {
+      $("rule-cap").disabled = rule.status !== "draft";
+      $("enable-rule").disabled = rule.status !== "draft";
+      $("revoke-rule").disabled = rule.status !== "active";
+      $("run-rule").disabled = rule.status === "draft";
+      $("rule-result").textContent = state.note;
+      $("rule-result").classList.toggle("problem", state.note.startsWith("Purchase paused"));
+      return;
+    }
     $("screen-title").textContent = screens[stage];
     $("screen-title").tabIndex = -1;
     const approvalStatus = quote.eligible ? "Awaiting valid approval" : "This quote cannot be approved";
@@ -338,18 +479,6 @@
     $("tax-cost").textContent = amount(quote.tax);
     $("total-cost").textContent = amount(total(quote));
     renderChanges();
-    $("payments").textContent = state.ledger.size;
-    $("orders").textContent = state.ledger.size;
-    $("refunds").textContent = [...state.ledger.values()].filter(entry => entry.refunded).length;
-    const showActivity = state.events.length > 1;
-    $("activity").hidden = !showActivity;
-    $("receipt-note").hidden = showActivity;
-    $("receipt-note").textContent = showActivity ? "" : (state.events[0] ?? "Merchant issued quote Q1 for review.");
-    $("events").replaceChildren(...(showActivity ? state.events : []).map(text => {
-      const line = document.createElement("li");
-      line.textContent = text;
-      return line;
-    }));
     $("actions").replaceChildren();
     if (stage === "review" && quote.eligible) button(`Approve ${amount(total(quote))}`, approve, true);
     if (stage === "approved") {
@@ -382,6 +511,9 @@
     reset();
   });
   $("reset").addEventListener("click", reset);
+  $("rule-form").addEventListener("submit", saveRule);
+  $("revoke-rule").addEventListener("click", revokeRule);
+  $("run-rule").addEventListener("click", evaluateOffer);
   reset();
 </script>
 </body>

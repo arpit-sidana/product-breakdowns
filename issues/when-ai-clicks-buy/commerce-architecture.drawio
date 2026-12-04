@@ -296,6 +296,83 @@
       </root>
     </mxGraphModel>
   </diagram>
+  <diagram id="three-questions-behind-a-purchase" name="Three questions behind a purchase">
+    <mxGraphModel dx="1300" dy="960" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1100" pageHeight="354" background="#f7f9fe">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Three questions behind a purchase" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=36;fontStyle=1;fontColor=#14263b;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="50" y="30" width="1000" height="48" />
+        </mxCell>
+        <mxCell id="3" value="Examples from the specs. An integration can use different combinations." style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=17;fontStyle=0;fontColor=#425771;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="51" y="85" width="1000" height="26" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;arcSize=10;fillColor=#ffffff;strokeColor=#bac9da;strokeWidth=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="36" y="134" width="332" height="180" />
+        </mxCell>
+        <mxCell id="5" value="" style="rounded=1;arcSize=10;fillColor=#eaf3ff;strokeColor=none;strokeWidth=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="53" y="153" width="36" height="36" />
+        </mxCell>
+        <mxCell id="6" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%231462c0%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%2220%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M2%208h20M9%2014l2%202%204-5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="59" y="159" width="24" height="24" />
+        </mxCell>
+        <mxCell id="7" value="UCP Checkout" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#1462c0;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="99" y="153" width="260" height="36" />
+        </mxCell>
+        <mxCell id="8" value="What is the merchant offering?" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#14263b;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="53" y="200" width="303" height="28" />
+        </mxCell>
+        <mxCell id="9" value="Cart, total, terms," style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=21;fontStyle=0;fontColor=#425771;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="53" y="241" width="303" height="25" />
+        </mxCell>
+        <mxCell id="10" value="and the next action" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=21;fontStyle=0;fontColor=#425771;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="53" y="268" width="303" height="25" />
+        </mxCell>
+        <mxCell id="11" value="" style="rounded=1;arcSize=10;fillColor=#ffffff;strokeColor=#bac9da;strokeWidth=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="384" y="134" width="332" height="180" />
+        </mxCell>
+        <mxCell id="12" value="" style="rounded=1;arcSize=10;fillColor=#e4f6ee;strokeColor=none;strokeWidth=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="401" y="153" width="36" height="36" />
+        </mxCell>
+        <mxCell id="13" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23168263%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%2220%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M2%2010h20M6%2015h4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="407" y="159" width="24" height="24" />
+        </mxCell>
+        <mxCell id="14" value="ACP delegated payment" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#168263;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="447" y="153" width="260" height="36" />
+        </mxCell>
+        <mxCell id="15" value="How may the credential be used?" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#14263b;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="401" y="200" width="303" height="28" />
+        </mxCell>
+        <mxCell id="16" value="A token scoped to an amount," style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=21;fontStyle=0;fontColor=#425771;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="401" y="241" width="303" height="25" />
+        </mxCell>
+        <mxCell id="17" value="expiry, and permitted use" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=21;fontStyle=0;fontColor=#425771;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="401" y="268" width="303" height="25" />
+        </mxCell>
+        <mxCell id="18" value="" style="rounded=1;arcSize=10;fillColor=#ffffff;strokeColor=#bac9da;strokeWidth=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="732" y="134" width="332" height="180" />
+        </mxCell>
+        <mxCell id="19" value="" style="rounded=1;arcSize=10;fillColor=#f2ecff;strokeColor=none;strokeWidth=1;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="749" y="153" width="36" height="36" />
+        </mxCell>
+        <mxCell id="20" value="" style="shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%236e3fc2%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202l8%204v6c0%205-5%208-8%2010-3-2-8-5-8-10V6zM8%2012l3%203%205-6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="755" y="159" width="24" height="24" />
+        </mxCell>
+        <mxCell id="21" value="AP2 mandates" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=19;fontStyle=1;fontColor=#6e3fc2;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="795" y="153" width="260" height="36" />
+        </mxCell>
+        <mxCell id="22" value="What did the shopper permit?" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#14263b;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="749" y="200" width="303" height="28" />
+        </mxCell>
+        <mxCell id="23" value="Verifiable permission" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=21;fontStyle=0;fontColor=#425771;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="749" y="241" width="303" height="25" />
+        </mxCell>
+        <mxCell id="24" value="for a specific action" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=21;fontStyle=0;fontColor=#425771;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="749" y="268" width="303" height="25" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
   <diagram id="what-authorizes-the-order?" name="What authorizes the order?">
     <mxGraphModel dx="1300" dy="960" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1100" pageHeight="812" background="#f7f9fe">
       <root>
@@ -510,7 +587,7 @@
         <mxCell id="2" value="Where the Purchase Preview changes checkout" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=36;fontStyle=1;fontColor=#14263b;strokeColor=none;fillColor=none;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="50" y="30" width="1000" height="48" />
         </mxCell>
-        <mxCell id="3" value="A closer look at the review and recovery steps from Figure 2" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=17;fontStyle=0;fontColor=#425771;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+        <mxCell id="3" value="A closer look at quote validation and order recovery" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=17;fontStyle=0;fontColor=#425771;strokeColor=none;fillColor=none;" parent="1" vertex="1">
           <mxGeometry as="geometry" x="51" y="85" width="1000" height="26" />
         </mxCell>
         <mxCell id="4" value="Checkout sequence" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#425771;strokeColor=none;fillColor=none;" parent="1" vertex="1">
