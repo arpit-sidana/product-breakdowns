@@ -281,7 +281,7 @@
           <div class="paid-total"><dt id="receipt-amount-label">Total paid</dt><dd id="receipt-total"></dd></div>
           <div><dt>Order</dt><dd id="receipt-order-id"></dd></div>
           <div><dt>Seller</dt><dd id="receipt-seller"></dd></div>
-          <div><dt>Mock card</dt><dd id="receipt-payment"></dd></div>
+          <div><dt>Card</dt><dd id="receipt-payment"></dd></div>
           <div><dt>Gift receipt</dt><dd id="receipt-gift"></dd></div>
         </dl>
         <dl class="counts">
@@ -735,7 +735,7 @@
       $("receipt-order-id").textContent = order.orderId;
       $("receipt-seller").textContent = order.seller;
       $("receipt-total").textContent = amount(order.amount);
-      $("receipt-payment").textContent = `${order.payment} •••• ${mockCards[order.payment]}`;
+      $("receipt-payment").textContent = `${order.payment} ••••\u00a0${mockCards[order.payment]}`;
       $("receipt-gift").textContent = order.giftReceipt ? "Included" : "Unavailable";
     }
     const showActivity = state.events.length > 1;
