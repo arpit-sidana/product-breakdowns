@@ -75,10 +75,15 @@
     .rule-controls label { display:grid; gap:.3rem; font-size:.875rem; font-weight:650 }
     .rule-controls select { max-width:100% }
     .rule-controls input { width:8rem; min-height:44px; border:1px solid #a2afa4; border-radius:.5rem; padding:.45rem .65rem; font:inherit }
+    .rule-controls .rule-actions { display:flex; flex-wrap:wrap; gap:.5rem; width:100% }
+    .rule-controls .rule-check { display:flex; flex-direction:row; align-items:center; min-height:44px; gap:.4rem }
+    .rule-controls .rule-check input { width:1rem; min-height:0; margin:0; accent-color:var(--green) }
     .rule-terms { margin:.75rem 0; background:#f4f6f3; border:1px solid var(--rule); border-radius:.5rem; padding:.75rem 1rem }
     .rule-terms p { margin:0 }
     .rule-terms p + p { margin-top:.35rem }
     .rule-result { margin-top:1rem }
+    .saved-rules { margin:.75rem 0; padding:0; list-style:none; font-size:.875rem }
+    .saved-rules li { border-bottom:1px solid var(--rule); padding:.45rem 0 }
     @media(max-width:740px) { .grid { grid-template-columns:1fr } }
     @media(max-width:540px) { .scenario { grid-template-columns:minmax(0,1fr) } .scenario button { justify-self:start } }
   </style>
@@ -88,7 +93,7 @@
   <header><strong class="wordmark">Product Breakdowns</strong><span>Checkout simulator</span></header>
   <section class="intro">
     <h1>The Purchase Preview</h1>
-    <p>Shop for black noise-canceling headphones that arrive by Saturday. Review one purchase or try giving an agent permission to buy on your behalf.</p>
+    <p>Find a $250 pair of headphones for under $200, in time for a birthday. Review a quote or set the terms an agent must meet before buying the gift.</p>
     <nav class="mode-links" aria-label="Demo modes">
       <a id="preview-link" href="?case=seller">Review a purchase</a>
       <a id="rule-link" href="?case=rule">Set a buying rule</a>
@@ -118,7 +123,7 @@
         <caption>Cost breakdown</caption>
         <thead><tr><th scope="col">Charge</th><th scope="col">Amount</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Item price</th><td id="item-price"></td></tr>
+          <tr><th scope="row">Item after discount</th><td id="item-price"></td></tr>
           <tr><th scope="row">Shipping</th><td id="shipping-cost"></td></tr>
           <tr><th scope="row">Tax</th><td id="tax-cost"></td></tr>
         </tbody>
@@ -133,28 +138,48 @@
     </section>
     <section class="panel" id="rule" aria-labelledby="rule-title" hidden>
       <h2 id="rule-title">Permission to buy once</h2>
-      <p class="small">The agent can watch for an offer and buy once within the terms you approve.</p>
+      <p class="small">Set limits for each seller. The agent can buy one pair in total.</p>
       <div class="rule-terms">
-        <p><strong>Item</strong> Wave headphones, black, new, verified noise cancellation</p>
-        <p><strong>Terms</strong> North Market, delivery by Saturday, free returns</p>
-        <p><strong>Expires</strong> Friday at 6 p.m. in this simulation</p>
+        <p><strong>Gift</strong> Black Wave headphones, new, with verified noise cancellation</p>
+        <p><strong>Permission expires</strong> Friday at 6 p.m. in this simulation</p>
       </div>
       <form class="rule-controls" id="rule-form">
+        <label for="rule-merchant">Seller
+          <select id="rule-merchant">
+            <option>North Market</option>
+            <option>Bay Audio Outlet</option>
+          </select>
+        </label>
         <label for="rule-cap">Maximum total in USD
           <input id="rule-cap" type="number" inputmode="decimal" min="1" max="999" step=".01" value="185.00" required>
         </label>
-        <button class="primary" id="enable-rule">Save permission</button>
-        <button type="button" id="revoke-rule" disabled>Revoke permission</button>
+        <label for="rule-delivery">Latest delivery
+          <select id="rule-delivery"><option>Saturday</option><option>Sunday</option></select>
+        </label>
+        <label for="rule-returns">Return shipping
+          <select id="rule-returns"><option value="0">Free</option><option value="1500">Up to $15</option></select>
+        </label>
+        <label for="rule-payment">Mock payment method
+          <select id="rule-payment"><option>Rewards card</option><option>Household card</option></select>
+        </label>
+        <label class="rule-check"><input id="rule-gift" type="checkbox" checked> Require a gift receipt</label>
+        <div class="rule-actions">
+          <button class="primary" id="enable-rule">Save permission</button>
+          <button type="button" id="revoke-rule" disabled>Revoke permission</button>
+        </div>
       </form>
+      <ul class="saved-rules" id="saved-rules" aria-label="Saved seller rules"></ul>
       <div class="rule-controls">
         <label for="rule-offer">Merchant update
           <select id="rule-offer">
-            <option value="seller">Seller changes · $183.00</option>
-            <option value="match">Qualifying offer · $182.00</option>
-            <option value="cost">Total goes up · $196.00</option>
-            <option value="delivery">Delivery slips · $182.00</option>
-            <option value="variant">Different headphone variant · $182.00</option>
-            <option value="expiry">Offer arrives after Friday cutoff</option>
+            <option value="seller">Bay Audio · $183, $15 return shipping</option>
+            <option value="match">North Market · $182, terms met</option>
+            <option value="alternate">Bay Audio · $189, free returns</option>
+            <option value="cost">North Market · total rises to $196</option>
+            <option value="delivery">North Market · delivery slips to Sunday</option>
+            <option value="gift">North Market · gift receipt unavailable</option>
+            <option value="variant">North Market · wrong headphone variant</option>
+            <option value="expiry">North Market · offer arrives after cutoff</option>
           </select>
         </label>
         <button class="primary" type="button" id="run-rule" disabled>Simulate merchant update</button>
@@ -175,17 +200,17 @@
       </section>
     </aside>
   </div>
-  <p class="small">All sellers, products, payment decisions and order events are fictional. The demo uses local state and asks for no payment details.</p>
+  <p class="small">The offers and payments are simulated. Everything runs in your browser without payment details.</p>
 </main>
 <script>
   const baseQuote = {
     version: 1, seller: "North Market", sku: "WAVE-ANC-BLK", name: "Wave over-ear headphones · black · new",
     item: 16900, shipping: 0, tax: 1400, delivery: "By Saturday", returns: "Free returns within 30 days",
-    claim: "Active noise cancellation confirmed for this SKU", eligible: true
+    claim: "Active noise cancellation confirmed for this SKU", eligible: true, returnFee: 0, giftReceipt: true
   };
   const failures = {
     price: { updates: { item: 18100, tax: 1500 }, message: "Total changed from $183 to $196. Review the new quote before the order can proceed." },
-    seller: { updates: { seller: "Bay Audio Outlet", returns: "$15 return shipping", eligible: false }, message: "Total is still $183, but the seller and return policy changed. This offer violates your free-return requirement." },
+    seller: { updates: { seller: "Bay Audio Outlet", returns: "$15 return shipping", returnFee: 1500, eligible: false }, message: "Total is still $183. The new seller charges $15 for a return, so this quote needs your attention before purchase." },
     expired: { updates: {}, message: "The merchant replaced the expired quote. The price is unchanged. Review the new version before continuing." }
   };
   const messages = {
@@ -197,13 +222,15 @@
     challenge: "The simulated issuer can require an extra verification step.",
     timeout: "This scenario separates what the merchant did from what the shopping app heard.",
     revoke: "Purchase permission must still be valid at commitment.",
-    rule: "Set the total you would approve. The other terms are held fixed in this simulation."
+    rule: "Save a rule for one seller, then simulate an offer."
   };
   const ruleOffers = {
-    seller: { ...baseQuote, seller: "Bay Audio Outlet", returns: "$15 return shipping" },
+    seller: { ...baseQuote, seller: "Bay Audio Outlet", returns: "$15 return shipping", returnFee: 1500 },
     match: { ...baseQuote, item: 16800 },
+    alternate: { ...baseQuote, seller: "Bay Audio Outlet", item: 17500 },
     cost: { ...baseQuote, item: 18100, tax: 1500 },
     delivery: { ...baseQuote, item: 16800, delivery: "Sunday" },
+    gift: { ...baseQuote, item: 16800, giftReceipt: false },
     variant: { ...baseQuote, item: 16800, sku: "WAVE-STD-BLK", eligible: false },
     expiry: { ...baseQuote, item: 16800, expired: true }
   };
@@ -211,6 +238,8 @@
   const total = quote => quote.item + quote.shipping + quote.tax;
   const amount = cents => currency.format(cents / 100);
   const $ = id => document.getElementById(id);
+  const ruleOperation = "one-gift";
+  const defaultRule = { cap: 18500, deadline: "Saturday", maxReturnFee: 0, payment: "Rewards card", giftReceipt: true };
   let state;
 
   function reset() {
@@ -221,9 +250,11 @@
       ledger: new Map(), events: []
     };
     if (scenario === "rule") {
-      state.rule = { status: "draft", cap: null };
-      $("rule-cap").value = "185.00";
+      state.rules = new Map();
+      state.windowExpired = false;
+      $("rule-merchant").value = baseQuote.seller;
       $("rule-offer").value = "seller";
+      loadRule();
     }
     if (scenario === "claim") {
       state.quote.claim = "Unverified for this SKU";
@@ -239,49 +270,73 @@
 
   function saveRule(event) {
     event.preventDefault();
-    const { rule } = state;
-    if (rule?.status !== "draft") return;
-    rule.cap = Math.round($("rule-cap").valueAsNumber * 100);
-    rule.status = "active";
-    state.note = `Permission active for one purchase up to ${amount(rule.cap)}. Waiting for a qualifying offer.`;
-    addEvent(`Shopper saved a one-time rule at ${amount(rule.cap)}, including tax and shipping.`);
+    if (state.windowExpired || state.ledger.has(ruleOperation)) return;
+    const seller = $("rule-merchant").value;
+    const rule = {
+      cap: Math.round($("rule-cap").valueAsNumber * 100),
+      deadline: $("rule-delivery").value,
+      maxReturnFee: Number($("rule-returns").value),
+      payment: $("rule-payment").value,
+      giftReceipt: $("rule-gift").checked,
+      active: true
+    };
+    state.rules.set(seller, rule);
+    state.note = `${seller} may charge up to ${amount(rule.cap)} on the mock ${rule.payment.toLowerCase()} for an eligible offer.`;
+    addEvent(`Saved ${seller} · ${amount(rule.cap)} cap · ${rule.payment}.`);
     render();
     $("rule-offer").focus();
   }
 
   function revokeRule() {
-    if (state.rule?.status !== "active") return;
-    state.rule.status = "revoked";
-    state.note = "Permission revoked. Future offers require new approval.";
-    addEvent("Shopper revoked the standing rule.");
+    const seller = $("rule-merchant").value;
+    const rule = state.rules.get(seller);
+    if (!rule?.active) return;
+    rule.active = false;
+    state.note = `Revoked permission for ${seller}. An offer from this seller needs a new approval.`;
+    addEvent(state.note);
     render();
     $("run-rule").focus();
   }
 
+  function loadRule() {
+    const rule = state.rules.get($("rule-merchant").value) ?? defaultRule;
+    $("rule-cap").value = (rule.cap / 100).toFixed(2);
+    $("rule-delivery").value = rule.deadline;
+    $("rule-returns").value = String(rule.maxReturnFee);
+    $("rule-payment").value = rule.payment;
+    $("rule-gift").checked = rule.giftReceipt;
+  }
+
+  function ruleRejection(offer, rule) {
+    if (state.windowExpired) return "the buying window expired";
+    if (!rule) return `you have no saved rule for ${offer.seller}`;
+    if (!rule.active) return `you revoked permission for ${offer.seller}`;
+    if (offer.sku !== baseQuote.sku || !offer.eligible) return "the offer does not match the approved headphones";
+    if (offer.returnFee > rule.maxReturnFee) return `return shipping costs ${amount(offer.returnFee)}`;
+    if (offer.delivery === "Sunday" && rule.deadline === "Saturday") return "delivery moved past Saturday";
+    if (rule.giftReceipt && !offer.giftReceipt) return "the seller cannot provide a gift receipt";
+    if (total(offer) > rule.cap) return `the total exceeds your ${amount(rule.cap)} cap for ${offer.seller}`;
+    return null;
+  }
+
   function evaluateOffer() {
-    const { rule, ledger } = state;
-    if (!rule || rule.status === "draft") return;
-    const operation = "buying-rule-1";
-    const existing = ledger.get(operation);
+    const { rules, ledger } = state;
+    if (!rules.size) return;
+    const existing = ledger.get(ruleOperation);
     const offer = ruleOffers[$("rule-offer").value];
     if (existing) {
-      state.note = `Permission used for order ${existing.orderId}. The new update creates no second order or payment.`;
+      state.note = `Order ${existing.orderId} already used this gift’s permission. The new offer leaves the receipt at one order.`;
     } else {
-      if (rule.status === "active" && offer.expired) rule.status = "expired";
-      const changedTerms = [
-        [offer.sku !== baseQuote.sku || !offer.eligible, "the offer does not match the approved headphones"],
-        [offer.seller !== baseQuote.seller || offer.returns !== baseQuote.returns, "seller or return terms changed"],
-        [offer.delivery !== baseQuote.delivery, "delivery moved past Saturday"],
-        [total(offer) > rule.cap, `total is above your ${amount(rule.cap)} cap`]
-      ].filter(([changed]) => changed).map(([, reason]) => reason);
-      if (rule.status !== "active") {
-        state.note = `Purchase paused. Permission is ${rule.status}. No order or payment was created.`;
-      } else if (changedTerms.length) {
-        state.note = `Purchase paused at ${amount(total(offer))} because ${changedTerms.join(" and ")}. No order or payment was created.`;
+      if (offer.expired) state.windowExpired = true;
+      const rule = rules.get(offer.seller);
+      const reason = ruleRejection(offer, rule);
+      if (reason) {
+        state.note = `Purchase paused at ${amount(total(offer))} because ${reason}.`;
       } else {
-        rule.status = "used";
-        ledger.set(operation, { orderId: "PB-2001", refunded: false });
-        state.note = `Order PB-2001 confirmed at ${amount(total(offer))}. The offer met your buying rule, and your one-time permission is now used.`;
+        ledger.set(ruleOperation, {
+          orderId: "PB-2001", seller: offer.seller, payment: rule.payment, giftReceipt: offer.giftReceipt, refunded: false
+        });
+        state.note = `Order PB-2001 · ${offer.seller} · ${amount(total(offer))} on the mock ${rule.payment.toLowerCase()}. ${offer.giftReceipt ? "Gift receipt included." : "No gift receipt."}`;
       }
     }
     addEvent(state.note);
@@ -429,7 +484,7 @@
     const showActivity = state.events.length > 1;
     $("activity").hidden = !showActivity;
     $("receipt-note").hidden = showActivity;
-    const initialNote = state.rule ? "Save a buying rule to begin." : "Merchant issued quote Q1 for review.";
+    const initialNote = state.rules ? "Save a buying rule to begin." : "Merchant issued quote Q1 for review.";
     $("receipt-note").textContent = showActivity ? "" : (state.events[0] ?? initialNote);
     $("events").replaceChildren(...(showActivity ? state.events : []).map(text => {
       const line = document.createElement("li");
@@ -439,17 +494,28 @@
   }
 
   function render() {
-    const { stage, quote, approval, scenario, rule } = state;
-    $("preview").hidden = Boolean(rule);
-    $("rule").hidden = !rule;
-    $("preview-link").setAttribute("aria-current", String(!rule));
-    $("rule-link").setAttribute("aria-current", String(Boolean(rule)));
+    const { stage, quote, approval, scenario, rules } = state;
+    $("preview").hidden = Boolean(rules);
+    $("rule").hidden = !rules;
+    $("preview-link").setAttribute("aria-current", String(!rules));
+    $("rule-link").setAttribute("aria-current", String(Boolean(rules)));
     renderReceipt();
-    if (rule) {
-      $("rule-cap").disabled = rule.status !== "draft";
-      $("enable-rule").disabled = rule.status !== "draft";
-      $("revoke-rule").disabled = rule.status !== "active";
-      $("run-rule").disabled = rule.status === "draft";
+    if (rules) {
+      const closed = state.windowExpired || state.ledger.has(ruleOperation);
+      $("enable-rule").disabled = closed;
+      $("revoke-rule").disabled = closed || !rules.get($("rule-merchant").value)?.active;
+      $("run-rule").disabled = !rules.size;
+      $("saved-rules").replaceChildren(...[...rules].map(([seller, rule]) => {
+        const row = document.createElement("li");
+        const status = rule.active ? (closed ? "Closed" : "Active") : "Revoked";
+        const returns = rule.maxReturnFee ? `Returns up to ${amount(rule.maxReturnFee)}` : "Free returns";
+        const receipt = rule.giftReceipt ? "Gift receipt required" : "Gift receipt optional";
+        const label = document.createElement("strong");
+        label.textContent = `${seller} · ${status}`;
+        row.append(label, document.createElement("br"),
+          `${amount(rule.cap)} · ${rule.deadline} · ${rule.payment} · ${returns} · ${receipt}`);
+        return row;
+      }));
       $("rule-result").textContent = state.note;
       $("rule-result").classList.toggle("problem", state.note.startsWith("Purchase paused"));
       return;
@@ -463,7 +529,8 @@
     $("quote").replaceChildren();
     const rows = [
       ["Quote", `Q${quote.version}`], ["Product", quote.name], ["SKU", quote.sku], ["Seller", quote.seller],
-      ["Evidence", quote.claim], ["Delivery", quote.delivery], ["Returns", quote.returns]
+      ["Evidence", quote.claim], ["Delivery", quote.delivery], ["Returns", quote.returns],
+      ["Gift receipt", quote.giftReceipt ? "Included" : "Unavailable"]
     ];
     rows.forEach(([label, value]) => {
       const row = document.createElement("div");
@@ -511,6 +578,7 @@
     reset();
   });
   $("reset").addEventListener("click", reset);
+  $("rule-merchant").addEventListener("change", () => { loadRule(); render(); });
   $("rule-form").addEventListener("submit", saveRule);
   $("revoke-rule").addEventListener("click", revokeRule);
   $("run-rule").addEventListener("click", evaluateOffer);
