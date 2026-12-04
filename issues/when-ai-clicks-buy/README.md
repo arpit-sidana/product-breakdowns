@@ -16,6 +16,6 @@ This Product Breakdowns issue follows an agentic purchase from recommendation th
 
 ## Run locally and review the behavior
 
-Open `prototype.html` in a browser with its `assets/` folder alongside it. The assets contain the approved PB mark and a generated image of the fictional Wave listing. The simulator uses fixture offers and mock payment aliases. All simulated orders and rule checks run locally without accounts, payment details or payment requests.
+Open `prototype.html` in a browser with its `assets/` folder alongside it. The assets contain the approved PB mark and a generated image of the fictional Wave listing. North Market and Bay Audio Outlet are fictional retailers with original marks. All simulated orders and rule checks run locally without accounts, payment details or payment requests.
 
 The rule check covers SKU, cap, delivery, return fee, gift receipt, expiry, and revocation. The purchase limit is shared across sellers. A checkout retry reuses the original operation ID, and a successful receipt shows the specific seller, total, and payment method. For the responsive review, check the height and baseline of the merchant update controls side by side and the equal-width stack on narrow screens. Change history is tracked in this folder’s Git commits.
