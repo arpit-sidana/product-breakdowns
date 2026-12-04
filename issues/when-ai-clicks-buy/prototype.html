@@ -107,7 +107,7 @@
     .saved-rules p { margin:.15rem 0 0; color:var(--muted); font-size:.8rem }
     #reset-rules { border-color:transparent; min-height:2.75rem; margin-inline-start:-.6rem; padding-inline:.6rem; color:var(--green); font-size:.83rem; font-weight:650 }
     .task-card { display:grid; grid-template-columns:clamp(4.5rem,14vw,9.2rem) minmax(0,1fr) minmax(10rem,auto); gap:clamp(.65rem,2.25vw,1.55rem); align-items:center; padding:.75rem; margin-bottom:1.05rem; border:1px solid var(--rule); border-radius:.85rem; background:var(--surface) }
-    .product-photo { display:block; width:100%; height:auto; border-radius:.52rem; aspect-ratio:1; object-fit:cover; background:var(--paper) }
+    .product-photo { display:block; width:100%; height:auto; border-radius:.52rem; aspect-ratio:1; padding:.46rem; object-fit:contain; border:1px solid var(--rule); background:var(--surface) }
     .task-card h2 { font-size:clamp(1.16rem,2.85vw,1.8rem); margin:.16rem 0 .33rem }
     .task-card p { margin:0; color:var(--muted) }
     .task-card .product-variant { font-size:.88rem }
@@ -123,8 +123,8 @@
     .offer h3 { margin:0; font-size:1rem; line-height:1.2; letter-spacing:-.02em }
     .offer-head { display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:center; gap:.6rem }
     .offer-seller { display:flex; gap:.56rem; align-items:center }
-    .merchant-mark { display:grid; place-items:center; width:2.05rem; height:2.05rem; flex:none; border-radius:.46rem; font-weight:750; font-size:1.1rem; line-height:1; color:#fff; background:#234751 }
-    .merchant-mark[data-seller="bay"] { color:#702b18; background:#f0dacd; font-family:Georgia,serif; font-size:1.26rem; font-style:italic }
+    .merchant-mark { display:block; width:2.65rem; height:1.85rem; flex:none; border:1px solid var(--rule); border-radius:.35rem; object-fit:contain; background:var(--surface) }
+    .merchant-mark[data-seller="Target"] { padding:.24rem .52rem }
     .offer-amount { display:grid; justify-items:end; color:var(--muted); font-size:.71rem; line-height:1.17 }
     .offer-price { color:var(--ink); font-size:1.27rem; font-weight:700; letter-spacing:-.024em; font-variant-numeric:tabular-nums }
     .offer-terms { display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:.33rem .56rem; margin:0; padding:.2rem 0 .33rem; font-size:.8rem; line-height:1.3 }
@@ -201,13 +201,13 @@
     </nav>
   </section>
   <section class="task-card" aria-labelledby="task-title">
-    <img class="product-photo" src="assets/wave-headphones.jpg" width="480" height="480" alt="Black Wave over-ear headphones">
+    <img id="task-photo" class="product-photo" src="assets/sony-ult-wear.jpg" width="504" height="600" alt="Sony ULT WEAR headphones in black">
     <div>
-      <h2 id="task-title">Wave ANC Headphones</h2>
-      <p class="product-variant">Matte black · Wireless over-ear · Qty 1</p>
+      <h2 id="task-title">Sony ULT WEAR</h2>
+      <p class="product-variant">Black · Wireless over-ear · Active noise canceling</p>
       <p class="product-deadline">Gift delivery by Saturday</p>
     </div>
-    <dl><div><dt>List price</dt><dd>$250</dd></div><div><dt>Gift budget</dt><dd>$200</dd></div></dl>
+    <dl><div><dt>Reference price</dt><dd>$249.99</dd></div><div><dt>Gift budget</dt><dd>$200</dd></div></dl>
   </section>
   <div class="scenario" id="checkout-scenario">
     <label for="scenario">Checkout scenario</label>
@@ -251,7 +251,7 @@
         <h2 id="rule-title">Compare offers</h2>
         <button type="button" id="edit-rules">Edit rules</button>
       </div>
-      <p class="small rail-intro">Compare the total delivered price and return terms.</p>
+      <p class="small rail-intro">Sample prices, delivery dates, and return terms.</p>
       <div class="status" id="rule-result" role="status"></div>
       <ul class="offer-list" id="offer-list"></ul>
       <details class="edge-cases" id="edge-cases">
@@ -259,14 +259,14 @@
       <div class="edge-controls">
         <label class="control-label" for="rule-offer">Merchant update
           <select id="rule-offer">
-            <option value="seller">Bay Audio · $183, $15 return shipping</option>
-            <option value="match">North Market · $182, terms met</option>
-            <option value="alternate">Bay Audio · $189, free returns</option>
-            <option value="cost">North Market · total rises to $196</option>
-            <option value="delivery">North Market · delivery slips to Sunday</option>
-            <option value="gift">North Market · gift receipt unavailable</option>
-            <option value="variant">North Market · wrong headphone variant</option>
-            <option value="expiry">North Market · offer arrives after cutoff</option>
+            <option value="seller">Target · $183, $15 return shipping</option>
+            <option value="match">Amazon · $182, terms met</option>
+            <option value="alternate">Best Buy · $189, free returns</option>
+            <option value="cost">Amazon · total rises to $196</option>
+            <option value="delivery">Amazon · delivery slips to Sunday</option>
+            <option value="gift">Amazon · gift receipt unavailable</option>
+            <option value="variant">Amazon · wrong headphone variant</option>
+            <option value="expiry">Amazon · offer arrives after cutoff</option>
           </select>
         </label>
         <button class="primary" type="button" id="run-rule" disabled>Simulate merchant update</button>
@@ -315,8 +315,9 @@
       <form class="rule-controls" id="rule-form">
         <label for="rule-merchant">Seller
           <select id="rule-merchant" autofocus>
-            <option>North Market</option>
-            <option>Bay Audio Outlet</option>
+            <option>Amazon</option>
+            <option>Target</option>
+            <option>Best Buy</option>
           </select>
         </label>
         <label for="rule-cap">Maximum total in USD
@@ -352,17 +353,17 @@
       </form>
     <p class="status" id="editor-message" role="status"></p>
   </dialog>
-  <p class="small page-note">Demo with fictional retailers, offers, and payment cards. No charges are made.</p>
+  <p class="small page-note">Independent demo. Products and retailers are real. Offers, return terms, payments, and orders are simulated.</p>
 </main>
 <script>
   const baseQuote = {
-    version: 1, seller: "North Market", sku: "WAVE-ANC-BLK", name: "Wave over-ear headphones · black · new",
+    version: 1, seller: "Amazon", sku: "WHULT900N/B", name: "Sony ULT WEAR · Black · New",
     item: 16900, shipping: 0, tax: 1400, delivery: "By Saturday", returns: "Free returns within 30 days",
     claim: "Active noise cancellation confirmed for this SKU", eligible: true, returnFee: 0, giftReceipt: true
   };
   const failures = {
     price: { updates: { item: 18100, tax: 1500 }, message: "Total changed from $183 to $196. Review the new quote before the order can proceed." },
-    seller: { updates: { seller: "Bay Audio Outlet", returns: "$15 return shipping", returnFee: 1500, eligible: false }, message: "Total is still $183. The new seller charges $15 for a return, so this quote needs your attention before purchase." },
+    seller: { updates: { seller: "Target", returns: "$15 return shipping", returnFee: 1500, eligible: false }, message: "The new sample quote keeps the $183 total and adds $15 in return shipping. Review both changes before purchase." },
     expired: { updates: {}, message: "The merchant replaced the expired quote. The price is unchanged. Review the new version before continuing." }
   };
   const messages = {
@@ -377,13 +378,13 @@
     rule: ""
   };
   const ruleOffers = {
-    seller: { ...baseQuote, seller: "Bay Audio Outlet", returns: "$15 return shipping", returnFee: 1500 },
+    seller: { ...baseQuote, seller: "Target", returns: "$15 return shipping", returnFee: 1500 },
     match: { ...baseQuote, item: 16800 },
-    alternate: { ...baseQuote, seller: "Bay Audio Outlet", item: 17500 },
+    alternate: { ...baseQuote, seller: "Best Buy", item: 17500 },
     cost: { ...baseQuote, item: 18100, tax: 1500 },
     delivery: { ...baseQuote, item: 16800, delivery: "Sunday" },
     gift: { ...baseQuote, item: 16800, giftReceipt: false },
-    variant: { ...baseQuote, item: 16800, sku: "WAVE-STD-BLK", eligible: false },
+    variant: { ...baseQuote, item: 16800, sku: "WHULT900N/W", name: "Sony ULT WEAR · White · New", eligible: false },
     expiry: { ...baseQuote, item: 16800, expired: true }
   };
   const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -393,6 +394,7 @@
   const ruleOperation = "one-gift";
   const defaultRule = { cap: 18500, deadline: "Saturday", maxReturnFee: 0, payment: "Rewards card", giftReceipt: true };
   const mockCards = { "Rewards card": "3842", "Household card": "7129" };
+  const sellerMarks = { Amazon: "amazon-mark.jpg", Target: "target-mark.png", "Best Buy": "best-buy-mark.jpg" };
   const displayedOffers = ["match", "seller", "alternate"];
   let state;
 
@@ -512,12 +514,11 @@
       seller.className = "offer-seller";
       const name = document.createElement("h3");
       name.textContent = offer.seller;
-      const mark = document.createElement("span");
+      const mark = document.createElement("img");
       mark.className = "merchant-mark";
-      const isNorthMarket = offer.seller === baseQuote.seller;
-      mark.dataset.seller = isNorthMarket ? "north" : "bay";
-      mark.setAttribute("aria-hidden", "true");
-      mark.textContent = isNorthMarket ? "N" : "B";
+      mark.dataset.seller = offer.seller;
+      mark.alt = "";
+      mark.src = new URL(sellerMarks[offer.seller], new URL(".", $("task-photo").src)).href;
       seller.append(mark, name);
       const pricing = document.createElement("div");
       pricing.className = "offer-amount";
