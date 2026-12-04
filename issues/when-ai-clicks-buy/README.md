@@ -10,6 +10,8 @@ This Product Breakdowns issue follows an agentic purchase from recommendation th
 
 ## Try the prototype
 
+Choose **Play demo** on either screen to watch the shopping rules and receipt update in the live simulator. Use **Pause**, **Resume**, or **Stop demo** while watching. When it finishes, choose **Replay demo** or **Try it yourself**. Any manual changes you made before playing are restored when you exit.
+
 1. Start with Seller changes at the same price. Approve the initial $183 quote and choose Validate and place mock order. Look for the changed seller and return policy, and check that the order and payment counters stay at zero.
 2. Try [Merchant response is lost](https://arpit-sidana.github.io/product-breakdowns/issues/when-ai-clicks-buy/prototype.html?case=timeout). Check purchase status and replay the same operation. The receipt should show one order and one captured payment.
 3. In [Offers & rules](https://arpit-sidana.github.io/product-breakdowns/issues/when-ai-clicks-buy/prototype.html?case=rule), open **Edit rules** and give Target a $185 cap on the mock Rewards card. Give Best Buy a $195 cap on the Household card. Keep free returns and a gift receipt in both rules. Choose **Check offer** on Target’s $183 sample listing to see the return fee pause the purchase. Choose **Buy with rule** on Best Buy’s $189 offer. The receipt shows $189.00, Household card ending in 7129, and an included gift receipt. Use **Check status** on Amazon’s $182 offer to verify there is still one order and one payment. Open **Test an edge case** for delivery, expiry, and other scenarios.
