@@ -17,10 +17,10 @@
         <mxCell id="offline-lane" value="" style="rounded=1;arcSize=10;fillColor=#EDF0F7;strokeColor=#D3DAEC;" parent="1" vertex="1">
           <mxGeometry x="32" y="108" width="1056" height="101" as="geometry" />
         </mxCell>
-        <mxCell id="offline-title" value="Offline" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=23;fontColor=#4B536C;fontStyle=1;" parent="1" vertex="1">
-          <mxGeometry x="50" y="121" width="145" height="30" as="geometry" />
+        <mxCell id="offline-title" value="Offline evals" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=23;fontColor=#4B536C;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="121" width="240" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="offline-source" value="Catalog, reviews and labeled examples" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#18201D;fontStyle=0;" parent="1" vertex="1">
+        <mxCell id="offline-source" value="Replay labeled tasks and checkout failures" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#18201D;fontStyle=0;" parent="1" vertex="1">
           <mxGeometry x="50" y="159" width="460" height="29" as="geometry" />
         </mxCell>
         <mxCell id="offline-eval" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#71877A;strokeWidth=2;dashed=1;" edge="1" parent="1">
@@ -29,7 +29,7 @@
             <mxPoint x="587" y="168" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="offline-destination" value="Evaluate or improve models and ranking" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#18201D;fontStyle=0;" parent="1" vertex="1">
+        <mxCell id="offline-destination" value="Score fit, evidence and order safety" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#18201D;fontStyle=0;" parent="1" vertex="1">
           <mxGeometry x="605" y="159" width="462" height="29" as="geometry" />
         </mxCell>
         <mxCell id="runtime-title" value="At inference" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=23;fontColor=#185346;fontStyle=1;" parent="1" vertex="1">
@@ -92,7 +92,7 @@
         <mxCell id="shortlist" value="" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#D7DFD9;" parent="1" vertex="1">
           <mxGeometry x="756" y="397" width="316" height="104" as="geometry" />
         </mxCell>
-        <mxCell id="shortlist-heading" value="Write a cited shortlist" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=24;fontColor=#18201D;fontStyle=1;" parent="1" vertex="1">
+        <mxCell id="shortlist-heading" value="Explain the shortlist" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=24;fontColor=#18201D;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="771" y="408" width="286" height="31" as="geometry" />
         </mxCell>
         <mxCell id="shortlist-detail-0" value="Give the model offer records" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#475650;fontStyle=0;" parent="1" vertex="1">
@@ -116,7 +116,7 @@
         <mxCell id="policy" value="" style="rounded=1;arcSize=10;fillColor=#E6F1EC;strokeColor=#A7C6B7;" parent="1" vertex="1">
           <mxGeometry x="48" y="397" width="316" height="104" as="geometry" />
         </mxCell>
-        <mxCell id="policy-heading" value="Check purchase rules" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=24;fontColor=#18201D;fontStyle=1;" parent="1" vertex="1">
+        <mxCell id="policy-heading" value="Checkout guardrails" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=24;fontColor=#18201D;fontStyle=1;" parent="1" vertex="1">
           <mxGeometry x="63" y="408" width="286" height="31" as="geometry" />
         </mxCell>
         <mxCell id="policy-detail-0" value="Validate rule or approval" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#475650;fontStyle=0;" parent="1" vertex="1">
