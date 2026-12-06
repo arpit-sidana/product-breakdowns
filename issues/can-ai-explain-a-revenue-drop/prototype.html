@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revenue Review · Product Breakdowns</title>
+<style>
+:root{color-scheme:light;--paper:#f3f5f2;--card:#fff;--ink:#18201d;--dim:#475650;--line:#d7dfd9;--green:#185346;--mint:#e6f1ec;--ochre:#7a471b;--sand:#fbf0db;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink)}
+.wrap{width:min(100% - 36px,1100px);margin-inline:auto}.bar{background:#132e27;color:#f7f8f0}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.78rem 0}.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;letter-spacing:-.02em}.brand img{width:28px;height:28px;border-radius:.32rem}
+.env{font-size:.78rem;border:1px solid #76988b;border-radius:999px;padding:.18rem .6rem}.hero{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.65rem 0 1.1rem}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.95rem,5vw,3.05rem);letter-spacing:-.045em;line-height:1.04;margin-bottom:.45rem}h2{font-size:1.15rem;letter-spacing:-.025em;margin-bottom:.55rem}h3{font-size:.94rem;margin-bottom:.4rem}
+.hero p,.muted{color:var(--dim)}.hero p{margin-bottom:0}.panel{background:var(--card);border:1px solid var(--line);border-radius:.92rem;padding:1rem 1.15rem;min-width:0;box-shadow:0 2px 3px #18201d08}
+button{font:inherit;font-weight:650;border:1px solid var(--line);background:#fff;color:var(--green);padding:.45rem .8rem;border-radius:.53rem;min-height:44px;cursor:pointer}button:hover{background:var(--mint)}button:focus-visible,input:focus-visible{outline:3px solid #a75e16;outline-offset:3px}button.primary{background:var(--green);color:white;border-color:var(--green)}button.play{background:#ffcf62;color:#2a220e;border-color:#c89629}.isotope{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem}.isotope button[aria-pressed="true"]{background:var(--mint);border-color:var(--green)}
+.player{padding:.8rem 1rem;background:#132e27;color:white;border-radius:.72rem;margin:0 0 .9rem;display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap}.player p{margin:0;color:#e0ebe3}.player div{display:flex;gap:.4rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.9rem;align-items:start}
+.report{margin-bottom:.95rem}.overline{font-size:.79rem;color:var(--dim);font-weight:650;margin-bottom:.3rem}.headline{display:flex;align-items:baseline;gap:.65rem;flex-wrap:wrap;margin-bottom:.25rem}.money{font-size:clamp(1.85rem,4.5vw,2.65rem);font-weight:740;letter-spacing:-.05em}.down{background:var(--sand);color:var(--ochre);padding:.12rem .47rem;border-radius:.35rem;font-weight:700}.meta{font-size:.88rem;color:var(--dim);margin:0}.evidence{margin-top:.9rem}.evidence p{margin-bottom:.7rem}.pill{display:inline-block;font-size:.79rem;font-weight:650;padding:.22rem .5rem;border-radius:.38rem;background:var(--mint);color:var(--green);margin-bottom:.6rem}.pill.wait{background:var(--sand);color:var(--ochre)}.ledger{display:grid;gap:.55rem;margin:.2rem 0 .65rem}.ledger div{padding-bottom:.5rem;border-bottom:1px solid var(--line)}.ledger dt{color:var(--dim);font-size:.77rem}.ledger dd{margin:0;font-size:.92rem}.hint{margin:0 0 .75rem;color:var(--dim);font-size:.92rem}.small{font-size:.81rem}
+table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums;margin:.55rem 0}.num{text-align:right;white-space:nowrap}th,td{padding:.46rem .28rem;border-bottom:1px solid var(--line);text-align:left}thead th{color:var(--dim);font-weight:600;font-size:.77rem}tfoot{font-weight:700}.fee{color:var(--ochre)}.next{background:var(--mint);border-radius:.58rem;padding:.7rem .75rem;margin-top:.75rem}.next p{margin:0}.footer{margin:1rem 0 2rem;color:var(--dim);font-size:.82rem}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.hero{margin-top:1.25rem}}@media(max-width:385px){.wrap{width:calc(100% - 24px)}.panel{padding:.75rem}table{table-layout:fixed;font-size:.78rem}th,td{padding-inline:.18rem}.num{font-size:.72rem}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><span class="brand"><img alt="" src="../when-ai-clicks-buy/assets/pb-logo.png">Product Breakdowns</span><span class="env">Synthetic data</span></div></header>
+<main class="wrap">
+  <div class="hero"><div><h1>Revenue Review</h1><p>Three ways a dashboard can show a 12% drop.</p></div><button class="play" id="play" type="button">▶ &nbsp;Play demo</button></div>
+  <div class="player" id="guide" hidden><p id="guide-caption" role="status"></p><div><button type="button" id="pause">Pause</button><button type="button" id="stop">Stop demo</button></div></div>
+  <div class="isotope" aria-label="Investigation scenario"><button type="button" data-case="decline">A real decline</button><button type="button" data-case="late">Late data</button><button type="button" data-case="metric">Wrong metric</button></div>
+  <div class="grid">
+    <section class="panel" aria-labelledby="report-title">
+      <p class="overline" id="reported-definition"></p>
+      <h2 id="report-title">What the dashboard shows</h2>
+      <div class="headline"><span class="money" id="reported-total"></span><span class="down" id="reported-change"></span></div>
+      <p class="meta" id="reported-prior"></p>
+      <div class="evidence" id="breakdown" hidden>
+        <h3 id="breakdown-title">Reconcile the underlying rows</h3>
+        <table aria-describedby="breakdown-title"><thead><tr><th scope="col">Segment</th><th scope="col" class="num">Prior</th><th scope="col" class="num">Current</th><th scope="col" class="num">Change</th></tr></thead><tbody id="rows"></tbody><tfoot id="totals"></tfoot></table>
+        <p class="small muted" id="footnote"></p>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Check the evidence</h2>
+      <p id="setup" class="hint">Confirm the metric, date coverage, and segment totals before explaining the drop.</p>
+      <button class="primary" type="button" id="review">Run checks</button>
+      <div id="receipt" hidden aria-live="polite">
+        <span class="pill" id="status"></span>
+        <dl class="ledger">
+          <div><dt>Metric used in review</dt><dd id="metric-definition"></dd></div>
+          <div><dt>Data readiness</dt><dd id="freshness"></dd></div>
+          <div><dt>What the rows support</dt><dd id="observation"></dd></div>
+          <div><dt>What else changed</dt><dd id="events"></dd></div>
+        </dl>
+        <div class="next"><h3>Next check</h3><p id="recommendation"></p></div>
+      </div>
+    </section>
+  </div>
+  <p class="footer">Independent Product Breakdowns prototype. Rules and calculations run in your browser using fixed fixtures. There are no model calls or live company data.</p>
+</main>
+<script id="fixtures" type="application/json">{
+  "decline": {
+    "label": "A real decline",
+    "definition": "Net sales · captured sales less refunds",
+    "freshness": "Both weekly snapshots are complete",
+    "complete": true,
+    "rows": [
+      {"segment":"Paid mobile","prior":400000,"current":310000},
+      {"segment":"Paid web","prior":260000,"current":250000},
+      {"segment":"Direct app","prior":190000,"current":180000},
+      {"segment":"Partner","prior":150000,"current":140000}
+    ],
+    "otherEvents": "A checkout release and a paid campaign mix change overlapped.",
+    "observed": "Paid mobile had 10,000 checkout starts in each week. Paid orders fell from 4,000 to 3,100 at $100 net sales per order.",
+    "recommendation": "Check payment failures by release version and acquisition cohort. Use rollout assignment to estimate the effect when a valid holdout exists.",
+    "status": "Contribution verified · cause open"
+  },
+  "late": {
+    "label": "Late data",
+    "definition": "Net sales · captured sales less refunds",
+    "freshness": "Current week is missing the partner load",
+    "complete": false,
+    "rows": [
+      {"segment":"Paid mobile","prior":400000,"current":400000},
+      {"segment":"Paid web","prior":260000,"current":260000},
+      {"segment":"Direct app","prior":220000,"current":220000},
+      {"segment":"Partner","prior":120000,"current":null}
+    ],
+    "otherEvents": "The partner pipeline has not yet passed its completeness check.",
+    "observed": "The dashboard treated the missing partition as zero. The $880,000 partial total cannot be compared with a complete week.",
+    "recommendation": "Re-run after the partner load passes validation, or compare the same complete segments in both periods.",
+    "status": "Wait for complete data"
+  },
+  "metric": {
+    "label": "Wrong metric",
+    "definition": "Finance net sales · captured sales less refunds",
+    "freshness": "Both weekly snapshots are complete",
+    "complete": true,
+    "displayOverride": {"prior":1100000,"current":968000,"definition":"Gross bookings"},
+    "rows": [
+      {"segment":"Paid mobile","prior":400000,"current":400000},
+      {"segment":"Paid web","prior":260000,"current":255000},
+      {"segment":"Direct app","prior":190000,"current":185000},
+      {"segment":"Partner","prior":150000,"current":150000}
+    ],
+    "otherEvents": "The dashboard tile uses gross bookings. The Monday review uses finance net sales.",
+    "observed": "Gross bookings fell 12%. Net sales fell 1% over the same complete weeks.",
+    "recommendation": "Name the metric contract before comparing trends. Reconcile bookings, captures and refunds by cohort if the two series should move together.",
+    "status": "Metric corrected · cause open"
+  }
+}
+</script>
+<script>
+"use strict";
+const cases = JSON.parse(document.getElementById("fixtures").textContent);
+const get = id => document.getElementById(id);
+const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+const percent = (prior,current) => new Intl.NumberFormat("en-US",{style:"percent",maximumFractionDigits:1,signDisplay:"exceptZero"}).format((current-prior)/prior);
+const caseButtons = document.querySelectorAll("[data-case]");
+let active = "decline";
+let reviewed = false;
+let walkthrough;
+function paint() {
+  const selected = cases[active];
+  const prior = selected.rows.reduce((sum,row) => sum+row.prior,0);
+  const current = selected.rows.reduce((sum,row) => sum+(row.current ?? 0),0);
+  const report = selected.displayOverride ?? {prior,current,definition:"Net sales"};
+  for (const button of caseButtons) button.setAttribute("aria-pressed",String(button.dataset.case === active));
+  get("reported-definition").textContent = report.definition;
+  get("reported-total").textContent = usd.format(report.current);
+  get("reported-change").textContent = percent(report.prior,report.current);
+  get("reported-prior").textContent = `Prior complete week ${usd.format(report.prior)}`;
+  for (const id of ["breakdown","receipt"]) get(id).hidden = !reviewed;
+  for (const id of ["review","setup"]) get(id).hidden = reviewed;
+  if (!reviewed) return;
+  const tableRow = (label,previous,next) => {
+    const row = document.createElement("tr");
+    const header = document.createElement("th");
+    header.scope = "row";
+    header.textContent = label;
+    row.append(header);
+    const formatted = [
+      usd.format(previous),
+      next === null ? "Missing" : usd.format(next),
+      next === null ? "Pending" : usd.format(next-previous)
+    ];
+    for (const value of formatted) {
+      const cell = document.createElement("td");
+      cell.className = "num";
+      cell.textContent = value;
+      row.append(cell);
+    }
+    return row;
+  };
+  get("rows").replaceChildren(...selected.rows.map(row => tableRow(row.segment,row.prior,row.current)));
+  get("totals").replaceChildren(tableRow("Net sales",prior,selected.complete ? current : null));
+  get("footnote").textContent = selected.complete
+    ? `Verified net sales change: ${percent(prior,current)}.`
+    : `Partial snapshot: ${usd.format(current)}. An incomplete week has no verified change.`;
+  get("status").textContent = selected.status;
+  get("status").classList.toggle("wait",!selected.complete);
+  for (const [id,value] of Object.entries({
+    "metric-definition":selected.definition,
+    freshness:selected.freshness,
+    observation:selected.observed,
+    events:selected.otherEvents,
+    recommendation:selected.recommendation
+  })) get(id).textContent = value;
+}
+function selectScenario(key) {
+  active = key;
+  reviewed = false;
+  paint();
+}
+function runChecks(moveFocus) {
+  reviewed = true;
+  paint();
+  if (moveFocus) {
+    get("evidence-title").tabIndex = -1;
+    get("evidence-title").focus({preventScroll:true});
+  }
+}
+const steps = [
+  ["decline",false,"Start with the dashboard. Net sales look 12% lower."],
+  ["late",true,"Check completeness. A missing partner load makes the drop unverified."],
+  ["metric",true,"Check the definition. Gross bookings fell 12%. Finance net sales fell 1%."],
+  ["decline",true,"Check contribution. Paid mobile accounts for $90,000 of the $120,000 decline. A cause still needs a test."]
+];
+function advance() {
+  const step = steps[walkthrough.index++];
+  if (!step) {
+    get("guide-caption").textContent = "Demo complete. Try another scenario.";
+    get("pause").hidden = true;
+    get("stop").textContent = "Close demo";
+    return;
+  }
+  const [key,checks,caption] = step;
+  selectScenario(key);
+  if (checks) runChecks(false);
+  get("guide-caption").textContent = caption;
+  walkthrough.timer = setTimeout(advance,3800);
+}
+function stop(restore) {
+  if (!walkthrough) return;
+  const {before,timer} = walkthrough;
+  clearTimeout(timer);
+  walkthrough = undefined;
+  get("guide").hidden = true;
+  if (restore) {
+    active = before.active;
+    reviewed = before.reviewed;
+    paint();
+    get("play").focus();
+  }
+}
+for (const button of caseButtons) button.addEventListener("click",() => {
+  stop(false);
+  selectScenario(button.dataset.case);
+});
+get("review").addEventListener("click",() => {stop(false);runChecks(true);});
+get("play").addEventListener("click",() => {
+  const before = walkthrough?.before ?? {active,reviewed};
+  stop(false);
+  walkthrough = {index:0,before,paused:false};
+  get("guide").hidden = false;
+  get("pause").hidden = false;
+  get("pause").textContent = "Pause";
+  get("stop").textContent = "Stop demo";
+  get("pause").focus();
+  advance();
+});
+get("pause").addEventListener("click",() => {
+  walkthrough.paused = !walkthrough.paused;
+  get("pause").textContent = walkthrough.paused ? "Resume" : "Pause";
+  if (walkthrough.paused) clearTimeout(walkthrough.timer);
+  else walkthrough.timer = setTimeout(advance,3800);
+});
+get("stop").addEventListener("click",() => stop(true));
+document.addEventListener("keydown",event => { if(event.key === "Escape") stop(true); });
+paint();
+</script>
+</body>
+</html>
