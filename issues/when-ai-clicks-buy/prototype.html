@@ -152,6 +152,9 @@
     .edge-cases summary { cursor:pointer; font-weight:650; color:var(--green) }
     .edge-controls { display:grid; grid-template-columns:minmax(0,1fr) max-content; align-items:end; gap:.65rem; margin:.8rem 0 .15rem }
     .edge-controls button,.scenario button { block-size:var(--control-height) }
+    .edge-setup { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.3rem .85rem; margin:.55rem 0 0; padding:.45rem .65rem; border:1px solid var(--rule); border-radius:.5rem; background:var(--paper) }
+    .edge-setup p { margin:0; color:var(--ink); font-size:.875rem; font-weight:650 }
+    .edge-setup button { color:var(--green); font-size:.875rem; font-weight:650 }
     @container (max-width:28rem) {
       .edge-controls { grid-template-columns:minmax(0,1fr) }
     }
@@ -293,7 +296,11 @@
             <option value="expiry">Amazon · offer arrives after cutoff</option>
           </select>
         </label>
-        <button class="primary" type="button" id="run-rule" disabled>Simulate merchant update</button>
+        <button class="primary" type="button" id="run-rule" aria-describedby="edge-setup-message" disabled>Simulate merchant update</button>
+      </div>
+      <div class="edge-setup" id="edge-setup">
+        <p id="edge-setup-message">Save a seller rule first.</p>
+        <button type="button" id="edge-edit-rules">Edit rules</button>
       </div>
       </details>
     </section>
@@ -802,7 +809,12 @@
       $("edit-rules").classList.toggle("primary", !rules.size);
       $("enable-rule").disabled = closed;
       $("revoke-rule").disabled = closed || !rules.get($("rule-merchant").value)?.active;
-      $("run-rule").disabled = !rules.size;
+      const needsRule = rules.size === 0;
+      const simulate = $("run-rule");
+      simulate.disabled = needsRule;
+      $("edge-setup").hidden = !needsRule;
+      if (needsRule) simulate.setAttribute("aria-describedby", "edge-setup-message");
+      else simulate.removeAttribute("aria-describedby");
       $("saved-rules").replaceChildren(...[...rules].map(([seller, rule]) => {
         const row = document.createElement("li");
         const status = rule.active ? (closed ? "Closed" : "Active") : "Revoked";
@@ -878,6 +890,7 @@
   }
 
   let guide;
+  let editorOpenedFromEdge = false;
   const player = $("demo-player");
   const editor = $("rule-editor");
   const workspace = document.querySelector("main");
@@ -890,10 +903,11 @@
   // Use the same controls and checkout rules as the interactive workspace.
   const demoSteps = [
     { chapter: 1, title: "A $200 gift budget", detail: "Compare three sample offers for the same Sony headphones.", target: "#task-title", ms: 2600 },
-    { chapter: 2, title: "Give the agent a rule for each seller", detail: "Open the same editor you can use when you try the prototype.", target: "#edit-rules", ms: 1500 },
+    { chapter: 2, title: "Start with a merchant update", detail: "The simulator needs a saved rule. Choose Edit rules here to set one for the selected seller.", target: "#edge-setup", ms: 3500, act() {
+      $("edge-cases").open = true;
+    } },
     { chapter: 2, title: "Set the Target rule", detail: "$185 max on the mock Rewards card, with free returns and a gift receipt.", target: "#rule-returns", ms: 3000, act() {
-      $("edit-rules").click();
-      selectDemoSeller("Target");
+      $("edge-edit-rules").click();
     } },
     { chapter: 2, title: "Save the Target rule", detail: "This permission applies to the Target offer.", target: "#editor-message", ms: 1900, act: () => $("enable-rule").click() },
     { chapter: 2, title: "Set a separate Best Buy rule", detail: "Raise the cap to $195 and switch to the mock Household card.", target: "label:has(#card-household)", ms: 3100, act() {
@@ -902,8 +916,8 @@
       $("card-household").checked = true;
     } },
     { chapter: 2, title: "Save the Best Buy rule", detail: "The shopper still requires free returns and a gift receipt.", target: "#editor-message", ms: 1800, act: () => $("enable-rule").click() },
-    { chapter: 3, title: "Check the $183 Target offer", detail: "The sample price fits the budget. Look at the return terms.", target: "#offer-action-seller", ms: 2100, act: () => $("close-editor").click() },
-    { chapter: 3, title: "The agent pauses the purchase", detail: "The sample has $15 return shipping. No order or payment is created.", target: "#rule-result", ms: 3500, act: () => $("offer-action-seller").click() },
+    { chapter: 3, title: "Simulate the $183 Target update", detail: "The rules are saved, so you can test the updated return terms.", target: "#run-rule", ms: 2200, act: () => $("close-editor").click() },
+    { chapter: 3, title: "The agent pauses the purchase", detail: "The sample has $15 return shipping. No order or payment is created.", target: "#rule-result", ms: 3500, act: () => $("run-rule").click() },
     { chapter: 4, title: "Try the $189 Best Buy offer", detail: "The sample includes free returns and a gift receipt.", target: "#offer-action-alternate", ms: 2200 },
     { chapter: 4, title: "One order, on the right card", detail: "The receipt shows $189.00 on the mock Household card ending in 7129.", target: "#order-record", ms: 3700, act: () => $("offer-action-alternate").click() },
     { chapter: 5, title: "Check another offer", detail: "The Amazon quote is still there. The gift permission has already been used.", target: "#offer-action-match", ms: 2200 },
@@ -1036,11 +1050,21 @@
   });
   $("reset").addEventListener("click", reset);
   $("reset-rules").addEventListener("click", reset);
-  $("edit-rules").addEventListener("click", () => {
+  function openRuleEditor(seller) {
+    editorOpenedFromEdge = Boolean(seller) && !guide;
+    if (seller) $("rule-merchant").value = seller;
     loadRule();
     $("editor-message").textContent = "";
     if (guide) editor.show();
     else editor.showModal();
+  }
+  $("edit-rules").addEventListener("click", () => openRuleEditor());
+  $("edge-edit-rules").addEventListener("click", () => openRuleEditor(ruleOffers[$("rule-offer").value].seller));
+  editor.addEventListener("close", () => {
+    if (!editorOpenedFromEdge) return;
+    editorOpenedFromEdge = false;
+    const next = $("run-rule").disabled ? $("edge-edit-rules") : $("run-rule");
+    next.focus();
   });
   $("close-editor").addEventListener("click", () => $("rule-editor").close());
   $("rule-merchant").addEventListener("change", () => {
