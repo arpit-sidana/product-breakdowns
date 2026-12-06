@@ -2,6 +2,8 @@
 
 A Product Breakdowns prototype about checking a reported revenue variance before explaining it. All data is synthetic and calculations run in the browser.
 
+[Read the full Substack-ready Word article](2026-12-06%20-%20Case%20C%20-%20Article%20003%20-%20Can%20AI%20Explain%20Why%20Revenue%20Dropped.docx).
+
 Open the [Revenue Review demo](https://arpit-sidana.github.io/product-breakdowns/issues/can-ai-explain-a-revenue-drop/prototype.html) and choose **Play demo**, or choose a case and select **Run checks**.
 
 1. **A real decline.** A $120,000 net-sales drop reconciles. Paid mobile contributes $90,000. A release and campaign change overlap, so the evidence does not identify a cause.
