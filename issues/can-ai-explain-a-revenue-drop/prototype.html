@@ -11,7 +11,15 @@
 .env{font-size:.78rem;border:1px solid #76988b;border-radius:999px;padding:.18rem .6rem}.hero{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.65rem 0 1.1rem}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.95rem,5vw,3.05rem);letter-spacing:-.045em;line-height:1.04;margin-bottom:.45rem}h2{font-size:1.15rem;letter-spacing:-.025em;margin-bottom:.55rem}h3{font-size:.94rem;margin-bottom:.4rem}
 .hero p,.muted{color:var(--dim)}.hero p{margin-bottom:0}.panel{background:var(--card);border:1px solid var(--line);border-radius:.92rem;padding:1rem 1.15rem;min-width:0;box-shadow:0 2px 3px #18201d08}
 button{font:inherit;font-weight:650;border:1px solid var(--line);background:#fff;color:var(--green);padding:.45rem .8rem;border-radius:.53rem;min-height:44px;cursor:pointer}button:hover{background:var(--mint)}button:focus-visible,input:focus-visible{outline:3px solid #a75e16;outline-offset:3px}button.primary{background:var(--green);color:white;border-color:var(--green)}button.play{background:#ffcf62;color:#2a220e;border-color:#c89629}.isotope{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem}.isotope button[aria-pressed="true"]{background:var(--mint);border-color:var(--green)}
-.player{padding:.8rem 1rem;background:#132e27;color:white;border-radius:.72rem;margin:0 0 .9rem;display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap}.player p{margin:0;color:#e0ebe3}.player div{display:flex;gap:.4rem}
+.player{padding:.75rem .9rem;background:#132e27;color:white;border-radius:.72rem;margin:0 0 .9rem;display:flex;justify-content:space-between;align-items:center;gap:.65rem 1rem;flex-wrap:wrap}
+.guide-copy{flex:1 1 19rem;min-width:0}.guide-status{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem;margin-bottom:.27rem}
+.guide-progress{color:#ffdb88;font-size:.77rem;font-weight:700}.guide-markers{display:flex;gap:.22rem;list-style:none;margin:0;padding:0}
+.guide-markers li{display:grid;place-items:center;min-width:1.34rem;height:1.34rem;padding:0 .2rem;border:1px solid #90a99f;border-radius:999px;color:#e3efe7;font-size:.72rem;font-weight:700;line-height:1}
+.guide-markers [data-complete]{background:#315849}.guide-markers [aria-current="step"]{background:#ffdb88;border-color:#ffdb88;color:#272015}
+.guide-title{display:block;font-size:1.05rem;line-height:1.23}.guide-caption{margin:.24rem 0 0;color:#e0ebe3;font-size:.86rem;line-height:1.38}.guide-controls{display:flex;flex-wrap:wrap;gap:.4rem}
+.guide-controls button{border-color:#78988a;background:#1e4438;color:white;font-size:.85rem}.guide-controls button:hover{background:#306050}.guide-controls button:focus-visible{outline-color:#ffcf62}
+.guide-highlight{outline:3px solid #a75e16;outline-offset:2px;border-radius:.28rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.9rem;align-items:start}
 .report{margin-bottom:.95rem}.overline{font-size:.79rem;color:var(--dim);font-weight:650;margin-bottom:.3rem}.headline{display:flex;align-items:baseline;gap:.65rem;flex-wrap:wrap;margin-bottom:.25rem}.money{font-size:clamp(1.85rem,4.5vw,2.65rem);font-weight:740;letter-spacing:-.05em}.down{background:var(--sand);color:var(--ochre);padding:.12rem .47rem;border-radius:.35rem;font-weight:700}.meta{font-size:.88rem;color:var(--dim);margin:0}.evidence{margin-top:.9rem}.evidence p{margin-bottom:.7rem}.pill{display:inline-block;font-size:.79rem;font-weight:650;padding:.22rem .5rem;border-radius:.38rem;background:var(--mint);color:var(--green);margin-bottom:.6rem}.pill.wait{background:var(--sand);color:var(--ochre)}.ledger{display:grid;gap:.55rem;margin:.2rem 0 .65rem}.ledger div{padding-bottom:.5rem;border-bottom:1px solid var(--line)}.ledger dt{color:var(--dim);font-size:.77rem}.ledger dd{margin:0;font-size:.92rem}.hint{margin:0 0 .75rem;color:var(--dim);font-size:.92rem}.small{font-size:.81rem}
 table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums;margin:.55rem 0}.num{text-align:right;white-space:nowrap}th,td{padding:.46rem .28rem;border-bottom:1px solid var(--line);text-align:left}thead th{color:var(--dim);font-weight:600;font-size:.77rem}tfoot{font-weight:700}.fee{color:var(--ochre)}.next{background:var(--mint);border-radius:.58rem;padding:.7rem .75rem;margin-top:.75rem}.next p{margin:0}.footer{margin:1rem 0 2rem;color:var(--dim);font-size:.82rem}
@@ -24,7 +32,20 @@ table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:
 <header class="bar"><div class="wrap"><span class="brand"><img alt="" src="../when-ai-clicks-buy/assets/pb-logo.png">Product Breakdowns</span><span class="env">Synthetic data</span></div></header>
 <main class="wrap">
   <div class="hero"><div><h1>Revenue Review</h1><p>Three ways a dashboard can show a 12% drop.</p></div><button class="play" id="play" type="button">▶ &nbsp;Play demo</button></div>
-  <div class="player" id="guide" hidden><p id="guide-caption" role="status"></p><div><button type="button" id="pause">Pause</button><button type="button" id="stop">Stop demo</button></div></div>
+  <aside class="player" id="guide" aria-label="Guided demo" hidden>
+    <div class="guide-copy">
+      <div class="guide-status">
+        <ol class="guide-markers" id="guide-markers" aria-label="Demo steps"></ol>
+        <span class="guide-progress" id="guide-progress"></span>
+      </div>
+      <div role="status" aria-atomic="true">
+        <span class="sr-only" id="guide-announcement"></span>
+        <strong class="guide-title" id="guide-title"></strong>
+        <p class="guide-caption" id="guide-caption"></p>
+      </div>
+    </div>
+    <div class="guide-controls"><button type="button" id="pause">Pause</button><button type="button" id="stop">Stop demo</button></div>
+  </aside>
   <div class="isotope" aria-label="Investigation scenario"><button type="button" data-case="decline">A real decline</button><button type="button" data-case="late">Late data</button><button type="button" data-case="metric">Wrong metric</button></div>
   <div class="grid">
     <section class="panel" aria-labelledby="report-title">
@@ -61,7 +82,7 @@ table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:
         <button type="button" data-step="inference">2. AI draft</button>
         <button type="button" data-step="rehearsal">3. Rehearse</button>
         <button type="button" data-step="slide">4. Slide</button>
-        <button type="button" data-step="evals">Eval checks</button>
+        <button type="button" data-step="evals">5. Eval checks</button>
       </nav>
       <div id="step-inputs" class="bench-pane">
         <ul id="context-sources" class="context-list"></ul>
@@ -463,24 +484,59 @@ function wireWorkbench() {
   checkModelAvailability();
   resetWorkbench();
 }
-const steps = [
-  ["decline","inputs","Start with the dashboard. A 12% headline needs a metric, two periods, and a freshness check."],
-  ["late","inputs","Parse the CSV and compare it with the reporting contract. The missing partner load leaves the change open."],
-  ["metric","inference","Inspect the model input and the sample draft. Bookings are down 12%. Certified net sales are down 1%."],
-  ["decline","rehearsal","Ask what would prove a cause. The checkout release and campaign changed together."],
-  ["decline","slide","Review the evidence before copying a slide or saving a receipt. The rollout effect stays open."],
-  ["decline","evals","The fixture checks compare the parsed data and recommended path with known outcomes."]
+const guideSteps = [
+  {key:"decline",stage:"inputs",title:"Verify the inputs",target:"reported-change",caption:"A 12% headline needs a metric, two periods, and a freshness check."},
+  {key:"late",stage:"inputs",title:"Verify the inputs",target:"status",caption:"The CSV is missing the partner load. Keep the topline change provisional."},
+  {key:"metric",stage:"inference",title:"Inspect the AI draft",target:"model-draft",caption:"Bookings are down 12%. The certified net sales definition puts the decline at 1%."},
+  {key:"decline",stage:"rehearsal",title:"Rehearse the meeting",target:"meeting-answer",caption:"Ask what would prove a cause. The checkout release and campaign changed together."},
+  {key:"decline",stage:"slide",title:"Review the slide",target:"export-receipt",caption:"The analyst checks the evidence before exporting. The rollout effect stays open."},
+  {key:"decline",stage:"evals",title:"Run the fixture checks",target:"eval-results",caption:"Compare the calculated totals and recommended path with three known outcomes."}
 ];
+const guideStages = [...new Set(guideSteps.map(step => step.stage))];
+const guideMarkers = guideStages.map((stage,index) => {
+  const marker = document.createElement("li");
+  marker.textContent = index + 1;
+  return marker;
+});
+get("guide-markers").append(...guideMarkers);
+
+function showGuideStep(chapter,title,caption,finished = false) {
+  const label = `Step ${chapter} of ${guideStages.length}${finished ? " · Complete" : ""}`;
+  get("guide-progress").textContent = label;
+  get("guide-announcement").textContent = label;
+  get("guide-title").textContent = title;
+  get("guide-caption").textContent = caption;
+  guideMarkers.forEach((marker,index) => {
+    const number = index + 1;
+    marker.toggleAttribute("data-complete", finished || number < chapter);
+    if (!finished && number === chapter) marker.setAttribute("aria-current","step");
+    else marker.removeAttribute("aria-current");
+  });
+}
+function highlightGuideTarget(id) {
+  walkthrough.highlight?.classList.remove("guide-highlight");
+  const target = get(id);
+  walkthrough.highlight = target;
+  target.classList.add("guide-highlight");
+  const guide = get("guide");
+  const box = target.getBoundingClientRect();
+  const top = guide.offsetHeight + 18;
+  if (box.top < top || box.bottom > innerHeight - 14) {
+    window.scrollTo({top:scrollY+box.top-top,behavior:"instant"});
+  }
+}
 function advance() {
-  const step = steps[walkthrough.index++];
+  const step = guideSteps[walkthrough.index++];
   if (!step) {
     setStep("slide");
-    get("guide-caption").textContent = "Demo complete. Try another scenario.";
-    get("pause").hidden = true;
-    get("stop").textContent = "Close demo";
+    walkthrough.finished = true;
+    showGuideStep(guideStages.length,"Demo complete","The checked slide and evidence receipt are ready.",true);
+    highlightGuideTarget("slide-copy");
+    get("pause").textContent = "Replay demo";
+    get("stop").textContent = "Try it yourself";
     return;
   }
-  const [key,stage,caption] = step;
+  const {key,stage,title,target,caption} = step;
   if (key !== active || walkthrough.index === 1) selectScenario(key);
   if (walkthrough.index > 1) runChecks(false);
   if (stage === "inference" || stage === "rehearsal") replayInference();
@@ -491,14 +547,15 @@ function advance() {
   }
   if (stage === "evals") validateFixtures();
   setStep(stage);
-  if (walkthrough.index > 1) get("workbench-title").closest("section").scrollIntoView({block:"start"});
-  get("guide-caption").textContent = caption;
+  showGuideStep(guideStages.indexOf(stage)+1,title,caption);
+  highlightGuideTarget(target);
   walkthrough.timer = setTimeout(advance,4300);
 }
 function stop(restore) {
   if (!walkthrough) return;
-  const {before,timer} = walkthrough;
+  const {before,timer,highlight} = walkthrough;
   clearTimeout(timer);
+  highlight?.classList.remove("guide-highlight");
   walkthrough = undefined;
   get("guide").hidden = true;
   if (restore) {
@@ -519,7 +576,7 @@ for (const button of caseButtons) button.addEventListener("click",() => {
   selectScenario(button.dataset.case);
 });
 get("review").addEventListener("click",() => {stop(false);runChecks(true);});
-get("play").addEventListener("click",() => {
+function playWalkthrough() {
   const before = walkthrough?.before ?? {
     active,reviewed,modelRun,confirmed,asked:new Set(asked),selectedStep,contextMode:get("context-mode").value,
     meeting:get("meeting-answer").textContent,
@@ -529,13 +586,17 @@ get("play").addEventListener("click",() => {
   stop(false);
   walkthrough = {index:0,before,paused:false};
   get("guide").hidden = false;
-  get("pause").hidden = false;
   get("pause").textContent = "Pause";
   get("stop").textContent = "Stop demo";
-  get("pause").focus();
+  get("pause").focus({preventScroll:true});
   advance();
-});
+}
+get("play").addEventListener("click",playWalkthrough);
 get("pause").addEventListener("click",() => {
+  if (walkthrough.finished) {
+    playWalkthrough();
+    return;
+  }
   walkthrough.paused = !walkthrough.paused;
   get("pause").textContent = walkthrough.paused ? "Resume" : "Pause";
   if (walkthrough.paused) clearTimeout(walkthrough.timer);

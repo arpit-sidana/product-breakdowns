@@ -181,7 +181,13 @@
     .demo-player { position:fixed; inset:auto max(.7rem,env(safe-area-inset-right)) max(.7rem,env(safe-area-inset-bottom)) max(.7rem,env(safe-area-inset-left)); z-index:32; max-width:57rem; margin-inline:auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.65rem 1.05rem; padding:.75rem .9rem; border:1px solid #587569; border-radius:.8rem; background:#132e27; color:#fff; box-shadow:0 .45rem 1.6rem #102a2755 }
     .demo-player p { margin:0 }
     .demo-caption { flex:1 1 17rem; min-width:0 }
+    .demo-status { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .65rem; margin-bottom:.27rem }
     .demo-progress { color:#ffdb88; font-size:.77rem; font-weight:700 }
+    .demo-steps { display:flex; gap:.22rem; list-style:none; margin:0; padding:0 }
+    .demo-steps li { display:grid; place-items:center; min-width:1.34rem; height:1.34rem; padding:0 .2rem; border:1px solid #90a99f; border-radius:999px; color:#e3efe7; font-size:.72rem; font-weight:700; line-height:1 }
+    .demo-steps [data-complete] { background:#315849 }
+    .demo-steps [aria-current="step"] { background:#ffdb88; border-color:#ffdb88; color:#272015 }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
     .demo-title { display:block; font-size:1.05rem; letter-spacing:-.016em; line-height:1.23 }
     .demo-description { margin-top:.25rem !important; color:#e3efe7; font-size:.85rem; line-height:1.3 }
     .demo-controls { display:flex; flex-wrap:wrap; gap:.4rem }
@@ -192,7 +198,11 @@
     .demo-controls .demo-done:hover { background:#ffda85 }
     .demo-scrim { display:none; position:fixed; inset:0; z-index:30; background:#0f211c98; backdrop-filter:blur(3px); pointer-events:none }
     body[data-demo]:has(#rule-editor[open]) .demo-scrim { display:block }
-    body[data-demo] #rule-editor[open] { position:fixed; z-index:31; inset:max(.7rem,calc((100dvh - var(--demo-player-height,8rem) - 35rem) / 2)) 0 auto; margin:0 auto; max-height:calc(100dvh - var(--demo-player-height,8rem) - 2rem) }
+    body[data-demo] #rule-editor[open] {
+      --demo-editor-top:max(.7rem,calc((100dvh - var(--demo-player-height,8rem) - 35rem) / 2));
+      position:fixed; z-index:31; inset:var(--demo-editor-top) 0 auto; margin:0 auto;
+      max-height:calc(100dvh - var(--demo-player-height,8rem) - var(--demo-editor-top) - .7rem);
+    }
     .demo-highlight { outline:3px solid #c47b1b; outline-offset:2px }
     @media(max-width:720px) { .grid { grid-template-columns:1fr } }
     @media(max-width:540px) {
@@ -388,10 +398,16 @@
 </main>
 <div class="demo-scrim" aria-hidden="true"></div>
 <aside class="demo-player" id="demo-player" aria-label="Guided demo" hidden>
-  <div class="demo-caption" role="status" aria-atomic="true">
-    <p class="demo-progress" id="demo-progress"></p>
-    <strong class="demo-title" id="demo-title"></strong>
-    <p class="demo-description" id="demo-description"></p>
+  <div class="demo-caption">
+    <div class="demo-status">
+      <ol class="demo-steps" id="demo-steps" aria-label="Demo steps"></ol>
+      <p class="demo-progress" id="demo-progress"></p>
+    </div>
+    <div role="status" aria-atomic="true">
+      <span id="demo-announcement" class="sr-only"></span>
+      <strong class="demo-title" id="demo-title"></strong>
+      <p class="demo-description" id="demo-description"></p>
+    </div>
   </div>
   <div class="demo-controls">
     <button id="demo-toggle" type="button">Pause</button>
@@ -923,6 +939,25 @@
     { chapter: 5, title: "Check another offer", detail: "The Amazon quote is still there. The gift permission has already been used.", target: "#offer-action-match", ms: 2200 },
     { chapter: 5, title: "The receipt stays at one order", detail: "Checking Amazon adds no payment or order.", target: "#orders", ms: 3100, act: () => $("offer-action-match").click() },
   ];
+  const chapterCount = demoSteps.at(-1).chapter;
+  const chapterMarkers = Array.from({ length: chapterCount }, (_, index) => {
+    const number = document.createElement("li");
+    number.textContent = index + 1;
+    return number;
+  });
+  $("demo-steps").append(...chapterMarkers);
+
+  function showDemoProgress(chapter, finished = false) {
+    const label = `Step ${chapter} of ${chapterCount}${finished ? " · Complete" : ""}`;
+    $("demo-progress").textContent = label;
+    $("demo-announcement").textContent = label;
+    chapterMarkers.forEach((marker, index) => {
+      const number = index + 1;
+      marker.toggleAttribute("data-complete", finished || number < chapter);
+      if (!finished && number === chapter) marker.setAttribute("aria-current", "step");
+      else marker.removeAttribute("aria-current");
+    });
+  }
 
   function frameDemoTarget(target) {
     guide.highlight?.classList.remove("demo-highlight");
@@ -954,7 +989,7 @@
     const step = demoSteps[guide.next++];
     if (!step) {
       guide.finished = true;
-      $("demo-progress").textContent = "Demo complete";
+      showDemoProgress(chapterCount, true);
       $("demo-title").textContent = "One gift, one mock payment";
       $("demo-description").textContent = "Replay the walkthrough or take over and try your own rules.";
       $("demo-toggle").textContent = "Replay demo";
@@ -963,9 +998,10 @@
       return;
     }
     step.act?.();
-    $("demo-progress").textContent = `Step ${step.chapter} of 5`;
+    showDemoProgress(step.chapter);
     $("demo-title").textContent = step.title;
     $("demo-description").textContent = step.detail;
+    fitDemoPlayer();
     frameDemoTarget(step.target);
     guide.remaining = step.ms;
     queueDemoStep();
@@ -1027,9 +1063,10 @@
     $("play-demo").focus({ preventScroll: true });
   }
 
-  new ResizeObserver(() => {
+  function fitDemoPlayer() {
     document.body.style.setProperty("--demo-player-height", `${player.offsetHeight + 18}px`);
-  }).observe(player);
+  }
+  new ResizeObserver(fitDemoPlayer).observe(player);
   $("play-demo").addEventListener("click", startDemo);
   $("demo-toggle").addEventListener("click", toggleDemo);
   $("demo-exit").addEventListener("click", stopDemo);

@@ -10,7 +10,7 @@ This Product Breakdowns issue follows an agentic purchase from recommendation th
 
 ## Try the prototype
 
-Choose **Play demo** on either screen to watch the shopping rules and receipt update in the live simulator. Use **Pause**, **Resume**, or **Stop demo** while watching. When it finishes, choose **Replay demo** or **Try it yourself**. Any manual changes you made before playing are restored when you exit.
+Choose **Play demo** on either screen to watch the shopping rules and receipt update. The guide highlights the active step and its control or result across five steps. Use **Pause**, **Resume**, or **Stop demo** while watching. When it finishes, choose **Replay demo** or **Try it yourself**. Your previous manual state returns when you exit.
 
 1. Start with Seller changes at the same price. Approve the initial $183 quote and choose Validate and place mock order. Look for the changed seller and return policy, and check that the order and payment counters stay at zero.
 2. Try [Merchant response is lost](https://arpit-sidana.github.io/product-breakdowns/issues/when-ai-clicks-buy/prototype.html?case=timeout). Check purchase status and replay the same operation. The receipt should show one order and one captured payment.

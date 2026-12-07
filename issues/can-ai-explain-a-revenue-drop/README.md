@@ -2,7 +2,7 @@
 
 [Read the Substack-ready Word article](2026-12-06%20-%20Case%20C%20-%20Article%20003%20-%20Can%20AI%20Explain%20Why%20Revenue%20Dropped.docx).
 
-Open [Revenue Review](https://arpit-sidana.github.io/product-breakdowns/issues/can-ai-explain-a-revenue-drop/prototype.html) and select **Play demo**. Or choose a case and run the evidence checks yourself.
+Open [Revenue Review](https://arpit-sidana.github.io/product-breakdowns/issues/can-ai-explain-a-revenue-drop/prototype.html) and select **Play demo**. The guide shows the active step, highlights what to watch, and tracks your progress through five steps. Choose **Try it yourself** at the end to return to the manual workspace.
 
 1. **Inputs.** Inspect typed CSV rows, the approved KPI, and prepared excerpts from a prior deck and RCA. The live prototype parses its fixed CSV, without loading enterprise files.
 2. **AI draft.** Switch between dashboard-only and approved context. The labeled replay includes a seeded bad answer for the thin context. On supported Chrome devices with Gemini Nano already installed, run optional on-device text inference with a structured response schema.
