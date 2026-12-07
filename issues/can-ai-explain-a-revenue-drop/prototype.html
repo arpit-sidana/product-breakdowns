@@ -3,35 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142b25">
 <title>Revenue Review · Product Breakdowns</title>
 <style>
-:root{color-scheme:light;--paper:#f3f5f2;--card:#fff;--ink:#18201d;--dim:#475650;--line:#d7dfd9;--green:#185346;--mint:#e6f1ec;--ochre:#7a471b;--sand:#fbf0db;font:16px/1.5 system-ui,sans-serif}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink)}
-.wrap{width:min(100% - 36px,1100px);margin-inline:auto}.bar{background:#132e27;color:#f7f8f0}.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.78rem 0}.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;letter-spacing:-.02em}.brand img{width:28px;height:28px;border-radius:.32rem}
-.env{font-size:.78rem;border:1px solid #76988b;border-radius:999px;padding:.18rem .6rem}.hero{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.65rem 0 1.1rem}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.95rem,5vw,3.05rem);letter-spacing:-.045em;line-height:1.04;margin-bottom:.45rem}h2{font-size:1.15rem;letter-spacing:-.025em;margin-bottom:.55rem}h3{font-size:.94rem;margin-bottom:.4rem}
-.hero p,.muted{color:var(--dim)}.hero p{margin-bottom:0}.panel{background:var(--card);border:1px solid var(--line);border-radius:.92rem;padding:1rem 1.15rem;min-width:0;box-shadow:0 2px 3px #18201d08}
-button{font:inherit;font-weight:650;border:1px solid var(--line);background:#fff;color:var(--green);padding:.45rem .8rem;border-radius:.53rem;min-height:44px;cursor:pointer}button:hover{background:var(--mint)}button:focus-visible,input:focus-visible{outline:3px solid #a75e16;outline-offset:3px}button.primary{background:var(--green);color:white;border-color:var(--green)}button.play{background:#ffcf62;color:#2a220e;border-color:#c89629}.isotope{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem}.isotope button[aria-pressed="true"]{background:var(--mint);border-color:var(--green)}
-.player{padding:.75rem .9rem;background:#132e27;color:white;border-radius:.72rem;margin:0 0 .9rem;display:flex;justify-content:space-between;align-items:center;gap:.65rem 1rem;flex-wrap:wrap}
-.guide-copy{flex:1 1 19rem;min-width:0}.guide-status{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem;margin-bottom:.27rem}
-.guide-progress{color:#ffdb88;font-size:.77rem;font-weight:700}.guide-markers{display:flex;gap:.22rem;list-style:none;margin:0;padding:0}
-.guide-markers li{display:grid;place-items:center;min-width:1.34rem;height:1.34rem;padding:0 .2rem;border:1px solid #90a99f;border-radius:999px;color:#e3efe7;font-size:.72rem;font-weight:700;line-height:1}
-.guide-markers [data-complete]{background:#315849}.guide-markers [aria-current="step"]{background:#ffdb88;border-color:#ffdb88;color:#272015}
-.guide-title{display:block;font-size:1.05rem;line-height:1.23}.guide-caption{margin:.24rem 0 0;color:#e0ebe3;font-size:.86rem;line-height:1.38}.guide-controls{display:flex;flex-wrap:wrap;gap:.4rem}
-.guide-controls button{border-color:#78988a;background:#1e4438;color:white;font-size:.85rem}.guide-controls button:hover{background:#306050}.guide-controls button:focus-visible{outline-color:#ffcf62}
-.guide-highlight{outline:3px solid #a75e16;outline-offset:2px;border-radius:.28rem}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.9rem;align-items:start}
-.report{margin-bottom:.95rem}.overline{font-size:.79rem;color:var(--dim);font-weight:650;margin-bottom:.3rem}.headline{display:flex;align-items:baseline;gap:.65rem;flex-wrap:wrap;margin-bottom:.25rem}.money{font-size:clamp(1.85rem,4.5vw,2.65rem);font-weight:740;letter-spacing:-.05em}.down{background:var(--sand);color:var(--ochre);padding:.12rem .47rem;border-radius:.35rem;font-weight:700}.meta{font-size:.88rem;color:var(--dim);margin:0}.evidence{margin-top:.9rem}.evidence p{margin-bottom:.7rem}.pill{display:inline-block;font-size:.79rem;font-weight:650;padding:.22rem .5rem;border-radius:.38rem;background:var(--mint);color:var(--green);margin-bottom:.6rem}.pill.wait{background:var(--sand);color:var(--ochre)}.ledger{display:grid;gap:.55rem;margin:.2rem 0 .65rem}.ledger div{padding-bottom:.5rem;border-bottom:1px solid var(--line)}.ledger dt{color:var(--dim);font-size:.77rem}.ledger dd{margin:0;font-size:.92rem}.hint{margin:0 0 .75rem;color:var(--dim);font-size:.92rem}.small{font-size:.81rem}
-table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums;margin:.55rem 0}.num{text-align:right;white-space:nowrap}th,td{padding:.46rem .28rem;border-bottom:1px solid var(--line);text-align:left}thead th{color:var(--dim);font-weight:600;font-size:.77rem}tfoot{font-weight:700}.fee{color:var(--ochre)}.next{background:var(--mint);border-radius:.58rem;padding:.7rem .75rem;margin-top:.75rem}.next p{margin:0}.footer{margin:1rem 0 2rem;color:var(--dim);font-size:.82rem}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.hero{margin-top:1.25rem}}@media(max-width:385px){.wrap{width:calc(100% - 24px)}.panel{padding:.75rem}table{table-layout:fixed;font-size:.78rem}th,td{padding-inline:.18rem}.num{font-size:.72rem}}
-
-.player:not([hidden]){position:sticky;top:0;z-index:10}.workbench{margin-top:1rem;scroll-margin-top:8.6rem}.bench-head{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:.6rem}.bench-head .pill{margin:0}.bench-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 .85rem}.bench-nav button[aria-pressed="true"]{background:var(--mint);border-color:var(--green)}.bench-pane{padding-top:.85rem;border-top:1px solid var(--line)}.context-select{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.9rem;font-weight:650}.context-select select{font:inherit;max-width:100%;border:1px solid var(--line);border-radius:.4rem;padding:.48rem;color:var(--ink);background:white}.context-list{margin:0 0 .75rem;padding:0;list-style:none}.context-list li{display:grid;gap:.15rem;padding:.55rem 0;border-bottom:1px solid var(--line)}.context-list span{font-size:.9rem;color:var(--dim)}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.45rem 0 .65rem}summary{cursor:pointer;color:var(--green);font-weight:630}pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line);border-radius:.45rem;padding:.7rem;font-size:.82rem}.trace{white-space:pre-wrap;margin:.65rem 0;padding:.72rem .8rem;background:var(--mint);border-radius:.55rem}.trace:empty{display:none}.check{display:flex;gap:.5rem;align-items:baseline;padding:.5rem 0}.check input{accent-color:var(--green)}button:disabled{cursor:default;opacity:.55}button:disabled:hover{background:white}
+:root {
+  color-scheme:light;
+  --paper:#f1f3f1;
+  --card:#fff;
+  --ink:#192521;
+  --dim:#4a5b53;
+  --line:#d5ded8;
+  --line-strong:#b7c7bf;
+  --green:#185346;
+  --deep:#142b25;
+  --mint:#e9f3ed;
+  --ochre:#7a471b;
+  --sand:#fbf0db;
+  font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:var(--paper); color:var(--ink) }
+h1,h2,h3,p { margin-top:0 }
+h1 { margin-bottom:.19rem; font-size:clamp(1.86rem,4vw,2.55rem); letter-spacing:-.045em; line-height:1.08 }
+h2 { margin-bottom:.45rem; font-size:1.12rem; letter-spacing:-.02em }
+h3 { margin-bottom:.35rem; font-size:.95rem }
+a { color:var(--green); text-underline-offset:.2em }
+.wrap { width:min(100% - 48px,1180px); margin-inline:auto }
+.bar { background:var(--deep); color:#f4f8f3 }
+.bar .wrap { display:flex; align-items:center; justify-content:space-between; gap:.7rem; min-height:58px; padding-block:.4rem }
+.brand { display:flex; align-items:center; gap:.62rem; font-weight:690; white-space:nowrap; font-size:.91rem }
+.brand img { width:30px; height:30px; border-radius:.36rem }
+.workspace-tag { color:#c9dad0; font-size:.81rem; padding-inline-start:.78rem; margin-inline-start:.15rem; border-inline-start:1px solid #4b665d }
+.env { display:inline-flex; align-items:center; gap:.45rem; color:#eef5ee; font-size:.75rem; font-weight:630; white-space:nowrap }
+.env::before { content:""; width:.44rem; height:.44rem; background:#f3ca6a; border-radius:50%; flex:none }
+.crumbs { display:flex; flex-wrap:wrap; gap:.38rem; align-items:baseline; margin:0; padding:1.05rem 0 .74rem; list-style:none; font-size:.77rem; color:var(--dim) }
+.crumbs li+li::before { content:"/"; color:#71837a; margin-right:.38rem }
+.crumbs [aria-current] { color:var(--ink); font-weight:660 }
+.hero { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem 1.5rem; margin:0 0 1.12rem }
+.hero p { margin:0; color:var(--dim); font-size:.94rem }
+.period-range { font-variant-numeric:tabular-nums }
+.hero button { flex:none }
+button { min-height:44px; border:1px solid var(--line-strong); border-radius:.47rem; padding:.42rem .73rem; background:white; color:var(--green); font:inherit; font-size:.88rem; font-weight:660; cursor:pointer }
+button:hover { background:var(--mint) }
+button.primary { background:var(--green); color:white; border-color:var(--green) }
+button.primary:hover { background:#103f34 }
+button.play { display:inline-flex; align-items:center; gap:.55rem; border-color:#be8927; background:#ffd475; color:#30230d; padding-inline:.93rem }
+button.play:hover { background:#ffde93 }
+button:disabled { background:#f1f4f1; color:#62726a; border-color:var(--line); cursor:default; opacity:1 }
+button:disabled:hover { background:#f1f4f1 }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline:3px solid #a75e16; outline-offset:3px }
+.play-glyph { width:0; height:0; border-block:.35rem solid transparent; border-inline-start:.52rem solid currentColor }
+.case-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .75rem; margin-bottom:.8rem; font-size:.77rem; font-weight:680 }
+.case-switch { display:flex; flex-wrap:wrap; gap:1px; padding:2px; border:1px solid var(--line); border-radius:.52rem; background:#e9eeea }
+.case-switch button { min-height:40px; font-size:.81rem; color:var(--dim); background:transparent; border:1px solid transparent }
+.case-switch button[aria-pressed="true"] { background:white; border-color:var(--line-strong); color:var(--ink) }
+.case-switch button:hover { color:var(--ink) }
+.grid { display:grid; grid-template-columns:minmax(0,1.48fr) minmax(0,1fr); gap:.83rem; align-items:start }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:.67rem; min-width:0 }
+.panel-body { padding:1.05rem 1.17rem }
+.report-head,.bench-head,.files-head { display:flex; align-items:start; justify-content:space-between; flex-wrap:wrap; gap:.5rem .8rem }
+.card-label { color:var(--dim); font-size:.76rem; font-weight:650; margin-bottom:.27rem }
+.report-unit { color:var(--dim); font-size:.73rem; white-space:nowrap }
+.report-head h2 { margin-bottom:.2rem }
+.headline { display:flex; flex-wrap:wrap; align-items:center; gap:.36rem .7rem; margin:0 0 .21rem; font-variant-numeric:tabular-nums }
+.money { font-size:clamp(1.9rem,4.4vw,2.72rem); font-weight:730; letter-spacing:-.05em; line-height:1.17 }
+.down { display:inline-flex; align-items:center; padding:.11rem .46rem; border-radius:.26rem; background:#f9eae5; color:#9a3827; font-weight:720; font-size:.9rem; white-space:nowrap }
+.meta { margin:0; color:var(--dim); font-size:.87rem }
+.period-bars { display:grid; gap:.5rem; margin:.95rem 0 0; font-size:.78rem; font-variant-numeric:tabular-nums }
+.period-bar { display:grid; grid-template-columns:2.75rem minmax(0,1fr) 6.15rem; align-items:center; gap:.55rem }
+.period-bar strong { text-align:right; white-space:nowrap; font-weight:660 }
+.bar-track { height:.51rem; border-radius:.12rem; background:#e9eeeb; overflow:hidden }
+.bar-value { display:block; height:100%; border-radius:inherit; background:#83988c }
+.period-bar:last-child .bar-value { background:#176753 }
+.pill { display:inline-block; border-radius:.29rem; padding:.22rem .46rem; color:var(--green); background:var(--mint); font-size:.75rem; font-weight:690 }
+.pill.wait { background:var(--sand); color:var(--ochre) }
+.pill.neutral { color:var(--dim); background:#edf1ee }
+.review-card h2 { margin-bottom:.15rem }
+.review-card .hint { margin:.8rem 0 .7rem }
+.review-card .pill { margin:.62rem 0 .15rem }
+.ledger { display:grid; gap:.45rem; margin:.35rem 0 .7rem }
+.ledger div { padding:.36rem 0 .53rem; border-bottom:1px solid var(--line) }
+.ledger dt { color:var(--dim); font-size:.75rem }
+.ledger dd { margin:.07rem 0 0; font-size:.87rem }
+.hint { margin:0 0 .75rem; color:var(--dim); font-size:.88rem }
+.evidence { margin-top:.95rem; padding-top:.85rem; border-top:1px solid var(--line) }
+.next { background:var(--mint); border-inline-start:3px solid var(--green); padding:.57rem .65rem; margin-top:.65rem; font-size:.87rem }
+.next p { margin:0 }
+table { width:100%; border-collapse:collapse; font-size:.83rem; font-variant-numeric:tabular-nums; margin:.35rem 0 .58rem }
+.num { text-align:right; white-space:nowrap }
+th,td { padding:.39rem .23rem; border-bottom:1px solid var(--line); text-align:left }
+thead th { color:var(--dim); font-weight:650; font-size:.74rem }
+tbody th { font-weight:560 }
+tfoot { font-weight:720 }
+.workbench { margin-top:.83rem; scroll-margin-top:1rem }
+.bench-head { padding:.88rem 1.17rem .68rem }
+.bench-head h2 { margin:0 0 .14rem }
+.bench-head .pill { margin:0 }
+.bench-nav { display:flex; flex-wrap:wrap; gap:0 .19rem; border-bottom:1px solid var(--line); padding-inline:.72rem }
+.bench-nav button { border:0; border-radius:0; padding:.5rem .48rem; border-bottom:2px solid transparent; color:var(--dim); white-space:nowrap }
+.bench-nav button[aria-pressed="true"] { background:white; border-color:var(--green); color:var(--green); font-weight:730 }
+.bench-nav button:hover { background:#f4f7f4 }
+.bench-pane { padding:.94rem 1.17rem 1.12rem; min-width:0 }
+.context-select { display:flex; flex-wrap:wrap; gap:.45rem .58rem; align-items:center; font-size:.86rem; font-weight:690 }
+.context-select select { min-height:44px; max-width:100%; border:1px solid var(--line-strong); border-radius:.47rem; padding:.43rem .52rem; color:var(--ink); background:white; font:inherit }
+.inference-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.55rem .68rem; margin-bottom:.65rem }
+.inference-controls .actions { margin:0 }
+.source-list,.context-list { margin:0 0 .7rem; padding:0; list-style:none }
+.source-list li { display:grid; grid-template-columns:2.42rem minmax(0,1fr); align-items:center; gap:.55rem .69rem; padding:.55rem 0; border-bottom:1px solid var(--line) }
+.source-list img { max-width:34px; max-height:27px; width:auto; height:auto; display:block }
+.source-icon { min-width:35px; min-height:34px; display:grid; place-items:center; border:1px solid #d3e2dc; border-radius:.38rem; background:#eef4f0; color:var(--green); font-size:.61rem; font-weight:770; text-transform:uppercase }
+.source-icon.warehouse { background:white; border-color:var(--line) }
+.source-icon.deck { background:#fbefe9; color:#8a3c27; border-color:#ecd8ce }
+.source-icon.pdf { background:#f4eff2; color:#79435d; border-color:#eadbe3 }
+.source-copy { min-width:0; font-size:.87rem }
+.source-copy strong { display:block; font-weight:675; overflow-wrap:anywhere }
+.source-copy span,.context-list span { display:block; color:var(--dim); font-size:.78rem; overflow-wrap:anywhere }
+.context-list li { display:grid; gap:.12rem; padding:.54rem 0; border-bottom:1px solid var(--line) }
+.actions { display:flex; flex-wrap:wrap; gap:.45rem; margin:.55rem 0 .65rem }
+details { padding:.25rem 0 }
+summary { cursor:pointer; color:var(--green); font-size:.83rem; font-weight:670 }
+pre { max-width:100%; white-space:pre-wrap; overflow-wrap:anywhere; background:#f2f5f2; border:1px solid var(--line); border-radius:.38rem; padding:.65rem; font-size:.79rem }
+.trace { white-space:pre-wrap; margin:.65rem 0; padding:.71rem .75rem; background:var(--mint); border:1px solid #cddfd4; border-radius:.42rem; font-size:.9rem }
+.trace:empty { display:none }
+.draft-record { margin:.65rem 0; border:1px solid var(--line); border-inline-start:3px solid var(--green); border-radius:.38rem; background:#f7faf7 }
+.draft-record div { padding:.55rem .73rem }
+.draft-record div+div { border-top:1px solid var(--line) }
+.draft-record dt { font-size:.76rem; font-weight:700; color:var(--green) }
+.draft-record dd { margin:.13rem 0 0; font-size:.87rem; overflow-wrap:anywhere }
+.draft-record[data-warning] { background:#fdf8ee; border-inline-start-color:#a75e16 }
+.draft-record[data-warning] dt { color:var(--ochre) }
+.check { display:flex; gap:.5rem; align-items:baseline; padding:.5rem 0; font-size:.87rem }
+.check input { accent-color:var(--green) }
+.small { font-size:.78rem }
+.muted { color:var(--dim) }
+.footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem .8rem; margin:1rem 0 1.7rem; color:var(--dim); font-size:.75rem }
+.footer p { margin:0; flex:1 1 24rem }
+.source-link { display:inline-flex; align-items:center; gap:.35rem; min-height:38px; font-weight:660 }
+.source-link img { width:18px; height:18px }
+.player { position:sticky; top:0; z-index:10; padding:.68rem .82rem; background:var(--deep); color:white; border-radius:.61rem; margin:0 0 .79rem; display:flex; justify-content:space-between; align-items:center; gap:.58rem .9rem; flex-wrap:wrap }
+.guide-copy { flex:1 1 19rem; min-width:0 }
+.guide-status { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .65rem; margin-bottom:.2rem }
+.guide-progress { color:#ffdb88; font-size:.77rem; font-weight:700 }
+.guide-markers { display:flex; gap:.22rem; list-style:none; margin:0; padding:0 }
+.guide-markers li { display:grid; place-items:center; min-width:1.34rem; height:1.34rem; padding:0 .2rem; border:1px solid #90a99f; border-radius:999px; color:#e3efe7; font-size:.72rem; font-weight:700; line-height:1 }
+.guide-markers [data-complete] { background:#315849 }
+.guide-markers [aria-current="step"] { background:#ffdb88; border-color:#ffdb88; color:#272015 }
+.guide-title { display:block; font-size:1rem; line-height:1.23 }
+.guide-caption { margin:.21rem 0 0; color:#e0ebe3; font-size:.84rem; line-height:1.38 }
+.guide-controls { display:flex; flex-wrap:wrap; gap:.4rem }
+.guide-controls button { border-color:#78988a; background:#1e4438; color:white; font-size:.85rem }
+.guide-controls button:hover { background:#306050 }
+.guide-controls button:focus-visible { outline-color:#ffcf62 }
+.guide-highlight { outline:3px solid #a75e16; outline-offset:2px; border-radius:.24rem }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+@media(max-width:740px) {
+  .wrap { width:calc(100% - 28px) }
+  .grid { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:465px) {
+  .workspace-tag { display:none }
+  .panel-body,.bench-head,.bench-pane { padding-inline:.84rem }
+  .bench-nav { padding-inline:.43rem }
+  .bench-nav button { font-size:.79rem; padding-inline:.37rem }
+  .case-switch button { font-size:.77rem; padding-inline:.37rem }
+  .period-bar { grid-template-columns:2.4rem minmax(0,1fr) 5.58rem; gap:.42rem }
+  table { table-layout:fixed; font-size:.75rem }
+  th,td { padding-inline:.12rem }
+  .num { font-size:.72rem }
+}
+@media(max-width:350px) {
+  .brand { gap:.4rem; font-size:.82rem }
+  .brand img { width:27px; height:27px }
+  .env { gap:.28rem; font-size:.7rem }
+}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><span class="brand"><img alt="" src="../when-ai-clicks-buy/assets/pb-logo.png">Product Breakdowns</span><span class="env">Synthetic data</span></div></header>
+<header class="bar">
+  <div class="wrap">
+    <span class="brand"><img alt="" src="../when-ai-clicks-buy/assets/pb-logo.png">Product Breakdowns<span class="workspace-tag">Commerce Finance</span></span>
+    <span class="env">Demo workspace</span>
+  </div>
+</header>
 <main class="wrap">
-  <div class="hero"><div><h1>Revenue Review</h1><p>Three ways a dashboard can show a 12% drop.</p></div><button class="play" id="play" type="button">▶ &nbsp;Play demo</button></div>
+  <nav aria-label="Report location">
+    <ol class="crumbs"><li>Finance</li><li>Weekly business review</li><li aria-current="page">W49</li></ol>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>Revenue Review</h1>
+      <p>US commerce <span aria-hidden="true">·</span> <span class="period-range">Nov 30–Dec 6, 2026</span></p>
+    </div>
+    <button class="play" id="play" type="button"><span class="play-glyph" aria-hidden="true"></span>Play demo</button>
+  </div>
   <aside class="player" id="guide" aria-label="Guided demo" hidden>
     <div class="guide-copy">
       <div class="guide-status">
@@ -46,28 +211,43 @@ table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:
     </div>
     <div class="guide-controls"><button type="button" id="pause">Pause</button><button type="button" id="stop">Stop demo</button></div>
   </aside>
-  <div class="isotope" aria-label="Investigation scenario"><button type="button" data-case="decline">A real decline</button><button type="button" data-case="late">Late data</button><button type="button" data-case="metric">Wrong metric</button></div>
+  <div class="case-controls">
+    <span id="scenario-label">Scenario</span>
+    <div class="case-switch" role="group" aria-labelledby="scenario-label">
+      <button type="button" data-case="decline">Sales decline</button>
+      <button type="button" data-case="late">Late partner feed</button>
+      <button type="button" data-case="metric">Wrong metric</button>
+    </div>
+  </div>
   <div class="grid">
-    <section class="panel" aria-labelledby="report-title">
-      <p class="overline" id="reported-definition"></p>
-      <h2 id="report-title">What the dashboard shows</h2>
-      <div class="headline"><span class="money" id="reported-total"></span><span class="down" id="reported-change"></span></div>
+    <section class="panel panel-body" aria-labelledby="report-title">
+      <div class="report-head">
+        <div><p class="card-label">Dashboard snapshot</p><h2 id="report-title"><span id="reported-definition">Net sales</span></h2></div>
+        <span class="report-unit">USD · Eastern Time</span>
+      </div>
+      <div class="headline"><span class="money" id="reported-total"></span><span class="down" id="reported-change" title="Week-over-week change"></span></div>
       <p class="meta" id="reported-prior"></p>
+      <div class="period-bars" aria-label="Reported weekly values">
+        <div class="period-bar"><span aria-label="Prior week 48">W48</span><span class="bar-track" aria-hidden="true"><span class="bar-value" id="prior-bar"></span></span><strong id="prior-value"></strong></div>
+        <div class="period-bar"><span aria-label="Current week 49">W49</span><span class="bar-track" aria-hidden="true"><span class="bar-value" id="current-bar"></span></span><strong id="current-value"></strong></div>
+      </div>
       <div class="evidence" id="breakdown" hidden>
-        <h3 id="breakdown-title">Reconcile the underlying rows</h3>
-        <table aria-describedby="breakdown-title"><thead><tr><th scope="col">Segment</th><th scope="col" class="num">Prior</th><th scope="col" class="num">Current</th><th scope="col" class="num">Change</th></tr></thead><tbody id="rows"></tbody><tfoot id="totals"></tfoot></table>
+        <h3 id="breakdown-title">Net sales by channel</h3>
+        <table aria-describedby="breakdown-title"><thead><tr><th scope="col">Channel</th><th scope="col" class="num">W48</th><th scope="col" class="num">W49</th><th scope="col" class="num">Change</th></tr></thead><tbody id="rows"></tbody><tfoot id="totals"></tfoot></table>
         <p class="small muted" id="footnote"></p>
       </div>
     </section>
-    <section class="panel" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">Check the evidence</h2>
-      <p id="setup" class="hint">Confirm the metric, date coverage, and segment totals before explaining the drop.</p>
+    <section class="panel panel-body review-card" aria-labelledby="evidence-title">
+      <p class="card-label">Weekly review · Dec 7, 9:00 a.m. ET</p>
+      <h2 id="evidence-title">Finance sign-off</h2>
+      <p class="meta">Owner: Commerce Finance</p>
+      <p id="setup" class="hint">Check the KPI and feed coverage before this number goes into the Monday deck.</p>
       <button class="primary" type="button" id="review">Run checks</button>
       <div id="receipt" hidden aria-live="polite">
         <span class="pill" id="status"></span>
         <dl class="ledger">
-          <div><dt>Metric used in review</dt><dd id="metric-definition"></dd></div>
-          <div><dt>Data readiness</dt><dd id="freshness"></dd></div>
+          <div><dt>Approved metric</dt><dd id="metric-definition"></dd></div>
+          <div><dt>Feed coverage</dt><dd id="freshness"></dd></div>
           <div><dt>What the rows support</dt><dd id="observation"></dd></div>
           <div><dt>What else changed</dt><dd id="events"></dd></div>
         </dl>
@@ -75,50 +255,63 @@ table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:
       </div>
     </section>
   </div>
-    <section class="panel workbench" aria-labelledby="workbench-title">
-      <div class="bench-head"><div><h2 id="workbench-title">From sources to a slide</h2><p class="meta">Inspect the draft, challenge its assumptions, and save a reproducible record.</p></div><span class="pill" id="model-badge">Sample inference available</span></div>
-      <nav class="bench-nav" aria-label="Analysis steps">
-        <button type="button" data-step="inputs">1. Inputs</button>
-        <button type="button" data-step="inference">2. AI draft</button>
-        <button type="button" data-step="rehearsal">3. Rehearse</button>
-        <button type="button" data-step="slide">4. Slide</button>
-        <button type="button" data-step="evals">5. Eval checks</button>
-      </nav>
-      <div id="step-inputs" class="bench-pane">
-        <ul id="context-sources" class="context-list"></ul>
-        <details><summary>Inspect parsed rows and the query template</summary><p class="small muted">The demo parses a fixed CSV with typed amounts and missing cells. Its local checks reproduce the SQL totals. The database query is an illustrative template.</p><pre id="query-preview"></pre><pre id="csv-preview"></pre></details>
-      </div>
-      <div id="step-inference" class="bench-pane" hidden>
-        <p class="hint">A text model drafts from typed CSV results and prepared slide and PDF excerpts. The calculations and export checks run separately in code.</p>
+  <section class="panel workbench" aria-labelledby="workbench-title">
+    <div class="bench-head">
+      <div><h2 id="workbench-title">Investigation</h2><p class="meta">W49 weekly business review deck</p></div>
+      <span class="pill neutral" id="model-badge">Sample inference available</span>
+    </div>
+    <nav class="bench-nav" aria-label="Analysis steps">
+      <button type="button" data-step="inputs">1. Inputs</button>
+      <button type="button" data-step="inference">2. AI draft</button>
+      <button type="button" data-step="rehearsal">3. Rehearse</button>
+      <button type="button" data-step="slide">4. Slide</button>
+      <button type="button" data-step="evals">5. Eval checks</button>
+    </nav>
+    <div id="step-inputs" class="bench-pane">
+      <div class="files-head"><h3>Case files</h3><span class="small muted">Read-only fixtures</span></div>
+      <ul id="context-sources" class="source-list"></ul>
+      <details><summary>Inspect the CSV and read-only query</summary><p class="small muted">The browser parses the case CSV and calculates the totals. The SQL shows how the corresponding warehouse query would run.</p><pre id="query-preview"></pre><pre id="csv-preview"></pre></details>
+    </div>
+    <div id="step-inference" class="bench-pane" hidden>
+      <p class="hint">The model drafts from typed CSV results and slide and PDF excerpts. The checks and totals run in code.</p>
+      <div class="inference-controls">
         <label class="context-select" for="context-mode">Model context <select id="context-mode"><option value="approved">Rows + KPI contract + prior work</option><option value="raw">Dashboard + rows only</option></select></label>
         <div class="actions"><button id="sample-model" type="button" class="primary">Replay sample inference</button><button id="local-model" type="button" hidden>Run Gemini Nano on device</button></div>
-        <p id="model-status" class="meta" role="status"></p>
-        <p id="model-draft" class="trace"></p>
-        <details><summary>Show model input and output format</summary><pre id="model-packet"></pre></details>
       </div>
-      <div id="step-rehearsal" class="bench-pane" hidden>
-        <h3>What will someone ask in the meeting?</h3>
-        <div class="actions q-set">
-          <button type="button" data-question="number">Which number did you use?</button>
-          <button type="button" data-question="source">Can I reproduce it?</button>
-          <button type="button" data-question="cause">Can we name a cause?</button>
-        </div>
-        <p id="meeting-answer" class="trace" role="status"></p>
-        <label class="check"><input type="checkbox" id="review-confirm"> I checked the metric definition, data coverage, and limits of the claim.</label>
+      <p id="model-status" class="meta" role="status"></p>
+      <dl id="model-draft" class="draft-record" hidden>
+        <div><dt>Finding</dt><dd id="draft-summary"></dd></div>
+        <div><dt>Evidence</dt><dd id="draft-evidence"></dd></div>
+        <div><dt>Next test</dt><dd id="draft-next"></dd></div>
+      </dl>
+      <details><summary>Show model input and output format</summary><pre id="model-packet"></pre></details>
+    </div>
+    <div id="step-rehearsal" class="bench-pane" hidden>
+      <h3>Questions for the Monday review</h3>
+      <div class="actions q-set">
+        <button type="button" data-question="number">Which number did you use?</button>
+        <button type="button" data-question="source">Can I reproduce it?</button>
+        <button type="button" data-question="cause">Can we name a cause?</button>
       </div>
-      <div id="step-slide" class="bench-pane" hidden>
-        <h3>Slide text</h3><p class="meta">Built from the verified evidence. The model draft stays visible in the AI step for comparison.</p>
-        <pre id="slide-copy"></pre>
-        <p id="export-hint" class="hint">Run the checks, then ask a question and confirm the evidence in Rehearse to enable export.</p>
-        <div class="actions"><button type="button" id="export-slide" disabled>Copy slide text</button><button type="button" id="export-receipt" disabled>Download receipt</button><button type="button" id="go-review">Go to Rehearse</button></div>
-        <p id="export-status" role="status" class="meta"></p>
-      </div>
-      <div id="step-evals" class="bench-pane" hidden>
-        <h3>Golden fixture checks</h3><p class="hint">Expected results are pinned independently of the app calculation. This scores the fixture checks, with a live-model eval shown separately in the article.</p>
-        <button type="button" id="run-evals">Run fixture checks</button><ul id="eval-results" class="context-list" aria-live="polite"></ul>
-      </div>
-    </section>
-  <p class="footer">Independent Product Breakdowns prototype. Numbers come from synthetic fixtures. The sample AI draft is a replay. Compatible Chrome devices can generate a draft with the installed on-device model.</p>
+      <p id="meeting-answer" class="trace" role="status"></p>
+      <label class="check"><input type="checkbox" id="review-confirm"> I checked the metric definition, feed coverage, and limits of the claim.</label>
+    </div>
+    <div id="step-slide" class="bench-pane" hidden>
+      <h3>Slide draft · W49 Revenue variance</h3><p class="meta">Evidence, next action, and the source snapshot used for sign-off.</p>
+      <pre id="slide-copy"></pre>
+      <p id="export-hint" class="hint">Run the checks, then ask a question and confirm the evidence in Rehearse to enable export.</p>
+      <div class="actions"><button type="button" id="export-slide" disabled>Copy slide text</button><button type="button" id="export-receipt" disabled>Download receipt</button><button type="button" id="go-review">Go to Rehearse</button></div>
+      <p id="export-status" role="status" class="meta"></p>
+    </div>
+    <div id="step-evals" class="bench-pane" hidden>
+      <h3>Golden fixture checks</h3><p class="hint">Compare the totals and review decisions against independently recorded outcomes for the three cases.</p>
+      <button type="button" id="run-evals">Run fixture checks</button><ul id="eval-results" class="context-list" aria-live="polite"></ul>
+    </div>
+  </section>
+  <footer class="footer">
+    <p>Synthetic records in an independent demo. Reference setup: <a href="https://help.openai.com/en/articles/20001518-using-the-data-plugin-in-chatgpt-work-and-codex">ChatGPT Work</a>, Snowflake, and SharePoint.</p>
+    <a class="source-link" href="https://github.com/arpit-sidana/product-breakdowns/blob/main/issues/can-ai-explain-a-revenue-drop/prototype.html"><img alt="" src="assets/github-mark.png">Source on GitHub</a>
+  </footer>
 </main>
 <script id="fixtures" type="application/json">{
   "decline": {
@@ -135,7 +328,7 @@ table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:
   "late": {
     "label": "Late data",
     "definition": "Net sales · captured sales less refunds",
-    "freshness": "Current week is missing the partner load",
+    "freshness": "Partner settlement for W49 is still missing",
     "complete": false,
     "otherEvents": "The partner pipeline has not yet passed its completeness check.",
     "observed": "The dashboard treated the missing partition as zero. The $880,000 partial total cannot be compared with a complete week.",
@@ -167,6 +360,7 @@ const get = id => document.getElementById(id);
 const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
 const percent = (prior,current) => new Intl.NumberFormat("en-US",{style:"percent",maximumFractionDigits:1,signDisplay:"exceptZero"}).format((current-prior)/prior);
 const caseButtons = document.querySelectorAll("[data-case]");
+const reportingPeriods = {prior:"Nov 23–29, 2026",current:"Nov 30–Dec 6, 2026",timeZone:"America/New_York"};
 let active = "decline";
 let reviewed = false;
 let walkthrough;
@@ -178,7 +372,12 @@ function paint() {
   get("reported-definition").textContent = report.definition;
   get("reported-total").textContent = usd.format(report.current);
   get("reported-change").textContent = percent(report.prior,report.current);
-  get("reported-prior").textContent = `Prior complete week ${usd.format(report.prior)}`;
+  get("reported-prior").textContent = `Compared with ${reportingPeriods.prior}`;
+  const maxValue = Math.max(report.prior,report.current);
+  for (const period of ["prior","current"]) {
+    get(period+"-value").textContent = usd.format(report[period]);
+    get(period+"-bar").style.width = `${100*report[period]/maxValue}%`;
+  }
   for (const id of ["breakdown","receipt"]) get(id).hidden = !reviewed;
   for (const id of ["review","setup"]) get(id).hidden = reviewed;
   if (!reviewed) return;
@@ -231,7 +430,7 @@ function runChecks(moveFocus) {
     get("evidence-title").focus({preventScroll:true});
   }
 }
-const version = "revenue-review@2.0.0";
+const version = "revenue-review@2.1.0";
 const query = `SELECT period, segment, SUM(net_sales) AS net_sales
 FROM certified_weekly_net_sales
 WHERE snapshot_id = :snapshot AND period IN (:prior, :current)
@@ -259,6 +458,29 @@ const formatSource = (container,title,details) => {
   row.append(name,info);
   container.append(row);
 };
+function addCaseFile(list,{title,description,kind,logo}) {
+  const row = document.createElement("li");
+  const icon = document.createElement("span");
+  icon.className = "source-icon "+kind;
+  icon.setAttribute("aria-hidden","true");
+  if (logo) {
+    const image = document.createElement("img");
+    image.src = logo;
+    image.alt = "";
+    icon.append(image);
+  } else {
+    icon.textContent = kind;
+  }
+  const copy = document.createElement("div");
+  copy.className = "source-copy";
+  const name = document.createElement("strong");
+  name.textContent = title;
+  const detail = document.createElement("span");
+  detail.textContent = description;
+  copy.append(name,detail);
+  row.append(icon,copy);
+  list.append(row);
+}
 function parseFixture(csv) {
   const [header,...records] = csv.trim().split("\n");
   if (header !== "segment,prior,current") throw new Error("Unexpected fixture columns");
@@ -278,14 +500,14 @@ function makeEvidence(key) {
   return {
     caseId:key, fixtureVersion:"revenue-fixtures@2", snapshotId:"synthetic-"+key+"-v2",
     metric:data.definition, reportMetric:data.displayOverride?.definition ?? "Net sales",
-    periods:{prior:"prior complete 7-day fixture",current:"current 7-day fixture"},
+    periods:reportingPeriods,
     freshness:data.freshness, complete,
     totals:{prior:total("prior"),current:total("current")}, rows,
     query, parameters:{snapshot:"synthetic-"+key+"-v2",prior:"prior",current:"current"},
     references:[
-      {id:"KPI-3",type:"approved KPI definition",version:"3",excerpt:data.definition},
-      {id:"DECK-1",type:"prior slide extract",version:"1",excerpt:`Panel title uses ${data.displayOverride?.definition ?? "Net sales"}.`},
-      {id:"RCA-2",type:"past incident PDF text extract",page:4,version:"2",excerpt:"Past payment failures clustered by web release. Use this precedent to choose a check only."}
+      {id:"KPI-3",type:"approved KPI definition",title:"Net sales glossary.xlsx",version:"3",excerpt:data.definition},
+      {id:"DECK-1",type:"prior slide extract",title:"W48 commerce review.pptx",page:6,version:"1",excerpt:`Panel title uses ${data.displayOverride?.definition ?? "Net sales"}.`},
+      {id:"RCA-2",type:"past incident PDF text extract",title:"Checkout payment incident.pdf",page:4,version:"2",excerpt:"Past payment failures clustered by web release. Use this precedent to choose a check only."}
     ],
     events:data.otherEvents, observed:data.observed, test:labels[key][1], status
   };
@@ -302,7 +524,7 @@ function makeSlide() {
   const summary = e.complete
     ? `${usd.format(e.totals.prior)} to ${usd.format(e.totals.current)} (${percent(e.totals.prior,e.totals.current)})`
     : `Partial total ${usd.format(e.totals.current)}. The weekly change is pending.`;
-  return [e.metric,summary,e.observed,e.test,`Evidence ${e.snapshotId} and KPI-3. ${e.status}.`].join("\n");
+  return ["US commerce · W49 weekly revenue review",e.metric,summary,e.observed,e.test,`Evidence ${e.snapshotId} and KPI-3. ${e.status}.`].join("\n");
 }
 function updateExports() {
   const ready = reviewed && confirmed && asked.size > 0;
@@ -324,8 +546,15 @@ function workbenchRefresh() {
   const e = makeEvidence(active);
   get("context-sources").replaceChildren();
   const sources = get("context-sources");
-  formatSource(sources,"CSV · net sales and segments",`Fixture ${e.snapshotId}. ${e.freshness}. Amounts parsed as USD, empty cells kept as missing.`);
-  for (const ref of e.references) formatSource(sources,`${ref.id} · ${ref.type}`,ref.excerpt);
+  addCaseFile(sources,{
+    title:"Snowflake snapshot · certified_weekly_net_sales",
+    description:`CSV fixture · ${e.snapshotId} · ${e.freshness}`,
+    kind:"warehouse",logo:"assets/snowflake-mark.png"
+  });
+  const [kpi,deck,rca] = e.references;
+  addCaseFile(sources,{title:kpi.title,description:`SharePoint · Finance-owned metric · KPI-3 v${kpi.version} · ${kpi.excerpt}`,kind:"XLSX"});
+  addCaseFile(sources,{title:deck.title,description:`SharePoint · Slide ${deck.page} · ${deck.excerpt}`,kind:"deck"});
+  addCaseFile(sources,{title:rca.title,description:`SharePoint · Page ${rca.page} · ${rca.excerpt}`,kind:"pdf"});
   get("csv-preview").textContent = cases[active].csv;
   get("query-preview").textContent = query;
   get("model-packet").textContent = JSON.stringify(modelPacket(),null,2);
@@ -341,7 +570,7 @@ function resetWorkbench() {
   get("local-model").disabled = false;
   get("context-mode").value = "approved";
   get("model-badge").textContent = "Sample inference available";
-  get("model-draft").textContent = "";
+  paintDraft(null);
   get("model-status").textContent = "";
   get("meeting-answer").textContent = "";
   get("export-status").textContent = "";
@@ -349,10 +578,18 @@ function resetWorkbench() {
   setStep("inputs");
   workbenchRefresh();
 }
+function paintDraft(run) {
+  const draft = get("model-draft");
+  draft.hidden = !run;
+  draft.toggleAttribute("data-warning",Boolean(run?.seededError));
+  get("draft-summary").textContent = run?.summary ?? "";
+  get("draft-evidence").textContent = run?.evidence ?? "";
+  get("draft-next").textContent = run?.next_test ?? "";
+}
 function reportDraft(run) {
   modelRun = {...run,context:get("context-mode").value};
   get("model-badge").textContent = run.mode;
-  get("model-draft").textContent = `${run.summary}\n\nEvidence\n${run.evidence}\n\nNext test\n${run.next_test}`;
+  paintDraft(modelRun);
   get("model-status").textContent = run.seededError
     ? "Seeded failure for comparison. Review the cited inputs before using this conclusion."
     : "Draft ready for review. Check its claims against the parsed rows and current KPI.";
@@ -447,7 +684,7 @@ function resetDisplayAfterPlayback(before) {
   get("context-mode").value = before.contextMode;
   setStep(before.selectedStep);
   get("meeting-answer").textContent = before.meeting;
-  get("model-draft").textContent = before.draft;
+  paintDraft(before.modelRun);
   get("model-badge").textContent = before.badge;
   get("model-status").textContent = before.status;
   get("eval-results").replaceChildren(...before.evals.childNodes);
@@ -462,7 +699,7 @@ function wireWorkbench() {
     modelRequest++;
     get("local-model").disabled = false;
     modelRun = null;
-    get("model-draft").textContent = "";
+    paintDraft(null);
     get("model-status").textContent = "Context changed. Run or replay the draft for the new input.";
     get("model-badge").textContent = "Draft pending";
     workbenchRefresh();
@@ -580,7 +817,7 @@ function playWalkthrough() {
   const before = walkthrough?.before ?? {
     active,reviewed,modelRun,confirmed,asked:new Set(asked),selectedStep,contextMode:get("context-mode").value,
     meeting:get("meeting-answer").textContent,
-    draft:get("model-draft").textContent,badge:get("model-badge").textContent,
+    badge:get("model-badge").textContent,
     status:get("model-status").textContent,evals:get("eval-results").cloneNode(true)
   };
   stop(false);
