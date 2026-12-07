@@ -6,7 +6,8 @@ Open [Revenue Review](https://arpit-sidana.github.io/product-breakdowns/issues/c
 
 1. **Inputs.** Inspect typed CSV rows, the approved KPI, and prepared excerpts from a prior deck and RCA. The live prototype parses its fixed CSV, without loading enterprise files.
 2. **AI draft.** Switch between dashboard-only and approved context. The labeled replay includes a seeded bad answer for the thin context. On supported Chrome devices with Gemini Nano already installed, run optional on-device text inference with a structured response schema.
-3. **Rehearse and export.** Ask a skeptical meeting question and confirm what the evidence supports. Copy the resulting slide text or download its case snapshot, query template, parameters, skill version, model mode, and SHA-256 evidence fingerprint.
-4. **Eval checks.** Compare the three synthetic scenarios with pinned expected totals and dispositions. Live-model quality is a separate experiment in the article.
+3. **Rehearse.** Ask a skeptical meeting question and confirm what the evidence supports.
+4. **Slide.** Copy the checked slide text or download its case snapshot, query template, parameters, skill version, model mode, and SHA-256 evidence fingerprint.
+5. **Eval checks.** Compare the three synthetic scenarios with pinned expected totals and dispositions. Live-model quality is a separate experiment in the article.
 
 All fixtures, inputs and IDs are synthetic. The arithmetic and export checks run locally. The public page makes no calls to a cloud model or company system. Inspect the [prototype source](prototype.html) or open it locally alongside the sibling shopping issue logo assets.
