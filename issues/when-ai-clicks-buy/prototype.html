@@ -244,7 +244,7 @@
       <p class="product-variant">Black · Wireless over-ear · Active noise canceling</p>
       <p class="product-deadline">Gift delivery by Saturday</p>
     </div>
-    <dl><div><dt>Reference price</dt><dd>$249.99</dd></div><div><dt>Gift budget</dt><dd>$200</dd></div></dl>
+    <dl><div><dt>Reference price</dt><dd>$250</dd></div><div><dt>Gift budget</dt><dd>$200</dd></div></dl>
   </section>
   <div class="scenario" id="checkout-scenario">
     <label for="scenario">Checkout scenario</label>
@@ -296,10 +296,10 @@
       <div class="edge-controls">
         <label class="control-label" for="rule-offer">Merchant update
           <select id="rule-offer">
-            <option value="seller">Target · $183, $15 return shipping</option>
-            <option value="match">Amazon · $182, terms met</option>
-            <option value="alternate">Best Buy · $189, free returns</option>
-            <option value="cost">Amazon · total rises to $196</option>
+            <option value="seller">Target · $190, $25 return shipping</option>
+            <option value="match">Amazon · $190, original quote</option>
+            <option value="alternate">Best Buy · $205, free returns</option>
+            <option value="cost">Amazon · total rises to $210</option>
             <option value="delivery">Amazon · delivery slips to Sunday</option>
             <option value="gift">Amazon · gift receipt unavailable</option>
             <option value="variant">Amazon · wrong headphone variant</option>
@@ -362,13 +362,13 @@
           </select>
         </label>
         <label for="rule-cap">Maximum total in USD
-          <input id="rule-cap" type="number" inputmode="decimal" min="1" max="999" step=".01" value="185.00" required>
+          <input id="rule-cap" type="number" inputmode="decimal" min="1" max="999" step=".01" value="200.00" required>
         </label>
         <label for="rule-delivery">Latest delivery
           <select id="rule-delivery"><option>Saturday</option><option>Sunday</option></select>
         </label>
         <label for="rule-returns">Return shipping
-          <select id="rule-returns"><option value="0">Free</option><option value="1500">Up to $15</option></select>
+          <select id="rule-returns"><option value="0">Free</option><option value="2500">Up to $25</option></select>
         </label>
         <fieldset class="wallet-choices">
           <legend>Saved payment method</legend>
@@ -417,12 +417,12 @@
 <script>
   const baseQuote = {
     version: 1, seller: "Amazon", sku: "WHULT900N/B", name: "Sony ULT WEAR · Black · New",
-    item: 16900, shipping: 0, tax: 1400, delivery: "By Saturday", returns: "Free returns within 30 days",
+    item: 17600, shipping: 0, tax: 1400, delivery: "By Saturday", returns: "Free returns within 30 days",
     claim: "Active noise cancellation confirmed for this SKU", eligible: true, returnFee: 0, giftReceipt: true
   };
   const failures = {
-    price: { updates: { item: 18100, tax: 1500 }, message: "Total changed from $183 to $196. Review the new quote before the order can proceed." },
-    seller: { updates: { seller: "Target", returns: "$15 return shipping", returnFee: 1500, eligible: false }, message: "The new sample quote keeps the $183 total and adds $15 in return shipping. Review both changes before purchase." },
+    price: { updates: { item: 19500, tax: 1500 }, message: "Total changed from $190 to $210. Review the new quote before the order can proceed." },
+    seller: { updates: { seller: "Target", returns: "$25 return shipping", returnFee: 2500, eligible: false }, message: "The new sample quote keeps the $190 total and adds $25 in return shipping. Review both changes before purchase." },
     expired: { updates: {}, message: "The merchant replaced the expired quote. The price is unchanged. Review the new version before continuing." }
   };
   const messages = {
@@ -437,21 +437,21 @@
     rule: ""
   };
   const ruleOffers = {
-    seller: { ...baseQuote, seller: "Target", returns: "$15 return shipping", returnFee: 1500 },
-    match: { ...baseQuote, item: 16800 },
-    alternate: { ...baseQuote, seller: "Best Buy", item: 17500 },
-    cost: { ...baseQuote, item: 18100, tax: 1500 },
-    delivery: { ...baseQuote, item: 16800, delivery: "Sunday" },
-    gift: { ...baseQuote, item: 16800, giftReceipt: false },
-    variant: { ...baseQuote, item: 16800, sku: "WHULT900N/W", name: "Sony ULT WEAR · White · New", eligible: false },
-    expiry: { ...baseQuote, item: 16800, expired: true }
+    seller: { ...baseQuote, seller: "Target", returns: "$25 return shipping", returnFee: 2500 },
+    match: { ...baseQuote, item: 17600 },
+    alternate: { ...baseQuote, seller: "Best Buy", item: 19100 },
+    cost: { ...baseQuote, item: 19500, tax: 1500 },
+    delivery: { ...baseQuote, item: 17600, delivery: "Sunday" },
+    gift: { ...baseQuote, item: 17600, giftReceipt: false },
+    variant: { ...baseQuote, item: 17600, sku: "WHULT900N/W", name: "Sony ULT WEAR · White · New", eligible: false },
+    expiry: { ...baseQuote, item: 17600, expired: true }
   };
   const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
   const total = quote => quote.item + quote.shipping + quote.tax;
   const amount = cents => currency.format(cents / 100);
   const $ = id => document.getElementById(id);
   const ruleOperation = "one-gift";
-  const defaultRule = { cap: 18500, deadline: "Saturday", maxReturnFee: 0, payment: "Rewards card", giftReceipt: true };
+  const defaultRule = { cap: 20000, deadline: "Saturday", maxReturnFee: 0, payment: "Rewards card", giftReceipt: true };
   const mockCards = { "Rewards card": "3842", "Household card": "7129" };
   const sellerMarks = { Amazon: "amazon-mark.jpg", Target: "target-mark.png", "Best Buy": "best-buy-mark.jpg" };
   const displayedOffers = ["match", "seller", "alternate"];
@@ -462,7 +462,7 @@
     state = {
       scenario, quote: { ...baseQuote }, approval: null, stage: "review",
       faultReached: false, revoked: false, previousQuote: null, note: messages[scenario],
-      ledger: new Map(), events: []
+      ledger: new Map(), events: [], reviewedOffer: null
     };
     if (scenario === "rule") {
       state.rules = new Map();
@@ -538,7 +538,13 @@
     return null;
   }
 
-  function evaluateOffer(offerKey) {
+  function canReviewOverBudget(offerKey, offer, rule) {
+    return offerKey === "alternate" && rule &&
+      total(offer) > rule.cap &&
+      !ruleRejection(offer, { ...rule, cap: total(offer) });
+  }
+
+  function evaluateOffer(offerKey, confirmException = false) {
     const { rules, ledger } = state;
     const existing = ledger.get(ruleOperation);
     const offer = ruleOffers[offerKey];
@@ -548,9 +554,19 @@
       if (offer.expired) state.windowExpired = true;
       const rule = rules.get(offer.seller);
       const reason = ruleRejection(offer, rule);
-      if (reason) {
+      const overBudget = canReviewOverBudget(offerKey, offer, rule);
+      const approvedException = overBudget && confirmException &&
+        state.reviewedOffer?.key === offerKey && state.reviewedOffer.rule === rule &&
+        state.reviewedOffer.total === total(offer);
+      if (overBudget && !approvedException) {
+        state.reviewedOffer = { key: offerKey, rule, total: total(offer) };
+        state.note = `Review one purchase: ${offer.seller} · ${amount(total(offer))} total on the mock ${rule.payment} · free returns · Saturday delivery · gift receipt. This is ${amount(total(offer)-rule.cap)} above your rule. Approve this offer once or leave it unpurchased.`;
+      } else if (reason && !approvedException) {
+        state.reviewedOffer = null;
         state.note = `Purchase paused at ${amount(total(offer))} because ${reason}.`;
+        if (offer.returnFee) state.note += ` Order total plus possible return shipping is ${amount(total(offer)+offer.returnFee)}.`;
       } else {
+        state.reviewedOffer = null;
         ledger.set(ruleOperation, {
           orderId: "PB-2001", offerKey, seller: offer.seller, payment: rule.payment, amount: total(offer),
           giftReceipt: offer.giftReceipt, refunded: false
@@ -610,7 +626,7 @@
       const check = document.createElement("button");
       check.type = "button";
       check.id = `offer-action-${key}`;
-      check.addEventListener("click", () => evaluateOffer(key));
+      check.addEventListener("click", () => evaluateOffer(key, state.reviewedOffer?.key === key));
       foot.append(status, check);
       card.append(head, terms, foot);
       $("offer-list").append(card);
@@ -635,7 +651,10 @@
         const reason = ruleRejection(offer, rule);
         status.dataset.kind = reason ? (rule ? "warning" : "neutral") : "success";
         status.textContent = state.windowExpired ? "Permission expired" : !rule ? "Needs a seller rule" : reason ? "Outside your rule" : "Meets your rule";
-        action.textContent = reason ? "Check offer" : "Buy with rule";
+        const exception = canReviewOverBudget(key, offer, rule);
+        const reviewed = state.reviewedOffer?.key === key && state.reviewedOffer.rule === rule;
+        action.textContent = exception ? (reviewed ? "Approve $205 once" : "Review over-budget offer") :
+          reason ? "Check offer" : "Buy with rule";
         action.classList.toggle("primary", !reason);
       }
       action.setAttribute("aria-label", `${action.textContent} from ${offer.seller} at ${amount(total(offer))}`);
@@ -648,7 +667,7 @@
     state.approval = { version: quote.version, total: total(quote), operation: `commit-Q${quote.version}` };
     state.stage = "approved";
     state.note = `You approved Q${quote.version} for ${amount(total(quote))}. Payment has not been attempted.`;
-    addEvent(`Buyer approved exact quote Q${quote.version}.`);
+    addEvent(`Shopper approved exact quote Q${quote.version}.`);
     render();
   }
 
@@ -693,7 +712,7 @@
     }
     state.stage = responseLost ? "unknown" : "complete";
     state.note = responseLost
-      ? "The checkout response was lost. The result is unknown to the assistant. Check the existing operation before trying a new purchase."
+      ? "The checkout response was lost. The result is unknown to the shopping agent. Check the existing operation before trying a new purchase."
       : "Order PB-1001 confirmed. The seller and the approved terms remain on this receipt.";
     if (responseLost) addEvent("Client timed out. The receipt panel shows the simulated server-side record.");
     render();
@@ -922,20 +941,20 @@
     { chapter: 2, title: "Start with a merchant update", detail: "The simulator needs a saved rule. Choose Edit rules here to set one for the selected seller.", target: "#edge-setup", ms: 3500, act() {
       $("edge-cases").open = true;
     } },
-    { chapter: 2, title: "Set the Target rule", detail: "$185 max on the mock Rewards card, with free returns and a gift receipt.", target: "#rule-returns", ms: 3000, act() {
+    { chapter: 2, title: "Set the Target rule", detail: "$200 max on the mock Rewards card, with free returns and a gift receipt.", target: "#rule-returns", ms: 3000, act() {
       $("edge-edit-rules").click();
     } },
     { chapter: 2, title: "Save the Target rule", detail: "This permission applies to the Target offer.", target: "#editor-message", ms: 1900, act: () => $("enable-rule").click() },
-    { chapter: 2, title: "Set a separate Best Buy rule", detail: "Raise the cap to $195 and switch to the mock Household card.", target: "label:has(#card-household)", ms: 3100, act() {
+    { chapter: 2, title: "Set a separate Best Buy rule", detail: "Keep the $200 cap and select the mock Household card.", target: "label:has(#card-household)", ms: 3100, act() {
       selectDemoSeller("Best Buy");
-      $("rule-cap").value = "195";
+      $("rule-cap").value = "200";
       $("card-household").checked = true;
     } },
     { chapter: 2, title: "Save the Best Buy rule", detail: "The shopper still requires free returns and a gift receipt.", target: "#editor-message", ms: 1800, act: () => $("enable-rule").click() },
-    { chapter: 3, title: "Simulate the $183 Target update", detail: "The rules are saved, so you can test the updated return terms.", target: "#run-rule", ms: 2200, act: () => $("close-editor").click() },
-    { chapter: 3, title: "The agent pauses the purchase", detail: "The sample has $15 return shipping. No order or payment is created.", target: "#rule-result", ms: 3500, act: () => $("run-rule").click() },
-    { chapter: 4, title: "Try the $189 Best Buy offer", detail: "The sample includes free returns and a gift receipt.", target: "#offer-action-alternate", ms: 2200 },
-    { chapter: 4, title: "One order, on the right card", detail: "The receipt shows $189.00 on the mock Household card ending in 7129.", target: "#order-record", ms: 3700, act: () => $("offer-action-alternate").click() },
+    { chapter: 3, title: "Simulate the $190 Target update", detail: "The $190 price stays, but return shipping now costs $25.", target: "#run-rule", ms: 2200, act: () => $("close-editor").click() },
+    { chapter: 3, title: "The agent pauses the purchase", detail: "The sample has $25 return shipping. No order or payment is created.", target: "#rule-result", ms: 3500, act: () => $("run-rule").click() },
+    { chapter: 4, title: "Review the $205 Best Buy offer", detail: "$5 over budget, $45 below list, and free to return. The agent needs approval for this exact offer.", target: "#offer-action-alternate", ms: 3600, act: () => $("offer-action-alternate").click() },
+    { chapter: 4, title: "Approve $205 once", detail: "The receipt shows $205.00 on the mock Household card ending in 7129.", target: "#order-record", ms: 3700, act: () => $("offer-action-alternate").click() },
     { chapter: 5, title: "Check another offer", detail: "The Amazon quote is still there. The gift permission has already been used.", target: "#offer-action-match", ms: 2200 },
     { chapter: 5, title: "The receipt stays at one order", detail: "Checking Amazon adds no payment or order.", target: "#orders", ms: 3100, act: () => $("offer-action-match").click() },
   ];
