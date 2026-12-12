@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Breakdowns emoji</title>
+<style>
+  @font-face { font-family: PB; src: url(pb.ttf) format("truetype"); }
+  body { font: 1rem/1.5 system-ui, sans-serif; margin: 3rem auto; padding: 0 1.25rem; max-width: 38rem; }
+  img { display: block; margin-bottom: 1rem; }
+  button { font: inherit; padding: .4rem .75rem; margin-right: .35rem; }
+  .glyph { font-family: PB, sans-serif; }
+  #status { min-height: 1.5em; }
+</style>
+<main>
+  <h1>Product Breakdowns emoji</h1>
+  <img src="pb.png" width="128" height="128" alt="Cream PB monogram on a deep green square">
+  <button id="image">Copy image</button>
+  <button id="character">Copy character</button>
+  <p id="status" role="status"></p>
+  <p><strong>Image.</strong> Paste it in an editor that accepts images from the clipboard, or <a href="pb.png" download>download the PNG</a> to upload it as a custom emoji.</p>
+  <p><strong>Character.</strong> <span class="glyph" aria-label="PB">&#xE000;</span> uses private-use code point U+E000. The destination needs the <a href="pb.ttf" download>PB color font</a> and support for its bitmap glyph format to display the logo.</p>
+</main>
+<script>
+  const status = document.querySelector('#status');
+
+  document.querySelector('#image').addEventListener('click', async () => {
+    try {
+      const png = fetch('pb.png').then(response => {
+        if (!response.ok) throw new Error('PNG unavailable');
+        return response.blob();
+      });
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+      status.textContent = 'Image copied.';
+    } catch {
+      status.textContent = 'Clipboard access failed. Use the PNG download link.';
+    }
+  });
+
+  document.querySelector('#character').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('\uE000');
+      status.textContent = 'Character copied. It displays with the PB color font.';
+    } catch {
+      status.textContent = 'Clipboard access failed. Select and copy the sample character below.';
+    }
+  });
+</script>
+</html>
