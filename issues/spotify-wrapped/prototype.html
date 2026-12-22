@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concerts in Wrapped · Product Breakdowns</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; background: #141321; color: #f8f4ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, select, input { font: inherit; }
+    button, select, .upload { border: 1px solid #625775; border-radius: 10px; background: #29233b; color: #f8f4ff; padding: .65rem .85rem; }
+    button, select, .upload { cursor: pointer; }
+    button:hover, select:hover, .upload:hover { border-color: #e2caff; }
+    :focus-visible { outline: 3px solid #ddd2ff; outline-offset: 3px; }
+    button:disabled { opacity: .45; cursor: default; }
+    main { max-width: 1080px; margin: auto; padding: 2rem 1.15rem; }
+    header { margin-bottom: 1.5rem; }
+    h1 { font-size: clamp(2.25rem, 7vw, 4.5rem); letter-spacing: -.07em; line-height: .99; margin: .35rem 0 .75rem; }
+    h2, p { margin: 0; }
+    header p, .note { color: #ccc2de; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 1.5rem; align-items: start; }
+    .panel { background: #201b30; border: 1px solid #433754; border-radius: 18px; padding: 1.2rem; }
+    .stage { min-width: 0; }
+    .tabs, .actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .tabs { margin-bottom: .8rem; }
+    [aria-pressed="true"] { background: #dec5ff; color: #201234; border-color: #dec5ff; }
+    .preview { position: relative; isolation: isolate; display: grid; align-content: space-between; min-height: 370px; aspect-ratio: var(--shape, 4 / 5); overflow: hidden; border-radius: 14px; padding: clamp(1rem, 5vw, 2rem); color: #23163b; background: radial-gradient(circle at 88% 20%, #ff9fc1 0 12%, transparent 35%), linear-gradient(140deg, #dcc3ff, #a692f9 55%, #8dc9e6); }
+    .preview[data-media="true"] { color: white; background: #372c4e; }
+    .preview[data-media="true"]::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(#170e2670, #170e260c 40%, #170e26ea); }
+    #visual { position: absolute; inset: 0; z-index: -2; }
+    #visual > * { width: 100%; height: 100%; object-fit: cover; }
+    .card-title { font-size: clamp(2.2rem, 7vw, 4.8rem); letter-spacing: -.07em; line-height: .93; max-width: 12ch; margin: .45rem 0 .7rem; overflow-wrap: anywhere; }
+    .card-detail { max-width: 30ch; font-weight: 620; }
+    .eyebrow { font-weight: 750; }
+    .shows { display: grid; gap: .55rem; margin-top: 1rem; }
+    .show { background: #f7eeffdb; color: #24173d; padding: .7rem; border-radius: 9px; display: grid; gap: .25rem; }
+    .side { display: grid; gap: 1rem; }
+    .side h2 { font-size: 1.05rem; margin-bottom: .55rem; }
+    .stack { display: grid; gap: .7rem; }
+    .stack label { display: grid; gap: .4rem; }
+    .upload { display: inline-block; justify-self: start; }
+    .upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .upload:focus-within { outline: 3px solid #ddd2ff; outline-offset: 3px; }
+    .note, #status { font-size: .9rem; line-height: 1.45; }
+    .next { margin-top: .8rem; justify-content: space-between; }
+    #download { background: #dec5ff; color: #201234; font-weight: 700; }
+    @media (max-width: 730px) { .grid { grid-template-columns: minmax(0, 1fr); } main { padding-top: 1.4rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p>Product Breakdowns · Interactive concept</p>
+    <h1>Concerts in Wrapped</h1>
+    <p>Three cards connect the shows you went to, the artists you listened to, and who’s playing near you next.</p>
+  </header>
+  <div class="grid">
+    <section class="stage" aria-label="Wrapped cards">
+      <nav class="tabs" aria-label="Choose a card">
+        <button type="button" data-step="0">Top fan</button>
+        <button type="button" data-step="1">Your show story</button>
+        <button type="button" data-step="2">Next year</button>
+      </nav>
+      <article id="preview" class="preview" aria-live="polite">
+        <div id="visual" aria-hidden="true"></div>
+        <p class="eyebrow" id="eyebrow"></p>
+        <div>
+          <h2 class="card-title" id="card-title"></h2>
+          <p class="card-detail" id="card-detail"></p>
+          <div class="shows" id="shows"></div>
+        </div>
+      </article>
+      <div class="actions next">
+        <button type="button" id="back">Previous card</button>
+        <button type="button" id="next">Next card</button>
+      </div>
+    </section>
+    <aside class="side">
+      <section class="panel stack" aria-labelledby="share-heading">
+        <h2 id="share-heading">Make it your own</h2>
+        <p class="note">Add a photo or clip from the show to preview your share. Your file stays in this browser session.</p>
+        <label class="upload">Add a photo or video<input id="media" type="file" accept="image/*,video/*"></label>
+        <div class="actions">
+          <button type="button" id="play" hidden>Play clip</button>
+          <button type="button" id="remove" hidden>Remove media</button>
+        </div>
+        <label>Share format
+          <select id="format">
+            <option value="story">Instagram or Facebook Story</option>
+            <option value="post">Instagram or Facebook post</option>
+          </select>
+        </label>
+        <button type="button" id="download">Save share image</button>
+        <p class="note" id="export-note">Save the composed card, then choose whether to post it in your preferred app.</p>
+        <p id="status" role="status"></p>
+      </section>
+      <section class="panel">
+        <h2>About the example</h2>
+        <p class="note">Concerts, listening data, rankings, and recommendations are fictional. The fan percentile is an annual listening comparison. The show is a separate, confirmed attendance record.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+<script>
+  const cards = [
+    { label: 'Year in Shows · 2026', title: 'Top 1% fan', detail: 'You saw Luna Coast live in Brooklyn and listened for 240 minutes this year.' },
+    { label: 'Your show story · 2026', title: 'Back for a second show', detail: 'You first saw Luna Coast in May 2025. The June show was your second recorded concert with them.' },
+    { label: 'Concerts Near You · 2027', title: 'See them next year', detail: 'Brooklyn shows picked from the artists you listened to and saw live.', shows: ['Luna Coast · February 12 · Brooklyn', 'Sable Hours · March 27 · Brooklyn'] }
+  ];
+  const formats = {
+    story: { width: 1080, height: 1920 },
+    post: { width: 1080, height: 1350 }
+  };
+  const select = (id) => document.getElementById(id);
+  const tabs = [...document.querySelectorAll('[data-step]')];
+  let step = 0;
+  let mediaNode = null;
+  let mediaUrl = '';
+
+  function updateExportLabel() {
+    const hasVideo = mediaNode instanceof HTMLVideoElement;
+    const canRecord = hasVideo && typeof MediaRecorder !== 'undefined' && typeof HTMLCanvasElement.prototype.captureStream === 'function';
+    select('download').textContent = canRecord ? 'Save share clip' : 'Save share image';
+    select('export-note').textContent = canRecord
+      ? 'Save up to 12 seconds of your clip with the card text and without audio.'
+      : 'Save the composed card, then choose whether to post it in your preferred app.';
+    return canRecord;
+  }
+
+  function render() {
+    const card = cards[step];
+    select('eyebrow').textContent = card.label;
+    select('card-title').textContent = card.title;
+    select('card-detail').textContent = card.detail;
+    select('shows').replaceChildren(...(card.shows ?? []).map((show) => {
+      const line = document.createElement('p');
+      line.className = 'show';
+      line.textContent = show;
+      return line;
+    }));
+    tabs.forEach((tab, index) => tab.setAttribute('aria-pressed', String(index === step)));
+    select('back').disabled = step === 0;
+    select('next').disabled = step === cards.length - 1;
+  }
+
+  function showStep(index) {
+    step = index;
+    render();
+  }
+
+  function clearMedia() {
+    if (mediaNode instanceof HTMLVideoElement) mediaNode.pause();
+    select('visual').replaceChildren();
+    if (mediaUrl) URL.revokeObjectURL(mediaUrl);
+    mediaUrl = '';
+    mediaNode = null;
+    select('preview').dataset.media = 'false';
+    select('remove').hidden = true;
+    select('play').hidden = true;
+    updateExportLabel();
+  }
+
+  select('media').addEventListener('change', (event) => {
+    const [file] = event.target.files;
+    if (!file) return;
+    const isVideo = file.type.startsWith('video/');
+    if (!isVideo && !file.type.startsWith('image/')) {
+      select('status').textContent = 'Choose a supported image or video.';
+      return;
+    }
+    clearMedia();
+    mediaUrl = URL.createObjectURL(file);
+    const node = document.createElement(isVideo ? 'video' : 'img');
+    mediaNode = node;
+    if (isVideo) {
+      node.muted = true;
+      node.playsInline = true;
+      node.loop = true;
+      node.addEventListener('play', () => { select('play').textContent = 'Pause clip'; });
+      node.addEventListener('pause', () => { select('play').textContent = 'Play clip'; });
+      select('play').textContent = 'Play clip';
+      select('play').hidden = false;
+    } else {
+      node.alt = '';
+    }
+    node.addEventListener('error', () => {
+      if (mediaNode !== node) return;
+      clearMedia();
+      select('status').textContent = 'This browser could not open that file. Try another photo or clip.';
+    });
+    node.src = mediaUrl;
+    select('visual').append(node);
+    select('preview').dataset.media = 'true';
+    select('remove').hidden = false;
+    select('status').textContent = 'Media added to your preview.';
+    updateExportLabel();
+    event.target.value = '';
+  });
+
+  select('remove').addEventListener('click', () => {
+    clearMedia();
+    select('status').textContent = 'Media removed.';
+  });
+  select('play').addEventListener('click', async () => {
+    if (!(mediaNode instanceof HTMLVideoElement)) return;
+    if (!mediaNode.paused) {
+      mediaNode.pause();
+      return;
+    }
+    try {
+      await mediaNode.play();
+    } catch {
+      select('status').textContent = 'This clip could not be played.';
+    }
+  });
+
+  function applyFormat() {
+    const { width, height } = formats[select('format').value];
+    select('preview').style.setProperty('--shape', width + ' / ' + height);
+  }
+
+  function textLines(context, value, x, y, width, lineHeight) {
+    let line = '';
+    for (const word of value.split(' ')) {
+      const candidate = line ? line + ' ' + word : word;
+      if (line && context.measureText(candidate).width > width) {
+        context.fillText(line, x, y);
+        y += lineHeight;
+        line = word;
+      } else {
+        line = candidate;
+      }
+    }
+    context.fillText(line, x, y);
+    return y + lineHeight;
+  }
+
+  function drawBackground(context, width, height) {
+    const { videoWidth, videoHeight, naturalWidth, naturalHeight } = mediaNode ?? {};
+    const sourceWidth = videoWidth || naturalWidth;
+    const sourceHeight = videoHeight || naturalHeight;
+    if (sourceWidth && sourceHeight) {
+      const scale = Math.max(width / sourceWidth, height / sourceHeight);
+      context.drawImage(mediaNode, (width - sourceWidth * scale) / 2, (height - sourceHeight * scale) / 2, sourceWidth * scale, sourceHeight * scale);
+      const shade = context.createLinearGradient(0, 0, 0, height);
+      shade.addColorStop(0, '#171025aa');
+      shade.addColorStop(.4, '#17102500');
+      shade.addColorStop(1, '#171025f8');
+      context.fillStyle = shade;
+      context.fillRect(0, 0, width, height);
+      return '#ffffff';
+    }
+    const fill = context.createLinearGradient(0, 0, width, height);
+    fill.addColorStop(0, '#e0c3ff');
+    fill.addColorStop(.6, '#ae96ff');
+    fill.addColorStop(1, '#92cee7');
+    context.fillStyle = fill;
+    context.fillRect(0, 0, width, height);
+    return '#24173c';
+  }
+
+  function drawCard(canvas, card) {
+    const { width, height } = canvas;
+    const context = canvas.getContext('2d');
+    context.fillStyle = drawBackground(context, width, height);
+    context.font = '700 40px system-ui';
+    context.fillText(card.label, 75, 120);
+    context.font = '800 105px system-ui';
+    const lowerStart = height - (card.shows ? 565 : 420);
+    let y = textLines(context, card.title, 75, lowerStart, width - 150, 110);
+    context.font = '600 45px system-ui';
+    y = textLines(context, card.detail, 75, y + 8, width - 150, 58);
+    if (card.shows) {
+      context.font = '600 36px system-ui';
+      for (const show of card.shows) y = textLines(context, show, 75, y + 20, width - 150, 50);
+    }
+  }
+
+  function download(href, filename) {
+    const link = document.createElement('a');
+    link.download = filename;
+    link.href = href;
+    link.click();
+  }
+
+  async function recordClip(canvas, card, video) {
+    const stream = canvas.captureStream(24);
+    const mutedClip = new MediaRecorder(stream);
+    const chunks = [];
+    const finished = new Promise((resolve, reject) => {
+      mutedClip.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
+      mutedClip.onstop = () => resolve(new Blob(chunks, { type: mutedClip.mimeType }));
+      mutedClip.onerror = () => reject(new Error('The browser could not encode the clip.'));
+    });
+    const wasPlaying = !video.paused;
+    const previousTime = video.currentTime;
+    const previousLoop = video.loop;
+    try {
+      video.pause();
+      video.loop = false;
+      if (video.currentTime !== 0) {
+        await new Promise((resolve) => {
+          video.addEventListener('seeked', resolve, { once: true });
+          video.currentTime = 0;
+        });
+      }
+      drawCard(canvas, card);
+      await video.play();
+      mutedClip.start();
+      await new Promise((resolve) => {
+        const start = performance.now();
+        const frame = (now) => {
+          drawCard(canvas, card);
+          if (video.ended || now - start >= 12000) resolve();
+          else requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      });
+      if (mutedClip.state !== 'inactive') mutedClip.stop();
+      return await finished;
+    } finally {
+      if (mutedClip.state !== 'inactive') mutedClip.stop();
+      for (const track of stream.getTracks()) track.stop();
+      video.pause();
+      video.currentTime = previousTime;
+      video.loop = previousLoop;
+      if (wasPlaying) void video.play().catch(() => {});
+    }
+  }
+
+  select('download').addEventListener('click', async () => {
+    if (mediaNode && !(mediaNode.videoWidth || mediaNode.naturalWidth)) {
+      select('status').textContent = 'Wait for the media to load before saving.';
+      return;
+    }
+    const { width, height } = formats[select('format').value];
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const card = cards[step];
+    const name = 'concerts-in-wrapped-' + (step + 1);
+    const controls = ['download', 'media', 'play', 'remove'].map(select);
+    try {
+      controls.forEach((control) => { control.disabled = true; });
+      if (updateExportLabel()) {
+        select('status').textContent = 'Preparing your share clip…';
+        const blob = await recordClip(canvas, card, mediaNode);
+        const url = URL.createObjectURL(blob);
+        download(url, name + (blob.type.includes('mp4') ? '.mp4' : '.webm'));
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        select('status').textContent = 'Share clip saved. Nothing was posted.';
+      } else {
+        drawCard(canvas, card);
+        download(canvas.toDataURL('image/png'), name + '.png');
+        select('status').textContent = 'Share image saved. Nothing was posted.';
+      }
+    } catch {
+      drawCard(canvas, card);
+      download(canvas.toDataURL('image/png'), name + '.png');
+      select('status').textContent = 'This browser could not save the clip. A still image was saved.';
+    } finally {
+      controls.forEach((control) => { control.disabled = false; });
+    }
+  });
+
+  tabs.forEach((tab) => tab.addEventListener('click', () => showStep(Number(tab.dataset.step))));
+  select('back').addEventListener('click', () => showStep(step - 1));
+  select('next').addEventListener('click', () => showStep(step + 1));
+  select('format').addEventListener('change', applyFormat);
+  applyFormat();
+  render();
+</script>
+</body>
+</html>
